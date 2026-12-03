@@ -123,7 +123,7 @@
         <div class="gacha-container">
             <h3 style="margin-top:0;">Крутка мемов</h3>
             <div class="gacha-box" id="gachaBox">🎁</div>
-            <button class="btn-main" onclick="spinGacha()">Крутить за 50 💎</button>
+            <button class="btn-main" onclick="spinGacha()">Крутить за 25 💎</button>
             <button class="btn-main" style="background: #2b2b36; margin-top: 10px;" onclick="showInventory()">📦 Инвентарь</button>
         </div>
     </div>
@@ -134,14 +134,14 @@
         <div class="shop-item">
             <div class="item-info">
                 <span class="item-title">👑 Легендарный мем</span>
-                <span class="item-price">100 Bramiki</span>
+                <span class="item-price">75 Bramiki</span>
             </div>
             <button class="btn-main btn-buy" onclick="buyItem('legendary')">Купить</button>
         </div>
         <div class="shop-item">
             <div class="item-info">
                 <span class="item-title">⭐ Рамка профиля</span>
-                <span class="item-price">50 Bramiki</span>
+                <span class="item-price">30 Bramiki</span>
             </div>
             <button class="btn-main btn-buy" onclick="buyItem('frame')">Купить</button>
         </div>
@@ -171,7 +171,6 @@
         tg.setHeaderColor('#0f0f13');
         tg.setBackgroundColor('#0f0f13');
 
-        // Хранилище инвентаря (в реальности сохраняется в боте, тут для демонстрации)
         let inventory = [];
 
         function showTab(tabId, btn) {
@@ -181,28 +180,28 @@
             btn.classList.add('active');
         }
 
-        // ЛОГИКА ГАЧИ
+        // НОВЫЕ 20 РЕДКОСТЕЙ С ШАНСАМИ (Сумма = 100)
         const rarities = [
-            { name: "Обычный", color: "#b0b0b0", emoji: "📦" },
-            { name: "Необычный", color: "#4cd964", emoji: "🌿" },
-            { name: "Редкий", color: "#007aff", emoji: "💎" },
-            { name: "Особый", color: "#af52de", emoji: "🎩" },
-            { name: "Элитный", color: "#ff9500", emoji: "⚡" },
-            { name: "Эпический", color: "#ff2d55", emoji: "🔮" },
-            { name: "Мастерский", color: "#ffcc00", emoji: "🏆" },
-            { name: "Легендарный", color: "#ff3b30", emoji: "🔥" },
-            { name: "Мифический", color: "#5856d6", emoji: "🦄" },
-            { name: "Магический", color: "#ff1493", emoji: "✨" },
-            { name: "Старинный", color: "#8b4513", emoji: "🏺" },
-            { name: "Божественный", color: "#fff", emoji: "👼" },
-            { name: "Возвышенный", color: "#00ffff", emoji: "🌌" },
-            { name: "Высший", color: "#ffd700", emoji: "👑" },
-            { name: "Космический", color: "#000080", emoji: "🚀" },
-            { name: "Тайный", color: "#2f4f4f", emoji: "🕵️" },
-            { name: "Совершенный", color: "#ff00ff", emoji: "💯" },
-            { name: "Запретный", color: "#dc143c", emoji: "⛔" },
-            { name: "Уникальный", color: "#32cd32", emoji: "🦋" },
-            { name: "Ценный", color: "#ff69b4", emoji: "💰" }
+            { name: "Мусор", color: "#808080", emoji: "🗑", chance: 78.98 },
+            { name: "Скучный", color: "#a9a9a9", emoji: "🥱", chance: 10.00 },
+            { name: "Среднячок", color: "#b0c4de", emoji: "😐", chance: 5.00 },
+            { name: "Смешной", color: "#add8e6", emoji: "😄", chance: 2.50 },
+            { name: "Забавный", color: "#90ee90", emoji: "😆", chance: 1.20 },
+            { name: "Убойный", color: "#ffb6c1", emoji: "💀", chance: 0.80 },
+            { name: "Хайповый", color: "#ffa07a", emoji: "🔥", chance: 0.50 },
+            { name: "Кринжовый", color: "#ff69b4", emoji: "🤡", chance: 0.30 },
+            { name: "Инопланетный", color: "#9370db", emoji: "👽", chance: 0.20 },
+            { name: "Гениальный", color: "#ffd700", emoji: "🧠", chance: 0.15 },
+            { name: "Золотой фонд", color: "#ffcc00", emoji: "🏆", chance: 0.10 },
+            { name: "Проверенный", color: "#ff8c00", emoji: "✅", chance: 0.08 },
+            { name: "Ламповый", color: "#ffa500", emoji: "🕯", chance: 0.05 },
+            { name: "Хтонический", color: "#8b0000", emoji: "👹", chance: 0.03 },
+            { name: "Абсурдный", color: "#00ced1", emoji: "🌀", chance: 0.02 },
+            { name: "Высший разум", color: "#ffffff", emoji: "🌌", chance: 0.01 },
+            { name: "Божественный", color: "#fffacd", emoji: "👼", chance: 0.005 },
+            { name: "Мемный бог", color: "#ff4500", emoji: "🗿", chance: 0.001 },
+            { name: "Мастер", color: "#00ff00", emoji: "🔱", chance: 0.0005 },
+            { name: "Легенда", color: "#ff0000", emoji: "🏅", chance: 0.0001 }
         ];
 
         function spinGacha() {
@@ -212,27 +211,37 @@
             box.classList.add('spinning');
             box.innerText = "❓";
             
-            // Отправляем сигнал боту на списание Bramiki
+            // Отправляем сигнал боту (он спишет 25 Bramiki)
             tg.sendData(JSON.stringify({ action: "gacha_spin" }));
 
             setTimeout(() => {
                 box.classList.remove('spinning');
-                // Выбираем случайную редкость
-                const rarity = rarities[Math.floor(Math.random() * rarities.length)];
-                box.innerText = rarity.emoji;
                 
-                // Добавляем в инвентарь
-                inventory.push({ id: Date.now(), rarity: rarity });
-                alert(`Поздравляем! Вы выкрутили: ${rarity.emoji} ${rarity.name}`);
+                // Генератор с учетом шансов
+                const randomNum = Math.random() * 100;
+                let cumulativeChance = 0;
+                let selectedRarity = rarities[0];
+
+                for (let i = 0; i < rarities.length; i++) {
+                    cumulativeChance += rarities[i].chance;
+                    if (randomNum <= cumulativeChance) {
+                        selectedRarity = rarities[i];
+                        break;
+                    }
+                }
+                
+                box.innerText = selectedRarity.emoji;
+                inventory.push({ id: Date.now(), rarity: selectedRarity });
+                
+                alert(`🎉 Вы выкрутили: ${selectedRarity.emoji} ${selectedRarity.name}!\n\nЗаберите мем в чате!`);
             }, 2000);
         }
 
-        // ЛОГИКА МАГАЗИНА
         function buyItem(itemId) {
             tg.sendData(JSON.stringify({ action: "buy_item", item: itemId }));
         }
 
-        // ЛОГИКА ТЕТРИСА (Простая версия "Найди мем по пикселям")
+        // ТЕТРИС
         let tetrisActive = false;
         let correctEmoji = "";
 
@@ -244,7 +253,6 @@
             const emojis = ["😂", "😭", "🔥", "💩", "👑"];
             correctEmoji = emojis[Math.floor(Math.random() * emojis.length)];
             
-            // Создаем 9 ячеек, все показывают один и тот же эмодзи (в реальности тут были бы пиксели)
             for (let i = 0; i < 9; i++) {
                 const cell = document.createElement('div');
                 cell.className = 'tetris-cell';
@@ -258,7 +266,7 @@
 
         function checkTetrisCell(cell, index) {
             if (!tetrisActive) return;
-            if (index === 4) { // Центр
+            if (index === 4) {
                 cell.classList.add('correct');
                 cell.innerText = correctEmoji;
                 alert("Правильно! Вы нашли мем в центре!");
@@ -281,10 +289,9 @@
                 return;
             }
             
-            // Сортируем от редких к обычным
             inventory.sort((a, b) => rarities.indexOf(b.rarity) - rarities.indexOf(a.rarity));
             
-            inventory.forEach((item, index) => {
+            inventory.forEach((item) => {
                 const div = document.createElement('div');
                 div.className = 'inv-item';
                 div.innerHTML = `
