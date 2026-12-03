@@ -13,18 +13,19 @@
             --accent-hover: #5a4bcf;
             --text: #ffffff;
             --text-muted: #8e8e93;
+            --gold: #ff9f0a;
         }
         body {
             background-color: var(--bg);
             color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', sans-serif;
             margin: 0; padding: 0;
             display: flex; flex-direction: column; height: 100vh; overflow: hidden;
         }
         .nav {
             display: flex; justify-content: space-around;
             background: rgba(28, 28, 36, 0.8); backdrop-filter: blur(10px);
-            padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
         }
         .nav button {
             background: none; border: none; color: var(--text-muted);
@@ -36,25 +37,25 @@
         }
         .content {
             flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-            padding: 20px; animation: fadeIn 0.4s ease-out;
+            padding: 20px; animation: fadeIn 0.4s ease-out; overflow-y: auto;
         }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .hidden { display: none !important; }
 
         /* ГАЧА */
         .gacha-container {
-            background: var(--card-bg); border-radius: 24px; padding: 30px;
+            background: var(--card-bg); border-radius: 24px; padding: 20px;
             display: flex; flex-direction: column; align-items: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.05); width: 80%; max-width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.05); width: 85%; max-width: 320px;
         }
         .gacha-box {
-            width: 140px; height: 140px; background: linear-gradient(135deg, #2b2b36, #1c1c24);
-            border: 2px solid var(--accent); border-radius: 30px;
+            width: 120px; height: 120px; background: linear-gradient(135deg, #2b2b36, #1c1c24);
+            border: 2px solid var(--accent); border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            font-size: 70px; margin-bottom: 25px; transition: 0.3s;
+            font-size: 60px; margin-bottom: 20px; transition: 0.3s;
             box-shadow: 0 0 20px rgba(108, 92, 231, 0.2);
         }
-        .gacha-box.spinning { animation: shake 0.5s infinite; border-color: #ff9f0a; box-shadow: 0 0 30px rgba(255, 159, 10, 0.5); }
+        .gacha-box.spinning { animation: shake 0.5s infinite; border-color: var(--gold); box-shadow: 0 0 30px rgba(255, 159, 10, 0.5); }
         @keyframes shake {
             0% { transform: rotate(0deg) scale(1); }
             25% { transform: rotate(10deg) scale(1.05); }
@@ -65,23 +66,48 @@
 
         /* МАГАЗИН */
         .shop-item {
-            background: var(--card-bg); padding: 20px; border-radius: 16px; margin-bottom: 15px;
+            background: var(--card-bg); padding: 15px; border-radius: 16px; margin-bottom: 10px;
             display: flex; justify-content: space-between; align-items: center; width: 85%; max-width: 350px;
-            border: 1px solid rgba(255,255,255,0.05); transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
         }
-        .shop-item:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
         .item-info { display: flex; flex-direction: column; }
         .item-title { font-weight: bold; font-size: 16px; }
-        .item-price { color: #ff9f0a; font-size: 14px; margin-top: 4px; }
+        .item-price { color: var(--gold); font-size: 14px; margin-top: 4px; }
+
+        /* ИНВЕНТАРЬ */
+        .inventory-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px; width: 90%; max-width: 400px; padding: 10px;
+        }
+        .inv-item {
+            background: var(--card-bg); border-radius: 10px; padding: 10px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border: 1px solid #333;
+        }
+        .inv-rarity { font-size: 10px; margin-top: 5px; text-align: center; font-weight: bold; }
+
+        /* ИГРЫ (ТЕТРИС) */
+        .tetris-grid {
+            display: grid; grid-template-columns: repeat(3, 80px); grid-gap: 5px;
+            background: #1c1c24; padding: 10px; border-radius: 10px;
+        }
+        .tetris-cell {
+            width: 80px; height: 80px; background: #2b2b36; border-radius: 5px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px; cursor: pointer; transition: 0.2s;
+        }
+        .tetris-cell.active { background: var(--accent); }
+        .tetris-cell.correct { background: #4cd964; }
+        .tetris-cell.wrong { background: #ff3b30; }
 
         /* КНОПКИ */
         .btn-main {
             padding: 14px 28px; border-radius: 12px; background: var(--accent); color: white;
             border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%;
-            transition: 0.2s; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+            transition: 0.2s; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3); margin-top: 10px;
         }
         .btn-main:active { transform: scale(0.96); background: var(--accent-hover); }
-        .btn-buy { background: #ff9f0a; box-shadow: 0 4px 15px rgba(255, 159, 10, 0.3); padding: 10px 20px; width: auto; }
+        .btn-buy { background: var(--gold); box-shadow: 0 4px 15px rgba(255, 159, 10, 0.3); padding: 10px 20px; width: auto; }
         .btn-buy:active { background: #e68a00; }
     </style>
 </head>
@@ -98,6 +124,7 @@
             <h3 style="margin-top:0;">Крутка мемов</h3>
             <div class="gacha-box" id="gachaBox">🎁</div>
             <button class="btn-main" onclick="spinGacha()">Крутить за 50 💎</button>
+            <button class="btn-main" style="background: #2b2b36; margin-top: 10px;" onclick="showInventory()">📦 Инвентарь</button>
         </div>
     </div>
 
@@ -123,8 +150,19 @@
     <!-- ИГРЫ -->
     <div id="games" class="content hidden">
         <h3 style="margin-top:0;">Мини-игры</h3>
-        <button class="btn-main" style="margin-bottom:15px; background:#2b2b36;" onclick="startGame('tetris')">🧩 Тетрис</button>
-        <button class="btn-main" style="background:#2b2b36;" onclick="startGame('battle')">🥊 Битва мемов</button>
+        <div class="tetris-grid" id="tetrisGrid">
+            <!-- Сетка генерируется в JS -->
+        </div>
+        <button class="btn-main" id="startTetrisBtn" onclick="startTetris()">🧩 Начать Тетрис</button>
+    </div>
+
+    <!-- ИНВЕНТАРЬ (Оверлей) -->
+    <div id="inventoryModal" class="content hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 100;">
+        <h3 style="margin-top:0;">Инвентарь</h3>
+        <div class="inventory-grid" id="inventoryGrid">
+            <!-- Мемы из инвентаря -->
+        </div>
+        <button class="btn-main" style="width: 80%; margin-top: 20px;" onclick="closeInventory()">Назад</button>
     </div>
 
     <script>
@@ -133,12 +171,39 @@
         tg.setHeaderColor('#0f0f13');
         tg.setBackgroundColor('#0f0f13');
 
+        // Хранилище инвентаря (в реальности сохраняется в боте, тут для демонстрации)
+        let inventory = [];
+
         function showTab(tabId, btn) {
             document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
             document.getElementById(tabId).classList.remove('hidden');
             document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }
+
+        // ЛОГИКА ГАЧИ
+        const rarities = [
+            { name: "Обычный", color: "#b0b0b0", emoji: "📦" },
+            { name: "Необычный", color: "#4cd964", emoji: "🌿" },
+            { name: "Редкий", color: "#007aff", emoji: "💎" },
+            { name: "Особый", color: "#af52de", emoji: "🎩" },
+            { name: "Элитный", color: "#ff9500", emoji: "⚡" },
+            { name: "Эпический", color: "#ff2d55", emoji: "🔮" },
+            { name: "Мастерский", color: "#ffcc00", emoji: "🏆" },
+            { name: "Легендарный", color: "#ff3b30", emoji: "🔥" },
+            { name: "Мифический", color: "#5856d6", emoji: "🦄" },
+            { name: "Магический", color: "#ff1493", emoji: "✨" },
+            { name: "Старинный", color: "#8b4513", emoji: "🏺" },
+            { name: "Божественный", color: "#fff", emoji: "👼" },
+            { name: "Возвышенный", color: "#00ffff", emoji: "🌌" },
+            { name: "Высший", color: "#ffd700", emoji: "👑" },
+            { name: "Космический", color: "#000080", emoji: "🚀" },
+            { name: "Тайный", color: "#2f4f4f", emoji: "🕵️" },
+            { name: "Совершенный", color: "#ff00ff", emoji: "💯" },
+            { name: "Запретный", color: "#dc143c", emoji: "⛔" },
+            { name: "Уникальный", color: "#32cd32", emoji: "🦋" },
+            { name: "Ценный", color: "#ff69b4", emoji: "💰" }
+        ];
 
         function spinGacha() {
             const box = document.getElementById('gachaBox');
@@ -147,22 +212,91 @@
             box.classList.add('spinning');
             box.innerText = "❓";
             
-            // Отправляем сигнал боту
+            // Отправляем сигнал боту на списание Bramiki
             tg.sendData(JSON.stringify({ action: "gacha_spin" }));
 
-            // Имитация долгой анимации
             setTimeout(() => {
                 box.classList.remove('spinning');
-                box.innerText = "🎉";
-            }, 2500);
+                // Выбираем случайную редкость
+                const rarity = rarities[Math.floor(Math.random() * rarities.length)];
+                box.innerText = rarity.emoji;
+                
+                // Добавляем в инвентарь
+                inventory.push({ id: Date.now(), rarity: rarity });
+                alert(`Поздравляем! Вы выкрутили: ${rarity.emoji} ${rarity.name}`);
+            }, 2000);
         }
 
+        // ЛОГИКА МАГАЗИНА
         function buyItem(itemId) {
             tg.sendData(JSON.stringify({ action: "buy_item", item: itemId }));
         }
 
-        function startGame(gameId) {
-            tg.sendData(JSON.stringify({ action: "game_start", game: gameId }));
+        // ЛОГИКА ТЕТРИСА (Простая версия "Найди мем по пикселям")
+        let tetrisActive = false;
+        let correctEmoji = "";
+
+        function startTetris() {
+            const grid = document.getElementById('tetrisGrid');
+            grid.innerHTML = '';
+            tetrisActive = true;
+            
+            const emojis = ["😂", "😭", "🔥", "💩", "👑"];
+            correctEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Создаем 9 ячеек, все показывают один и тот же эмодзи (в реальности тут были бы пиксели)
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'tetris-cell';
+                cell.innerText = "❓";
+                cell.onclick = () => checkTetrisCell(cell, i);
+                grid.appendChild(cell);
+            }
+            
+            document.getElementById('startTetrisBtn').innerText = "Идет игра...";
+        }
+
+        function checkTetrisCell(cell, index) {
+            if (!tetrisActive) return;
+            if (index === 4) { // Центр
+                cell.classList.add('correct');
+                cell.innerText = correctEmoji;
+                alert("Правильно! Вы нашли мем в центре!");
+                tetrisActive = false;
+                document.getElementById('startTetrisBtn').innerText = "🧩 Начать Тетрис";
+            } else {
+                cell.classList.add('wrong');
+                cell.innerText = "💩";
+            }
+        }
+
+        // ИНВЕНТАРЬ
+        function showInventory() {
+            document.getElementById('inventoryModal').classList.remove('hidden');
+            const grid = document.getElementById('inventoryGrid');
+            grid.innerHTML = '';
+            
+            if (inventory.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #888;">Пусто</p>';
+                return;
+            }
+            
+            // Сортируем от редких к обычным
+            inventory.sort((a, b) => rarities.indexOf(b.rarity) - rarities.indexOf(a.rarity));
+            
+            inventory.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'inv-item';
+                div.innerHTML = `
+                    <div style="font-size: 30px;">${item.rarity.emoji}</div>
+                    <div class="inv-rarity" style="color: ${item.rarity.color};">${item.rarity.name}</div>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        function closeInventory() {
+            document.getElementById('inventoryModal').classList.add('hidden');
         }
     </script>
 </body>
