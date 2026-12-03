@@ -6,23 +6,83 @@
     <title>Meme Games</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body { background-color: var(--tg-theme-bg-color, #1c1c1e); color: var(--tg-theme-text-color, #ffffff); font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-        .nav { display: flex; justify-content: space-around; background: var(--tg-theme-secondary-bg-color, #2c2c2e); padding: 10px 0; border-bottom: 1px solid #444; }
-        .nav button { background: none; border: none; color: #8e8e93; font-size: 14px; font-weight: bold; padding: 10px; cursor: pointer; }
-        .nav button.active { color: #0a84ff; border-bottom: 3px solid #0a84ff; }
-        .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        :root {
+            --bg: #0f0f13;
+            --card-bg: #1c1c24;
+            --accent: #6c5ce7;
+            --accent-hover: #5a4bcf;
+            --text: #ffffff;
+            --text-muted: #8e8e93;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+        }
+        .nav {
+            display: flex; justify-content: space-around;
+            background: rgba(28, 28, 36, 0.8); backdrop-filter: blur(10px);
+            padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .nav button {
+            background: none; border: none; color: var(--text-muted);
+            font-size: 14px; font-weight: 600; padding: 8px 12px; cursor: pointer;
+            transition: 0.3s; border-radius: 8px;
+        }
+        .nav button.active {
+            color: var(--text); background: var(--accent); box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+        }
+        .content {
+            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .hidden { display: none !important; }
-        
-        /* ГАЧА / РУЛЕТКА */
-        .roulette-container { width: 90%; height: 120px; background: #2c2c2e; border-radius: 15px; overflow: hidden; position: relative; display: flex; align-items: center; border: 2px solid #444; margin: 20px 0; }
-        .roulette-strip { display: flex; position: absolute; left: 0; transition: transform 3s cubic-bezier(0.25, 0.1, 0.25, 1); }
-        .roulette-item { width: 100px; height: 100px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 40px; border-right: 1px solid #444; }
-        .roulette-center-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background: #ff9f0a; z-index: 10; transform: translateX(-50%); box-shadow: 0 0 10px #ff9f0a; }
-        
+
+        /* ГАЧА */
+        .gacha-container {
+            background: var(--card-bg); border-radius: 24px; padding: 30px;
+            display: flex; flex-direction: column; align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.05); width: 80%; max-width: 300px;
+        }
+        .gacha-box {
+            width: 140px; height: 140px; background: linear-gradient(135deg, #2b2b36, #1c1c24);
+            border: 2px solid var(--accent); border-radius: 30px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 70px; margin-bottom: 25px; transition: 0.3s;
+            box-shadow: 0 0 20px rgba(108, 92, 231, 0.2);
+        }
+        .gacha-box.spinning { animation: shake 0.5s infinite; border-color: #ff9f0a; box-shadow: 0 0 30px rgba(255, 159, 10, 0.5); }
+        @keyframes shake {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(10deg) scale(1.05); }
+            50% { transform: rotate(0deg) scale(1); }
+            75% { transform: rotate(-10deg) scale(1.05); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
         /* МАГАЗИН */
-        .shop-item { background: #2c2c2e; padding: 15px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; width: 85%; border: 1px solid #333; }
-        .btn-primary { padding: 12px 24px; border-radius: 10px; background: #ff9f0a; color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; }
-        .btn-primary:active { transform: scale(0.95); }
+        .shop-item {
+            background: var(--card-bg); padding: 20px; border-radius: 16px; margin-bottom: 15px;
+            display: flex; justify-content: space-between; align-items: center; width: 85%; max-width: 350px;
+            border: 1px solid rgba(255,255,255,0.05); transition: 0.3s;
+        }
+        .shop-item:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .item-info { display: flex; flex-direction: column; }
+        .item-title { font-weight: bold; font-size: 16px; }
+        .item-price { color: #ff9f0a; font-size: 14px; margin-top: 4px; }
+
+        /* КНОПКИ */
+        .btn-main {
+            padding: 14px 28px; border-radius: 12px; background: var(--accent); color: white;
+            border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%;
+            transition: 0.2s; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+        .btn-main:active { transform: scale(0.96); background: var(--accent-hover); }
+        .btn-buy { background: #ff9f0a; box-shadow: 0 4px 15px rgba(255, 159, 10, 0.3); padding: 10px 20px; width: auto; }
+        .btn-buy:active { background: #e68a00; }
     </style>
 </head>
 <body>
@@ -34,43 +94,44 @@
 
     <!-- ГАЧА -->
     <div id="gacha" class="content">
-        <h3>Крутка мемов</h3>
-        <p>Стоимость: 50 Bramiki</p>
-        
-        <div class="roulette-container">
-            <div class="roulette-strip" id="rouletteStrip">
-                <!-- Сюда будут загружаться картинки -->
-            </div>
-            <div class="roulette-center-line"></div>
+        <div class="gacha-container">
+            <h3 style="margin-top:0;">Крутка мемов</h3>
+            <div class="gacha-box" id="gachaBox">🎁</div>
+            <button class="btn-main" onclick="spinGacha()">Крутить за 50 💎</button>
         </div>
-        
-        <button class="btn-primary" onclick="spinGacha()">Крутить за 50 💎</button>
     </div>
 
     <!-- МАГАЗИН -->
     <div id="shop" class="content hidden">
-        <h3>Магазин мемов</h3>
-        <p>Трать Bramiki на эксклюзив!</p>
+        <h3 style="margin-top:0;">Магазин</h3>
         <div class="shop-item">
-            <span>🔥 Легендарный мем</span>
-            <button class="btn-primary" onclick="buyItem('legendary')">Купить (100 💎)</button>
+            <div class="item-info">
+                <span class="item-title">👑 Легендарный мем</span>
+                <span class="item-price">100 Bramiki</span>
+            </div>
+            <button class="btn-main btn-buy" onclick="buyItem('legendary')">Купить</button>
         </div>
         <div class="shop-item">
-            <span>⭐ Рамка профиля</span>
-            <button class="btn-primary" onclick="buyItem('frame')">Купить (50 💎)</button>
+            <div class="item-info">
+                <span class="item-title">⭐ Рамка профиля</span>
+                <span class="item-price">50 Bramiki</span>
+            </div>
+            <button class="btn-main btn-buy" onclick="buyItem('frame')">Купить</button>
         </div>
     </div>
 
     <!-- ИГРЫ -->
     <div id="games" class="content hidden">
-        <h3>Мини-игры</h3>
-        <button class="btn-primary" style="margin-bottom:10px;" onclick="startGame('tetris')">🧩 Тетрис</button>
-        <button class="btn-primary" onclick="startGame('battle')">🥊 Битва мемов</button>
+        <h3 style="margin-top:0;">Мини-игры</h3>
+        <button class="btn-main" style="margin-bottom:15px; background:#2b2b36;" onclick="startGame('tetris')">🧩 Тетрис</button>
+        <button class="btn-main" style="background:#2b2b36;" onclick="startGame('battle')">🥊 Битва мемов</button>
     </div>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
+        tg.setHeaderColor('#0f0f13');
+        tg.setBackgroundColor('#0f0f13');
 
         function showTab(tabId, btn) {
             document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
@@ -79,41 +140,21 @@
             btn.classList.add('active');
         }
 
-        // ЛОГИКА РУЛЕТКИ
         function spinGacha() {
-            const strip = document.getElementById('rouletteStrip');
-            if (strip.classList.contains('spinning')) return;
+            const box = document.getElementById('gachaBox');
+            if (box.classList.contains('spinning')) return;
             
-            // Очищаем и заполняем рулетку случайными мемами
-            strip.innerHTML = '';
-            strip.style.transition = 'none';
-            strip.style.transform = 'translateX(0)';
-            strip.classList.add('spinning');
+            box.classList.add('spinning');
+            box.innerText = "❓";
             
-            const items = ['🔥', '😂', '👑', '💩', '⭐', '🎁', '💎', '👽', '🤡', '😎'];
-            for (let i = 0; i < 20; i++) {
-                const el = document.createElement('div');
-                el.className = 'roulette-item';
-                el.innerText = items[Math.floor(Math.random() * items.length)];
-                strip.appendChild(el);
-            }
-
             // Отправляем сигнал боту
             tg.sendData(JSON.stringify({ action: "gacha_spin" }));
 
-            // Анимация прокрутки
+            // Имитация долгой анимации
             setTimeout(() => {
-                strip.style.transition = 'transform 3s cubic-bezier(0.25, 0.1, 0.25, 1)';
-                // Прокручиваем до случайного элемента
-                const randomOffset = Math.floor(Math.random() * 500) + 800;
-                strip.style.transform = `translateX(-${randomOffset}px)`;
-            }, 100);
-
-            // Завершение
-            setTimeout(() => {
-                strip.classList.remove('spinning');
-                alert("Крутка завершена! Проверьте бота в чате, чтобы увидеть выигранный мем.");
-            }, 3200);
+                box.classList.remove('spinning');
+                box.innerText = "🎉";
+            }, 2500);
         }
 
         function buyItem(itemId) {
