@@ -9,80 +9,28 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
-            --bg: #0f0f13;
-            --card-bg: #1c1c24;
-            --accent: #6c5ce7;
-            --text: #ffffff;
-            --gold: #ff9f0a;
-            --danger: #ff3b30;
-            --success: #4cd964;
+            --bg: #0f0f13; --card-bg: #1c1c24; --accent: #6c5ce7;
+            --text: #ffffff; --gold: #ff9f0a; --danger: #ff3b30; --success: #4cd964;
         }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Segoe UI', sans-serif;
-            margin: 0; padding: 0;
-            display: flex; flex-direction: column; height: 100vh; overflow: hidden;
-        }
-        .header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 20px; background: var(--card-bg);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card-bg); }
         .user-info { display: flex; align-items: center; gap: 10px; }
-        .user-avatar { 
-            width: 45px; height: 45px; border-radius: 50%; 
-            background: var(--accent); display: flex; align-items: center; justify-content: center; 
-            font-size: 20px; overflow: hidden; border: 2px solid var(--accent);
-        }
+        .user-avatar { width: 45px; height: 45px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; border: 2px solid var(--accent); }
         .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .user-name { font-weight: bold; font-size: 16px; }
-        .balance { 
-            background: var(--card-bg); padding: 8px 15px; border-radius: 20px; 
-            font-weight: bold; color: var(--gold); border: 1px solid var(--gold); 
-        }
-
-        .nav {
-            display: flex; justify-content: space-around;
-            background: var(--card-bg); padding: 10px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-        .nav button {
-            background: none; border: none; color: #8e8e93;
-            font-size: 14px; font-weight: bold; padding: 8px 12px; cursor: pointer;
-            transition: 0.3s; border-radius: 8px;
-        }
-        .nav button.active {
-            color: white; background: var(--accent);
-        }
-        .content {
-            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-            padding: 20px; overflow-y: auto;
-        }
+        .balance { background: var(--card-bg); padding: 8px 15px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); }
+        .nav { display: flex; justify-content: space-around; background: var(--card-bg); padding: 10px 0; }
+        .nav button { background: none; border: none; color: #8e8e93; font-size: 14px; font-weight: bold; padding: 8px; cursor: pointer; }
+        .nav button.active { color: white; background: var(--accent); border-radius: 8px; }
+        .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
         .hidden { display: none !important; }
 
         /* ГАЧА */
-        .gacha-container {
-            background: var(--card-bg); border-radius: 24px; padding: 20px;
-            display: flex; flex-direction: column; align-items: center;
-            border: 1px solid rgba(255,255,255,0.05); width: 90%; max-width: 350px;
-        }
-        .gacha-box {
-            width: 200px; height: 200px; background: #2b2b36;
-            border: 2px solid var(--accent); border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 80px; margin-bottom: 20px; overflow: hidden;
-            position: relative;
-        }
+        .gacha-box { width: 200px; height: 200px; background: #2b2b36; border: 2px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 80px; margin-bottom: 20px; overflow: hidden; transition: 0.3s; }
         .gacha-box img { width: 100%; height: 100%; object-fit: cover; }
         .gacha-box.spinning { animation: shake 0.5s infinite; border-color: var(--gold); }
-        @keyframes shake {
-            0% { transform: rotate(0deg); }
-            25% { transform: rotate(10deg); }
-            50% { transform: rotate(0deg); }
-            75% { transform: rotate(-10deg); }
-            100% { transform: rotate(0deg); }
-        }
+        @keyframes shake { 0% { transform: rotate(0deg); } 25% { transform: rotate(10deg); } 50% { transform: rotate(0deg); } 75% { transform: rotate(-10deg); } 100% { transform: rotate(0deg); } }
+        #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; }
 
         /* ТЕТРИС */
         .tetris-grid { display: grid; grid-template-columns: repeat(3, 80px); gap: 5px; margin-top: 20px; }
@@ -96,15 +44,6 @@
 
         /* КНОПКИ */
         .btn-main { padding: 14px; border-radius: 12px; background: var(--accent); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
-
-        /* РЕДКОСТЬ В ГАЧЕ */
-        #rarityLabel {
-            margin-top: 10px;
-            font-size: 16px;
-            font-weight: bold;
-            text-align: center;
-            line-height: 1.4;
-        }
     </style>
 </head>
 <body>
@@ -113,7 +52,7 @@
             <div class="user-avatar" id="avatarBox">😎</div>
             <div class="user-name" id="userName">Загрузка...</div>
         </div>
-        <div class="balance" id="balanceDisplay">💎 50</div>
+        <div class="balance" id="balanceDisplay">💎 100</div>
     </div>
 
     <div class="nav">
@@ -124,18 +63,15 @@
 
     <!-- ГАЧА -->
     <div id="gacha" class="content">
-        <div class="gacha-container">
-            <h3 style="margin-top:0;">Крутка мемов</h3>
-            <div class="gacha-box" id="gachaBox">🎁</div>
-            <div id="rarityLabel"></div>
-            <button class="btn-main" onclick="spinGacha()">Крутить за 5 💎</button>
-        </div>
+        <h3>Крутка мемов</h3>
+        <div class="gacha-box" id="gachaBox">🎁</div>
+        <div id="rarityLabel"></div>
+        <button class="btn-main" onclick="spinGacha()">Крутить за 5 💎</button>
     </div>
 
     <!-- ТЕТРИС -->
     <div id="games" class="content hidden">
         <h3>Найди мем</h3>
-        <p style="font-size:12px; color:#888;">Нажми на клетку, где спрятан мем!</p>
         <div class="tetris-grid" id="tetrisGrid"></div>
         <button class="btn-main" style="margin-top:20px;" onclick="startTetris()">Начать заново</button>
     </div>
@@ -150,18 +86,16 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // Загружаем профиль
+        // Профиль из Telegram
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
-            if (user.photo_url) {
-                document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
-            } else {
-                document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
-            }
+            if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}">`;
+            else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0] : "😎";
         }
 
-        let balance = 50;
+        // Локальный баланс (внутри приложения)
+        let balance = 100;
         document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
 
         function showTab(id, btn) {
@@ -171,39 +105,34 @@
             btn.classList.add('active');
         }
 
-        // --- 20 РЕДКОСТЕЙ С ШАНСАМИ (Сумма = 100%) ---
+        // 20 РЕДКОСТЕЙ
         const rarities = [
-            { name: "Мусор", color: "#808080", emoji: "🗑", chance: "65.00%" },
-            { name: "Скучный", color: "#a9a9a9", emoji: "🥱", chance: "15.00%" },
-            { name: "Среднячок", color: "#b0c4de", emoji: "😐", chance: "8.00%" },
-            { name: "Смешной", color: "#add8e6", emoji: "😄", chance: "5.00%" },
-            { name: "Забавный", color: "#90ee90", emoji: "😆", chance: "3.00%" },
-            { name: "Убойный", color: "#ffb6c1", emoji: "💀", chance: "1.50%" },
-            { name: "Хайповый", color: "#ffa07a", emoji: "🔥", chance: "1.00%" },
-            { name: "Кринжовый", color: "#ff69b4", emoji: "🤡", chance: "0.50%" },
-            { name: "Инопланетный", color: "#9370db", emoji: "👽", chance: "0.30%" },
-            { name: "Гениальный", color: "#ffd700", emoji: "🧠", chance: "0.20%" },
-            { name: "Золотой фонд", color: "#ffcc00", emoji: "🏆", chance: "0.15%" },
-            { name: "Проверенный", color: "#ff8c00", emoji: "✅", chance: "0.10%" },
-            { name: "Ламповый", color: "#ffa500", emoji: "🕯", chance: "0.08%" },
-            { name: "Хтонический", color: "#8b0000", emoji: "👹", chance: "0.05%" },
-            { name: "Абсурдный", color: "#00ced1", emoji: "🌀", chance: "0.03%" },
-            { name: "Высший разум", color: "#ffffff", emoji: "🌌", chance: "0.02%" },
-            { name: "Божественный", color: "#fffacd", emoji: "👼", chance: "0.01%" },
-            { name: "Мемный бог", color: "#ff4500", emoji: "🗿", chance: "0.005%" },
-            { name: "Мастер", color: "#00ff00", emoji: "🔱", chance: "0.001%" },
-            { name: "Легенда", color: "#ff0000", emoji: "🏅", chance: "0.0001%" }
+            { name: "Мусор", emoji: "🗑", chance: "65.00%", color: "#808080" },
+            { name: "Скучный", emoji: "🥱", chance: "15.00%", color: "#a9a9a9" },
+            { name: "Среднячок", emoji: "😐", chance: "8.00%", color: "#b0c4de" },
+            { name: "Смешной", emoji: "😄", chance: "5.00%", color: "#add8e6" },
+            { name: "Забавный", emoji: "😆", chance: "3.00%", color: "#90ee90" },
+            { name: "Убойный", emoji: "💀", chance: "1.50%", color: "#ffb6c1" },
+            { name: "Хайповый", emoji: "🔥", chance: "1.00%", color: "#ffa07a" },
+            { name: "Кринжовый", emoji: "🤡", chance: "0.50%", color: "#ff69b4" },
+            { name: "Инопланетный", emoji: "👽", chance: "0.30%", color: "#9370db" },
+            { name: "Гениальный", emoji: "🧠", chance: "0.20%", color: "#ffd700" },
+            { name: "Золотой фонд", emoji: "🏆", chance: "0.15%", color: "#ffcc00" },
+            { name: "Проверенный", emoji: "✅", chance: "0.10%", color: "#ff8c00" },
+            { name: "Ламповый", emoji: "🕯", chance: "0.08%", color: "#ffa500" },
+            { name: "Хтонический", emoji: "👹", chance: "0.05%", color: "#8b0000" },
+            { name: "Абсурдный", emoji: "🌀", chance: "0.03%", color: "#00ced1" },
+            { name: "Высший разум", emoji: "🌌", chance: "0.02%", color: "#ffffff" },
+            { name: "Божественный", emoji: "👼", chance: "0.01%", color: "#fffacd" },
+            { name: "Мемный бог", emoji: "🗿", chance: "0.005%", color: "#ff4500" },
+            { name: "Мастер", emoji: "🔱", chance: "0.001%", color: "#00ff00" },
+            { name: "Легенда", emoji: "🏅", chance: "0.0001%", color: "#ff0000" }
         ];
 
-        // --- ГАЧА ---
         function spinGacha() {
-            if (balance < 5) {
-                alert("❌ Недостаточно Bramiki!");
-                return;
-            }
+            if (balance < 5) return alert("Мало Bramiki!");
             const box = document.getElementById('gachaBox');
             const label = document.getElementById('rarityLabel');
-            if (box.classList.contains('spinning')) return;
             
             box.classList.add('spinning');
             box.innerText = "❓";
@@ -211,24 +140,18 @@
             balance -= 5;
             document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
 
-            tg.sendData(JSON.stringify({ action: "gacha_spin" }));
-
             setTimeout(() => {
                 box.classList.remove('spinning');
-                
                 const rarity = rarities[Math.floor(Math.random() * rarities.length)];
-                const randomImage = `https://picsum.photos/300/300?random=${Math.random()}`;
-                box.innerHTML = `<img src="${randomImage}">`;
+                const img = `https://picsum.photos/300/300?random=${Math.random()}`;
                 
-                // Выводим редкость и шанс
-                label.innerHTML = `${rarity.emoji} ${rarity.name} <br> <span style="font-size:12px; color:#888;">(Шанс: ${rarity.chance})</span>`;
+                box.innerHTML = `<img src="${img}">`;
+                label.innerHTML = `${rarity.emoji} ${rarity.name} <br><span style="font-size:12px; color:#888;">(Шанс: ${rarity.chance})</span>`;
                 label.style.color = rarity.color;
-                
-                alert(`🎉 Вы выкрутили: ${rarity.emoji} ${rarity.name}!\nШанс: ${rarity.chance}`);
             }, 1500);
         }
 
-        // --- ТЕТРИС ---
+        // ТЕТРИС
         let correctCell = Math.floor(Math.random() * 9);
         let gameActive = false;
 
@@ -237,15 +160,14 @@
             grid.innerHTML = '';
             correctCell = Math.floor(Math.random() * 9);
             gameActive = true;
-            
             const emojis = ["😂", "😭", "🔥", "💩", "👑", "🐱", "👽"];
-            const hiddenEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            const hidden = emojis[Math.floor(Math.random() * emojis.length)];
 
             for (let i = 0; i < 9; i++) {
                 const cell = document.createElement('div');
                 cell.className = 'tetris-cell';
                 cell.innerText = "❓";
-                cell.onclick = () => checkCell(cell, i, hiddenEmoji);
+                cell.onclick = () => checkCell(cell, i, hidden);
                 grid.appendChild(cell);
             }
         }
@@ -255,27 +177,25 @@
             if (index === correctCell) {
                 cell.style.background = '#4cd964';
                 cell.innerText = emoji;
-                alert("Угадал! +1 Bramik");
-                balance += 1;
+                balance += 2;
                 document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-                tg.sendData(JSON.stringify({ action: "swipe", direction: "right" }));
+                alert("Угадал! +2 Bramiki");
                 gameActive = false;
             } else {
                 cell.style.background = '#ff3b30';
                 cell.innerText = "💩";
             }
         }
-        
         startTetris();
 
-        // --- МАГАЗИН ---
+        // МАГАЗИН
         const frames = [
             { id: "f1", price: 10, style: "box-shadow: 0 0 10px 3px #ff4500;" },
             { id: "f2", price: 15, style: "box-shadow: 0 0 10px 3px #00ffff;" },
             { id: "f3", price: 20, style: "box-shadow: 0 0 10px 3px #ffd700;" },
             { id: "f4", price: 25, style: "box-shadow: 0 0 10px 3px #ff00ff;" }
         ];
-        
+
         function renderShop() {
             const grid = document.getElementById('shopGrid');
             grid.innerHTML = '';
@@ -292,7 +212,6 @@
             if (balance >= price) {
                 balance -= price;
                 document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-                tg.sendData(JSON.stringify({ action: "buy_item", item: id }));
                 alert("Куплено!");
             } else {
                 alert("Мало Bramiki!");
