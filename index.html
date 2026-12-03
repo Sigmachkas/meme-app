@@ -72,6 +72,7 @@
     <!-- ТЕТРИС -->
     <div id="games" class="content hidden">
         <h3>Найди мем</h3>
+        <p style="font-size:12px; color:#888;">Нажми на клетку, где спрятан мем!</p>
         <div class="tetris-grid" id="tetrisGrid"></div>
         <button class="btn-main" style="margin-top:20px;" onclick="startTetris()">Начать заново</button>
     </div>
@@ -86,15 +87,17 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // Профиль из Telegram
+        // Загружаем профиль
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
-            if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}">`;
-            else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0] : "😎";
+            if (user.photo_url) {
+                document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+            } else {
+                document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
+            }
         }
 
-        // Локальный баланс (внутри приложения)
         let balance = 100;
         document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
 
@@ -105,28 +108,28 @@
             btn.classList.add('active');
         }
 
-        // 20 РЕДКОСТЕЙ
+        // 20 РЕДКОСТЕЙ С ШАНСАМИ
         const rarities = [
-            { name: "Мусор", emoji: "🗑", chance: "65.00%", color: "#808080" },
-            { name: "Скучный", emoji: "🥱", chance: "15.00%", color: "#a9a9a9" },
-            { name: "Среднячок", emoji: "😐", chance: "8.00%", color: "#b0c4de" },
-            { name: "Смешной", emoji: "😄", chance: "5.00%", color: "#add8e6" },
-            { name: "Забавный", emoji: "😆", chance: "3.00%", color: "#90ee90" },
-            { name: "Убойный", emoji: "💀", chance: "1.50%", color: "#ffb6c1" },
-            { name: "Хайповый", emoji: "🔥", chance: "1.00%", color: "#ffa07a" },
-            { name: "Кринжовый", emoji: "🤡", chance: "0.50%", color: "#ff69b4" },
-            { name: "Инопланетный", emoji: "👽", chance: "0.30%", color: "#9370db" },
-            { name: "Гениальный", emoji: "🧠", chance: "0.20%", color: "#ffd700" },
-            { name: "Золотой фонд", emoji: "🏆", chance: "0.15%", color: "#ffcc00" },
-            { name: "Проверенный", emoji: "✅", chance: "0.10%", color: "#ff8c00" },
-            { name: "Ламповый", emoji: "🕯", chance: "0.08%", color: "#ffa500" },
-            { name: "Хтонический", emoji: "👹", chance: "0.05%", color: "#8b0000" },
-            { name: "Абсурдный", emoji: "🌀", chance: "0.03%", color: "#00ced1" },
-            { name: "Высший разум", emoji: "🌌", chance: "0.02%", color: "#ffffff" },
-            { name: "Божественный", emoji: "👼", chance: "0.01%", color: "#fffacd" },
-            { name: "Мемный бог", emoji: "🗿", chance: "0.005%", color: "#ff4500" },
-            { name: "Мастер", emoji: "🔱", chance: "0.001%", color: "#00ff00" },
-            { name: "Легенда", emoji: "🏅", chance: "0.0001%", color: "#ff0000" }
+            { name: "Мусор", color: "#808080", emoji: "🗑", chance: "65.00%" },
+            { name: "Скучный", color: "#a9a9a9", emoji: "🥱", chance: "15.00%" },
+            { name: "Среднячок", color: "#b0c4de", emoji: "😐", chance: "8.00%" },
+            { name: "Смешной", color: "#add8e6", emoji: "😄", chance: "5.00%" },
+            { name: "Забавный", color: "#90ee90", emoji: "😆", chance: "3.00%" },
+            { name: "Убойный", color: "#ffb6c1", emoji: "💀", chance: "1.50%" },
+            { name: "Хайповый", color: "#ffa07a", emoji: "🔥", chance: "1.00%" },
+            { name: "Кринжовый", color: "#ff69b4", emoji: "🤡", chance: "0.50%" },
+            { name: "Инопланетный", color: "#9370db", emoji: "👽", chance: "0.30%" },
+            { name: "Гениальный", color: "#ffd700", emoji: "🧠", chance: "0.20%" },
+            { name: "Золотой фонд", color: "#ffcc00", emoji: "🏆", chance: "0.15%" },
+            { name: "Проверенный", color: "#ff8c00", emoji: "✅", chance: "0.10%" },
+            { name: "Ламповый", color: "#ffa500", emoji: "🕯", chance: "0.08%" },
+            { name: "Хтонический", color: "#8b0000", emoji: "👹", chance: "0.05%" },
+            { name: "Абсурдный", color: "#00ced1", emoji: "🌀", chance: "0.03%" },
+            { name: "Высший разум", color: "#ffffff", emoji: "🌌", chance: "0.02%" },
+            { name: "Божественный", color: "#fffacd", emoji: "👼", chance: "0.01%" },
+            { name: "Мемный бог", color: "#ff4500", emoji: "🗿", chance: "0.005%" },
+            { name: "Мастер", color: "#00ff00", emoji: "🔱", chance: "0.001%" },
+            { name: "Легенда", color: "#ff0000", emoji: "🏅", chance: "0.0001%" }
         ];
 
         function spinGacha() {
@@ -143,11 +146,13 @@
             setTimeout(() => {
                 box.classList.remove('spinning');
                 const rarity = rarities[Math.floor(Math.random() * rarities.length)];
-                const img = `https://picsum.photos/300/300?random=${Math.random()}`;
+                const randomImage = `https://picsum.photos/300/300?random=${Math.random()}`;
                 
-                box.innerHTML = `<img src="${img}">`;
+                box.innerHTML = `<img src="${randomImage}">`;
                 label.innerHTML = `${rarity.emoji} ${rarity.name} <br><span style="font-size:12px; color:#888;">(Шанс: ${rarity.chance})</span>`;
                 label.style.color = rarity.color;
+                
+                alert(`🎉 Вы выкрутили: ${rarity.emoji} ${rarity.name}!\nШанс: ${rarity.chance}`);
             }, 1500);
         }
 
@@ -160,14 +165,15 @@
             grid.innerHTML = '';
             correctCell = Math.floor(Math.random() * 9);
             gameActive = true;
+            
             const emojis = ["😂", "😭", "🔥", "💩", "👑", "🐱", "👽"];
-            const hidden = emojis[Math.floor(Math.random() * emojis.length)];
+            const hiddenEmoji = emojis[Math.floor(Math.random() * emojis.length)];
 
             for (let i = 0; i < 9; i++) {
                 const cell = document.createElement('div');
                 cell.className = 'tetris-cell';
                 cell.innerText = "❓";
-                cell.onclick = () => checkCell(cell, i, hidden);
+                cell.onclick = () => checkCell(cell, i, hiddenEmoji);
                 grid.appendChild(cell);
             }
         }
@@ -177,15 +183,16 @@
             if (index === correctCell) {
                 cell.style.background = '#4cd964';
                 cell.innerText = emoji;
-                balance += 2;
+                alert("Угадал! +1 Bramik");
+                balance += 1;
                 document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-                alert("Угадал! +2 Bramiki");
                 gameActive = false;
             } else {
                 cell.style.background = '#ff3b30';
                 cell.innerText = "💩";
             }
         }
+        
         startTetris();
 
         // МАГАЗИН
@@ -195,7 +202,7 @@
             { id: "f3", price: 20, style: "box-shadow: 0 0 10px 3px #ffd700;" },
             { id: "f4", price: 25, style: "box-shadow: 0 0 10px 3px #ff00ff;" }
         ];
-
+        
         function renderShop() {
             const grid = document.getElementById('shopGrid');
             grid.innerHTML = '';
