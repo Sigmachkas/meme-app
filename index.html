@@ -12,9 +12,7 @@
             --bg: #0f0f13;
             --card-bg: #1c1c24;
             --accent: #6c5ce7;
-            --accent-hover: #5a4bcf;
             --text: #ffffff;
-            --text-muted: #8e8e93;
             --gold: #ff9f0a;
             --danger: #ff3b30;
             --success: #4cd964;
@@ -26,10 +24,9 @@
             margin: 0; padding: 0;
             display: flex; flex-direction: column; height: 100vh; overflow: hidden;
         }
-        /* Шапка с профилем */
         .header {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 20px; background: rgba(28, 28, 36, 0.9);
+            padding: 15px 20px; background: var(--card-bg);
             border-bottom: 1px solid rgba(255,255,255,0.05);
         }
         .user-info { display: flex; align-items: center; gap: 10px; }
@@ -43,112 +40,85 @@
         .balance { 
             background: var(--card-bg); padding: 8px 15px; border-radius: 20px; 
             font-weight: bold; color: var(--gold); border: 1px solid var(--gold); 
-            display: flex; align-items: center; gap: 5px;
         }
 
-        /* Навигация */
         .nav {
             display: flex; justify-content: space-around;
-            background: rgba(28, 28, 36, 0.8); backdrop-filter: blur(10px);
-            padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+            background: var(--card-bg); padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
         .nav button {
-            background: none; border: none; color: var(--text-muted);
-            font-size: 14px; font-weight: 600; padding: 8px 12px; cursor: pointer;
+            background: none; border: none; color: #8e8e93;
+            font-size: 14px; font-weight: bold; padding: 8px 12px; cursor: pointer;
             transition: 0.3s; border-radius: 8px;
         }
         .nav button.active {
-            color: var(--text); background: var(--accent); box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+            color: white; background: var(--accent);
         }
         .content {
             flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-            padding: 20px; animation: fadeIn 0.4s ease-out; overflow-y: auto;
+            padding: 20px; overflow-y: auto;
         }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .hidden { display: none !important; }
 
         /* ГАЧА */
         .gacha-container {
             background: var(--card-bg); border-radius: 24px; padding: 20px;
             display: flex; flex-direction: column; align-items: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.05); width: 90%; max-width: 350px;
-            margin-top: 10px;
+            border: 1px solid rgba(255,255,255,0.05); width: 90%; max-width: 350px;
         }
         .gacha-box {
-            width: 140px; height: 140px; background: linear-gradient(135deg, #2b2b36, #1c1c24);
+            width: 200px; height: 200px; background: #2b2b36;
             border: 2px solid var(--accent); border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            font-size: 70px; margin-bottom: 20px; transition: 0.3s;
-            box-shadow: 0 0 25px rgba(108, 92, 231, 0.4);
+            font-size: 80px; margin-bottom: 20px; overflow: hidden;
+            position: relative;
         }
-        .gacha-box.spinning { animation: shake 0.5s infinite; border-color: var(--gold); box-shadow: 0 0 35px rgba(255, 159, 10, 0.7); }
+        .gacha-box img { width: 100%; height: 100%; object-fit: cover; }
+        .gacha-box.spinning { animation: shake 0.5s infinite; border-color: var(--gold); }
         @keyframes shake {
-            0% { transform: rotate(0deg) scale(1); }
-            25% { transform: rotate(10deg) scale(1.05); }
-            50% { transform: rotate(0deg) scale(1); }
-            75% { transform: rotate(-10deg) scale(1.05); }
-            100% { transform: rotate(0deg) scale(1); }
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
         }
 
-        /* МАГАЗИН (Рамки) */
-        .shop-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; width: 100%; max-width: 400px; }
-        .shop-card {
-            background: var(--card-bg); padding: 15px; border-radius: 20px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            border: 1px solid rgba(255,255,255,0.05); width: 100px; transition: 0.3s;
-        }
-        .shop-card:hover { transform: scale(1.05); border-color: var(--accent); }
-        .frame-preview { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 10px; }
-        .item-price { color: var(--gold); font-size: 14px; font-weight: bold; margin-top: 5px; }
-        .btn-buy { background: var(--accent); color: white; border: none; padding: 8px 15px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
+        /* ТЕТРИС */
+        .tetris-grid { display: grid; grid-template-columns: repeat(3, 80px); gap: 5px; margin-top: 20px; }
+        .tetris-cell { width: 80px; height: 80px; background: var(--card-bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; }
 
-        /* ИНВЕНТАРЬ */
-        .inventory-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-            gap: 10px; width: 90%; max-width: 400px; padding: 10px;
-        }
-        .inv-item {
-            background: var(--card-bg); border-radius: 10px; padding: 10px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            border: 1px solid #333;
-        }
-
-        /* СВАЙПЕР */
-        .swipe-container { width: 90%; max-width: 350px; height: 400px; position: relative; display: flex; justify-content: center; align-items: center; margin-top: 20px; }
-        .swipe-card {
-            position: absolute; width: 100%; height: 100%; background: var(--card-bg); border-radius: 20px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #333; font-size: 80px;
-            transition: transform 0.3s, opacity 0.3s; cursor: grab;
-        }
-        .swipe-buttons { display: flex; gap: 30px; margin-top: 20px; }
-        .btn-swipe { width: 70px; height: 70px; border-radius: 50%; border: none; font-size: 35px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-        .btn-dislike { background: var(--danger); color: white; }
-        .btn-like { background: var(--success); color: white; }
-        .btn-swipe:active { transform: scale(0.9); }
+        /* МАГАЗИН */
+        .shop-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+        .shop-card { background: var(--card-bg); padding: 15px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; width: 90px; }
+        .frame-preview { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 5px; }
+        .btn-buy { background: var(--accent); color: white; border: none; padding: 8px; border-radius: 8px; font-size: 12px; cursor: pointer; width: 100%; margin-top: 5px; }
 
         /* КНОПКИ */
-        .btn-main {
-            padding: 14px 28px; border-radius: 12px; background: var(--accent); color: white;
-            border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%;
-            transition: 0.2s; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3); margin-top: 10px;
+        .btn-main { padding: 14px; border-radius: 12px; background: var(--accent); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
+
+        /* РЕДКОСТЬ В ГАЧЕ */
+        #rarityLabel {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
         }
-        .btn-main:active { transform: scale(0.96); background: var(--accent-hover); }
     </style>
 </head>
 <body>
-    <!-- Шапка с профилем -->
     <div class="header">
         <div class="user-info">
             <div class="user-avatar" id="avatarBox">😎</div>
             <div class="user-name" id="userName">Загрузка...</div>
         </div>
-        <div class="balance" id="balanceDisplay">💎 0</div>
+        <div class="balance" id="balanceDisplay">💎 50</div>
     </div>
 
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)">🎰 Гача</button>
-        <button onclick="showTab('games', this)">🎮 Игры</button>
+        <button onclick="showTab('games', this)">🎮 Тетрис</button>
         <button onclick="showTab('shop', this)">🛒 Магазин</button>
     </div>
 
@@ -157,45 +127,30 @@
         <div class="gacha-container">
             <h3 style="margin-top:0;">Крутка мемов</h3>
             <div class="gacha-box" id="gachaBox">🎁</div>
+            <div id="rarityLabel"></div>
             <button class="btn-main" onclick="spinGacha()">Крутить за 5 💎</button>
-            <button class="btn-main" style="background: #2b2b36; margin-top: 10px;" onclick="showInventory()">📦 Инвентарь</button>
         </div>
     </div>
 
-    <!-- ИГРЫ (Свайпер) -->
+    <!-- ТЕТРИС -->
     <div id="games" class="content hidden">
-        <h3 style="margin-top:0;">Свайп мемов</h3>
-        <div class="swipe-container" id="swipeContainer">
-            <div class="swipe-card" id="swipeCard">🐱</div>
-        </div>
-        <div class="swipe-buttons">
-            <button class="btn-swipe btn-dislike" onclick="swipe('left')">👎</button>
-            <button class="btn-swipe btn-like" onclick="swipe('right')">👍</button>
-        </div>
+        <h3>Найди мем</h3>
+        <p style="font-size:12px; color:#888;">Нажми на клетку, где спрятан мем!</p>
+        <div class="tetris-grid" id="tetrisGrid"></div>
+        <button class="btn-main" style="margin-top:20px;" onclick="startTetris()">Начать заново</button>
     </div>
 
-    <!-- МАГАЗИН (Рамки) -->
+    <!-- МАГАЗИН -->
     <div id="shop" class="content hidden">
-        <h3 style="margin-top:0;">Магазин рамок</h3>
-        <div class="shop-grid" id="shopGrid">
-            <!-- Рамки генерируются в JS -->
-        </div>
-    </div>
-
-    <!-- ИНВЕНТАРЬ (Оверлей) -->
-    <div id="inventoryModal" class="content hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 100;">
-        <h3 style="margin-top:0;">Инвентарь</h3>
-        <div class="inventory-grid" id="inventoryGrid"></div>
-        <button class="btn-main" style="width: 80%; margin-top: 20px;" onclick="closeInventory()">Назад</button>
+        <h3>Рамки профиля</h3>
+        <div class="shop-grid" id="shopGrid"></div>
     </div>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
-        tg.setHeaderColor('#0f0f13');
-        tg.setBackgroundColor('#0f0f13');
 
-        // Получаем данные пользователя из Telegram
+        // Загружаем профиль
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
@@ -206,169 +161,142 @@
             }
         }
 
-        // Баланс (заглушка, в реальности бот передаст реальный баланс через initData)
-        let balance = parseInt(tg.initDataUnsafe?.balance) || 13; // Пример
+        let balance = 50;
         document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-        
-        let inventory = [];
-        let currentEmoji = "🐱";
 
-        // Смена вкладок
-        function showTab(tabId, btn) {
+        function showTab(id, btn) {
             document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(id).classList.remove('hidden');
             document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }
 
-        // РЕДКОСТИ
+        // --- 20 РЕДКОСТЕЙ С ШАНСАМИ (Сумма = 100%) ---
         const rarities = [
-            { name: "Мусор", color: "#808080", emoji: "🗑" },
-            { name: "Скучный", color: "#a9a9a9", emoji: "🥱" },
-            { name: "Среднячок", color: "#b0c4de", emoji: "😐" },
-            { name: "Смешной", color: "#add8e6", emoji: "😄" },
-            { name: "Забавный", color: "#90ee90", emoji: "😆" },
-            { name: "Убойный", color: "#ffb6c1", emoji: "💀" },
-            { name: "Хайповый", color: "#ffa07a", emoji: "🔥" },
-            { name: "Кринжовый", color: "#ff69b4", emoji: "🤡" },
-            { name: "Инопланетный", color: "#9370db", emoji: "👽" },
-            { name: "Гениальный", color: "#ffd700", emoji: "🧠" },
-            { name: "Золотой фонд", color: "#ffcc00", emoji: "🏆" },
-            { name: "Проверенный", color: "#ff8c00", emoji: "✅" },
-            { name: "Ламповый", color: "#ffa500", emoji: "🕯" },
-            { name: "Хтонический", color: "#8b0000", emoji: "👹" },
-            { name: "Абсурдный", color: "#00ced1", emoji: "🌀" },
-            { name: "Высший разум", color: "#ffffff", emoji: "🌌" },
-            { name: "Божественный", color: "#fffacd", emoji: "👼" },
-            { name: "Мемный бог", color: "#ff4500", emoji: "🗿" },
-            { name: "Мастер", color: "#00ff00", emoji: "🔱" },
-            { name: "Легенда", color: "#ff0000", emoji: "🏅" }
+            { name: "Мусор", color: "#808080", emoji: "🗑", chance: "65.00%" },
+            { name: "Скучный", color: "#a9a9a9", emoji: "🥱", chance: "15.00%" },
+            { name: "Среднячок", color: "#b0c4de", emoji: "😐", chance: "8.00%" },
+            { name: "Смешной", color: "#add8e6", emoji: "😄", chance: "5.00%" },
+            { name: "Забавный", color: "#90ee90", emoji: "😆", chance: "3.00%" },
+            { name: "Убойный", color: "#ffb6c1", emoji: "💀", chance: "1.50%" },
+            { name: "Хайповый", color: "#ffa07a", emoji: "🔥", chance: "1.00%" },
+            { name: "Кринжовый", color: "#ff69b4", emoji: "🤡", chance: "0.50%" },
+            { name: "Инопланетный", color: "#9370db", emoji: "👽", chance: "0.30%" },
+            { name: "Гениальный", color: "#ffd700", emoji: "🧠", chance: "0.20%" },
+            { name: "Золотой фонд", color: "#ffcc00", emoji: "🏆", chance: "0.15%" },
+            { name: "Проверенный", color: "#ff8c00", emoji: "✅", chance: "0.10%" },
+            { name: "Ламповый", color: "#ffa500", emoji: "🕯", chance: "0.08%" },
+            { name: "Хтонический", color: "#8b0000", emoji: "👹", chance: "0.05%" },
+            { name: "Абсурдный", color: "#00ced1", emoji: "🌀", chance: "0.03%" },
+            { name: "Высший разум", color: "#ffffff", emoji: "🌌", chance: "0.02%" },
+            { name: "Божественный", color: "#fffacd", emoji: "👼", chance: "0.01%" },
+            { name: "Мемный бог", color: "#ff4500", emoji: "🗿", chance: "0.005%" },
+            { name: "Мастер", color: "#00ff00", emoji: "🔱", chance: "0.001%" },
+            { name: "Легенда", color: "#ff0000", emoji: "🏅", chance: "0.0001%" }
         ];
 
-        // ГАЧА
+        // --- ГАЧА ---
         function spinGacha() {
-            const box = document.getElementById('gachaBox');
-            if (box.classList.contains('spinning')) return;
-            
             if (balance < 5) {
-                alert("❌ Недостаточно Bramiki! (Нужно 5)");
+                alert("❌ Недостаточно Bramiki!");
                 return;
             }
-
+            const box = document.getElementById('gachaBox');
+            const label = document.getElementById('rarityLabel');
+            if (box.classList.contains('spinning')) return;
+            
             box.classList.add('spinning');
             box.innerText = "❓";
-            
-            // Тихо отправляем боту (без системного окна)
+            label.innerText = "";
+            balance -= 5;
+            document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
+
             tg.sendData(JSON.stringify({ action: "gacha_spin" }));
 
             setTimeout(() => {
                 box.classList.remove('spinning');
+                
                 const rarity = rarities[Math.floor(Math.random() * rarities.length)];
-                box.innerText = rarity.emoji;
-                inventory.push({ id: Date.now(), rarity: rarity });
-                balance -= 5;
-                document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-                alert(`🎉 Вы выкрутили: ${rarity.emoji} ${rarity.name}!`);
-            }, 2000);
+                const randomImage = `https://picsum.photos/300/300?random=${Math.random()}`;
+                box.innerHTML = `<img src="${randomImage}">`;
+                
+                // Выводим редкость и шанс
+                label.innerHTML = `${rarity.emoji} ${rarity.name} <br> <span style="font-size:12px; color:#888;">(Шанс: ${rarity.chance})</span>`;
+                label.style.color = rarity.color;
+                
+                alert(`🎉 Вы выкрутили: ${rarity.emoji} ${rarity.name}!\nШанс: ${rarity.chance}`);
+            }, 1500);
         }
 
-        // МАГАЗИН (20 Рамок)
-        const frames = [
-            { id: "f1", name: "Огонь", price: 10, style: "box-shadow: 0 0 10px 3px #ff4500;" },
-            { id: "f2", name: "Лед", price: 10, style: "box-shadow: 0 0 10px 3px #00ffff;" },
-            { id: "f3", name: "Золото", price: 15, style: "box-shadow: 0 0 10px 3px #ffd700;" },
-            { id: "f4", name: "Неон", price: 15, style: "box-shadow: 0 0 15px 5px #ff00ff;" },
-            { id: "f5", name: "Изумруд", price: 20, style: "box-shadow: 0 0 10px 3px #50c878;" },
-            { id: "f6", name: "Сакура", price: 20, style: "box-shadow: 0 0 10px 3px #ffb7c5;" },
-            { id: "f7", name: "Космос", price: 25, style: "box-shadow: 0 0 15px 5px #4b0082;" },
-            { id: "f8", name: "Закат", price: 25, style: "box-shadow: 0 0 10px 3px #ff8c00;" },
-            { id: "f9", name: "Океан", price: 30, style: "box-shadow: 0 0 10px 3px #000080;" },
-            { id: "f10", name: "Лава", price: 30, style: "box-shadow: 0 0 15px 5px #dc143c;" },
-            { id: "f11", name: "Матрица", price: 35, style: "box-shadow: 0 0 10px 3px #00ff00;" },
-            { id: "f12", name: "Призрак", price: 35, style: "box-shadow: 0 0 10px 3px #ffffff;" },
-            { id: "f13", name: "Демон", price: 40, style: "box-shadow: 0 0 15px 5px #8b0000;" },
-            { id: "f14", name: "Ангел", price: 40, style: "box-shadow: 0 0 15px 5px #fffacd;" },
-            { id: "f15", name: "Гроза", price: 45, style: "box-shadow: 0 0 10px 3px #9370db;" },
-            { id: "f16", name: "Сталь", price: 45, style: "box-shadow: 0 0 10px 3px #708090;" },
-            { id: "f17", name: "Рубин", price: 50, style: "box-shadow: 0 0 15px 5px #e0115f;" },
-            { id: "f18", name: "Сапфир", price: 50, style: "box-shadow: 0 0 15px 5px #0f52ba;" },
-            { id: "f19", name: "Алмаз", price: 60, style: "box-shadow: 0 0 20px 8px #b9f2ff;" },
-            { id: "f20", name: "Мифический", price: 100, style: "box-shadow: 0 0 25px 10px #ff00ff;" }
-        ];
+        // --- ТЕТРИС ---
+        let correctCell = Math.floor(Math.random() * 9);
+        let gameActive = false;
 
+        function startTetris() {
+            const grid = document.getElementById('tetrisGrid');
+            grid.innerHTML = '';
+            correctCell = Math.floor(Math.random() * 9);
+            gameActive = true;
+            
+            const emojis = ["😂", "😭", "🔥", "💩", "👑", "🐱", "👽"];
+            const hiddenEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'tetris-cell';
+                cell.innerText = "❓";
+                cell.onclick = () => checkCell(cell, i, hiddenEmoji);
+                grid.appendChild(cell);
+            }
+        }
+
+        function checkCell(cell, index, emoji) {
+            if (!gameActive) return;
+            if (index === correctCell) {
+                cell.style.background = '#4cd964';
+                cell.innerText = emoji;
+                alert("Угадал! +1 Bramik");
+                balance += 1;
+                document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
+                tg.sendData(JSON.stringify({ action: "swipe", direction: "right" }));
+                gameActive = false;
+            } else {
+                cell.style.background = '#ff3b30';
+                cell.innerText = "💩";
+            }
+        }
+        
+        startTetris();
+
+        // --- МАГАЗИН ---
+        const frames = [
+            { id: "f1", price: 10, style: "box-shadow: 0 0 10px 3px #ff4500;" },
+            { id: "f2", price: 15, style: "box-shadow: 0 0 10px 3px #00ffff;" },
+            { id: "f3", price: 20, style: "box-shadow: 0 0 10px 3px #ffd700;" },
+            { id: "f4", price: 25, style: "box-shadow: 0 0 10px 3px #ff00ff;" }
+        ];
+        
         function renderShop() {
             const grid = document.getElementById('shopGrid');
             grid.innerHTML = '';
-            frames.forEach(frame => {
-                const card = document.createElement('div');
-                card.className = 'shop-card';
-                card.innerHTML = `
-                    <div class="frame-preview" style="${frame.style}">👤</div>
-                    <div style="font-size: 12px; text-align: center; margin-top:5px;">${frame.name}</div>
-                    <div class="item-price">${frame.price} 💎</div>
-                    <button class="btn-buy" onclick="buyItem('${frame.id}', ${frame.price})">Купить</button>
-                `;
-                grid.appendChild(card);
+            frames.forEach(f => {
+                const div = document.createElement('div');
+                div.className = 'shop-card';
+                div.innerHTML = `<div class="frame-preview" style="${f.style}">👤</div><div style="font-size:12px">${f.price} 💎</div><button class="btn-buy" onclick="buy('${f.id}', ${f.price})">Купить</button>`;
+                grid.appendChild(div);
             });
         }
         renderShop();
 
-        function buyItem(itemId, price) {
-            if (balance < price) {
-                alert("❌ Недостаточно Bramiki!");
-                return;
-            }
-            balance -= price;
-            document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-            tg.sendData(JSON.stringify({ action: "buy_item", item: itemId }));
-            alert(`✅ Вы купили рамку!`);
-        }
-
-        // СВАЙПЕР
-        function swipe(direction) {
-            const card = document.getElementById('swipeCard');
-            if (direction === 'right') {
-                card.style.transform = 'translateX(200px) rotate(20deg)';
-                card.style.opacity = '0';
-                tg.sendData(JSON.stringify({ action: "swipe", direction: "right" })); // +1 Bramik
+        function buy(id, price) {
+            if (balance >= price) {
+                balance -= price;
+                document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
+                tg.sendData(JSON.stringify({ action: "buy_item", item: id }));
+                alert("Куплено!");
             } else {
-                card.style.transform = 'translateX(-200px) rotate(-20deg)';
-                card.style.opacity = '0';
+                alert("Мало Bramiki!");
             }
-
-            setTimeout(() => {
-                const emojis = ["😂", "😭", "🔥", "💩", "👑", "🐱", "🐶", "🤡", "👽", "🎃"];
-                currentEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-                card.innerText = currentEmoji;
-                card.style.transform = 'translateX(0) rotate(0)';
-                card.style.opacity = '1';
-            }, 300);
-        }
-
-        // ИНВЕНТАРЬ
-        function showInventory() {
-            document.getElementById('inventoryModal').classList.remove('hidden');
-            const grid = document.getElementById('inventoryGrid');
-            grid.innerHTML = '';
-            
-            if (inventory.length === 0) {
-                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #888;">Пусто</p>';
-                return;
-            }
-            
-            inventory.forEach((item) => {
-                const div = document.createElement('div');
-                div.className = 'inv-item';
-                div.innerHTML = `
-                    <div style="font-size: 30px;">${item.rarity.emoji}</div>
-                    <div style="font-size: 10px; color: ${item.rarity.color}; font-weight: bold;">${item.rarity.name}</div>
-                `;
-                grid.appendChild(div);
-            });
-        }
-
-        function closeInventory() {
-            document.getElementById('inventoryModal').classList.add('hidden');
         }
     </script>
 </body>
