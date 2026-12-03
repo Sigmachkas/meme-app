@@ -1,0 +1,16 @@
+{
+  "name": "Meme Games",
+  "short_name": "Memes",
+  "description": "Твоя личная лента мемов и мини-игры",
+  "start_url": "/meme-app/index.html",
+  "display": "standalone",
+  "background_color": "#0f0f13",
+  "theme_color": "#6c5ce7",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
