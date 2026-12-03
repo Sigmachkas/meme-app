@@ -33,9 +33,18 @@
             border-bottom: 1px solid rgba(255,255,255,0.05);
         }
         .user-info { display: flex; align-items: center; gap: 10px; }
-        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .user-avatar { 
+            width: 45px; height: 45px; border-radius: 50%; 
+            background: var(--accent); display: flex; align-items: center; justify-content: center; 
+            font-size: 20px; overflow: hidden; border: 2px solid var(--accent);
+        }
+        .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .user-name { font-weight: bold; font-size: 16px; }
-        .balance { background: var(--card-bg); padding: 8px 12px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); }
+        .balance { 
+            background: var(--card-bg); padding: 8px 15px; border-radius: 20px; 
+            font-weight: bold; color: var(--gold); border: 1px solid var(--gold); 
+            display: flex; align-items: center; gap: 5px;
+        }
 
         /* Навигация */
         .nav {
@@ -81,21 +90,17 @@
             100% { transform: rotate(0deg) scale(1); }
         }
 
-        /* МАГАЗИН (Красивые карточки) */
-        .shop-grid { display: flex; flex-direction: column; gap: 15px; width: 90%; max-width: 400px; }
+        /* МАГАЗИН (Рамки) */
+        .shop-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; width: 100%; max-width: 400px; }
         .shop-card {
-            background: linear-gradient(145deg, #1c1c24, #141419); padding: 20px; border-radius: 20px;
-            display: flex; justify-content: space-between; align-items: center;
-            border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            transition: 0.3s;
+            background: var(--card-bg); padding: 15px; border-radius: 20px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border: 1px solid rgba(255,255,255,0.05); width: 100px; transition: 0.3s;
         }
-        .shop-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-        .shop-icon { font-size: 40px; margin-right: 15px; animation: float 3s ease-in-out infinite; }
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0px); } }
-        .item-info { display: flex; flex-direction: column; flex: 1; }
-        .item-title { font-weight: bold; font-size: 16px; color: #fff; }
-        .item-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        .shop-card:hover { transform: scale(1.05); border-color: var(--accent); }
+        .frame-preview { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 10px; }
         .item-price { color: var(--gold); font-size: 14px; font-weight: bold; margin-top: 5px; }
+        .btn-buy { background: var(--accent); color: white; border: none; padding: 8px 15px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
 
         /* ИНВЕНТАРЬ */
         .inventory-grid {
@@ -107,18 +112,17 @@
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             border: 1px solid #333;
         }
-        .inv-rarity { font-size: 10px; margin-top: 5px; text-align: center; font-weight: bold; }
 
-        /* СВАЙПЕР (Игра) */
+        /* СВАЙПЕР */
         .swipe-container { width: 90%; max-width: 350px; height: 400px; position: relative; display: flex; justify-content: center; align-items: center; margin-top: 20px; }
         .swipe-card {
             position: absolute; width: 100%; height: 100%; background: var(--card-bg); border-radius: 20px;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #333; font-size: 80px;
-            transition: transform 0.3s, opacity 0.3s;
+            transition: transform 0.3s, opacity 0.3s; cursor: grab;
         }
-        .swipe-buttons { display: flex; gap: 20px; margin-top: 20px; }
-        .btn-swipe { width: 60px; height: 60px; border-radius: 50%; border: none; font-size: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .swipe-buttons { display: flex; gap: 30px; margin-top: 20px; }
+        .btn-swipe { width: 70px; height: 70px; border-radius: 50%; border: none; font-size: 35px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
         .btn-dislike { background: var(--danger); color: white; }
         .btn-like { background: var(--success); color: white; }
         .btn-swipe:active { transform: scale(0.9); }
@@ -130,15 +134,13 @@
             transition: 0.2s; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3); margin-top: 10px;
         }
         .btn-main:active { transform: scale(0.96); background: var(--accent-hover); }
-        .btn-buy { background: var(--gold); box-shadow: 0 4px 15px rgba(255, 159, 10, 0.3); padding: 10px 20px; width: auto; border-radius: 10px; font-weight: bold; }
-        .btn-buy:active { background: #e68a00; }
     </style>
 </head>
 <body>
     <!-- Шапка с профилем -->
     <div class="header">
         <div class="user-info">
-            <div class="user-avatar" id="avatarIcon">😎</div>
+            <div class="user-avatar" id="avatarBox">😎</div>
             <div class="user-name" id="userName">Загрузка...</div>
         </div>
         <div class="balance" id="balanceDisplay">💎 0</div>
@@ -172,37 +174,18 @@
         </div>
     </div>
 
-    <!-- МАГАЗИН (Красивый) -->
+    <!-- МАГАЗИН (Рамки) -->
     <div id="shop" class="content hidden">
-        <h3 style="margin-top:0;">Магазин</h3>
-        <div class="shop-grid">
-            <div class="shop-card">
-                <div class="shop-icon">👑</div>
-                <div class="item-info">
-                    <span class="item-title">Легендарный мем</span>
-                    <span class="item-desc">Эксклюзивный мем в чат</span>
-                    <span class="item-price">75 Bramiki</span>
-                </div>
-                <button class="btn-buy" onclick="buyItem('legendary')">Купить</button>
-            </div>
-            <div class="shop-card">
-                <div class="shop-icon">⭐</div>
-                <div class="item-info">
-                    <span class="item-title">Рамка профиля</span>
-                    <span class="item-desc">Стильная рамка</span>
-                    <span class="item-price">30 Bramiki</span>
-                </div>
-                <button class="btn-buy" onclick="buyItem('frame')">Купить</button>
-            </div>
+        <h3 style="margin-top:0;">Магазин рамок</h3>
+        <div class="shop-grid" id="shopGrid">
+            <!-- Рамки генерируются в JS -->
         </div>
     </div>
 
     <!-- ИНВЕНТАРЬ (Оверлей) -->
     <div id="inventoryModal" class="content hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 100;">
         <h3 style="margin-top:0;">Инвентарь</h3>
-        <div class="inventory-grid" id="inventoryGrid">
-            <!-- Мемы из инвентаря -->
-        </div>
+        <div class="inventory-grid" id="inventoryGrid"></div>
         <button class="btn-main" style="width: 80%; margin-top: 20px;" onclick="closeInventory()">Назад</button>
     </div>
 
@@ -212,19 +195,25 @@
         tg.setHeaderColor('#0f0f13');
         tg.setBackgroundColor('#0f0f13');
 
-        // Данные пользователя (заглушка, в реальности приходит из бота)
+        // Получаем данные пользователя из Telegram
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
-            document.getElementById('avatarIcon').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
+            if (user.photo_url) {
+                document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+            } else {
+                document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
+            }
         }
 
-        // Баланс (заглушка, мы обновим его из бота)
-        let balance = 50;
+        // Баланс (заглушка, в реальности бот передаст реальный баланс через initData)
+        let balance = parseInt(tg.initDataUnsafe?.balance) || 13; // Пример
         document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
         
         let inventory = [];
+        let currentEmoji = "🐱";
 
+        // Смена вкладок
         function showTab(tabId, btn) {
             document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
             document.getElementById(tabId).classList.remove('hidden');
@@ -261,46 +250,91 @@
             const box = document.getElementById('gachaBox');
             if (box.classList.contains('spinning')) return;
             
+            if (balance < 5) {
+                alert("❌ Недостаточно Bramiki! (Нужно 5)");
+                return;
+            }
+
             box.classList.add('spinning');
             box.innerText = "❓";
             
-            // Отправляем данные без системного сообщения (просто передаем в бота)
+            // Тихо отправляем боту (без системного окна)
             tg.sendData(JSON.stringify({ action: "gacha_spin" }));
 
             setTimeout(() => {
                 box.classList.remove('spinning');
-                
-                // Выбираем редкость
-                const rarityIndex = Math.floor(Math.random() * rarities.length);
-                const rarity = rarities[rarityIndex];
-                
+                const rarity = rarities[Math.floor(Math.random() * rarities.length)];
                 box.innerText = rarity.emoji;
                 inventory.push({ id: Date.now(), rarity: rarity });
-                
-                alert(`🎉 Вы выкрутили: ${rarity.emoji} ${rarity.name}!\n\nМем отправлен вам в чат!`);
+                balance -= 5;
+                document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
+                alert(`🎉 Вы выкрутили: ${rarity.emoji} ${rarity.name}!`);
             }, 2000);
         }
 
-        // МАГАЗИН
-        function buyItem(itemId) {
+        // МАГАЗИН (20 Рамок)
+        const frames = [
+            { id: "f1", name: "Огонь", price: 10, style: "box-shadow: 0 0 10px 3px #ff4500;" },
+            { id: "f2", name: "Лед", price: 10, style: "box-shadow: 0 0 10px 3px #00ffff;" },
+            { id: "f3", name: "Золото", price: 15, style: "box-shadow: 0 0 10px 3px #ffd700;" },
+            { id: "f4", name: "Неон", price: 15, style: "box-shadow: 0 0 15px 5px #ff00ff;" },
+            { id: "f5", name: "Изумруд", price: 20, style: "box-shadow: 0 0 10px 3px #50c878;" },
+            { id: "f6", name: "Сакура", price: 20, style: "box-shadow: 0 0 10px 3px #ffb7c5;" },
+            { id: "f7", name: "Космос", price: 25, style: "box-shadow: 0 0 15px 5px #4b0082;" },
+            { id: "f8", name: "Закат", price: 25, style: "box-shadow: 0 0 10px 3px #ff8c00;" },
+            { id: "f9", name: "Океан", price: 30, style: "box-shadow: 0 0 10px 3px #000080;" },
+            { id: "f10", name: "Лава", price: 30, style: "box-shadow: 0 0 15px 5px #dc143c;" },
+            { id: "f11", name: "Матрица", price: 35, style: "box-shadow: 0 0 10px 3px #00ff00;" },
+            { id: "f12", name: "Призрак", price: 35, style: "box-shadow: 0 0 10px 3px #ffffff;" },
+            { id: "f13", name: "Демон", price: 40, style: "box-shadow: 0 0 15px 5px #8b0000;" },
+            { id: "f14", name: "Ангел", price: 40, style: "box-shadow: 0 0 15px 5px #fffacd;" },
+            { id: "f15", name: "Гроза", price: 45, style: "box-shadow: 0 0 10px 3px #9370db;" },
+            { id: "f16", name: "Сталь", price: 45, style: "box-shadow: 0 0 10px 3px #708090;" },
+            { id: "f17", name: "Рубин", price: 50, style: "box-shadow: 0 0 15px 5px #e0115f;" },
+            { id: "f18", name: "Сапфир", price: 50, style: "box-shadow: 0 0 15px 5px #0f52ba;" },
+            { id: "f19", name: "Алмаз", price: 60, style: "box-shadow: 0 0 20px 8px #b9f2ff;" },
+            { id: "f20", name: "Мифический", price: 100, style: "box-shadow: 0 0 25px 10px #ff00ff;" }
+        ];
+
+        function renderShop() {
+            const grid = document.getElementById('shopGrid');
+            grid.innerHTML = '';
+            frames.forEach(frame => {
+                const card = document.createElement('div');
+                card.className = 'shop-card';
+                card.innerHTML = `
+                    <div class="frame-preview" style="${frame.style}">👤</div>
+                    <div style="font-size: 12px; text-align: center; margin-top:5px;">${frame.name}</div>
+                    <div class="item-price">${frame.price} 💎</div>
+                    <button class="btn-buy" onclick="buyItem('${frame.id}', ${frame.price})">Купить</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        renderShop();
+
+        function buyItem(itemId, price) {
+            if (balance < price) {
+                alert("❌ Недостаточно Bramiki!");
+                return;
+            }
+            balance -= price;
+            document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
             tg.sendData(JSON.stringify({ action: "buy_item", item: itemId }));
+            alert(`✅ Вы купили рамку!`);
         }
 
         // СВАЙПЕР
-        let currentEmoji = "🐱";
         function swipe(direction) {
             const card = document.getElementById('swipeCard');
-            
             if (direction === 'right') {
                 card.style.transform = 'translateX(200px) rotate(20deg)';
                 card.style.opacity = '0';
+                tg.sendData(JSON.stringify({ action: "swipe", direction: "right" })); // +1 Bramik
             } else {
                 card.style.transform = 'translateX(-200px) rotate(-20deg)';
                 card.style.opacity = '0';
             }
-
-            // Отправляем в бота действие
-            tg.sendData(JSON.stringify({ action: "swipe", direction: direction }));
 
             setTimeout(() => {
                 const emojis = ["😂", "😭", "🔥", "💩", "👑", "🐱", "🐶", "🤡", "👽", "🎃"];
@@ -322,14 +356,12 @@
                 return;
             }
             
-            inventory.sort((a, b) => rarities.indexOf(b.rarity) - rarities.indexOf(a.rarity));
-            
             inventory.forEach((item) => {
                 const div = document.createElement('div');
                 div.className = 'inv-item';
                 div.innerHTML = `
                     <div style="font-size: 30px;">${item.rarity.emoji}</div>
-                    <div class="inv-rarity" style="color: ${item.rarity.color};">${item.rarity.name}</div>
+                    <div style="font-size: 10px; color: ${item.rarity.color}; font-weight: bold;">${item.rarity.name}</div>
                 `;
                 grid.appendChild(div);
             });
@@ -337,13 +369,6 @@
 
         function closeInventory() {
             document.getElementById('inventoryModal').classList.add('hidden');
-        }
-
-        // PWA
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/meme-app/sw.js').catch(err => console.log('SW err', err));
-            });
         }
     </script>
 </body>
