@@ -54,6 +54,12 @@
         .quiz-btn { background: var(--card-bg); border: 1px solid #444; color: white; padding: 15px; border-radius: 10px; font-size: 16px; cursor: pointer; transition: 0.2s; }
         .quiz-btn:active { background: var(--accent); }
 
+        /* Магазин */
+        .shop-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
+        .shop-card { background: var(--card-bg); padding: 12px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; width: 80px; border: 1px solid #333; }
+        .frame-preview { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 5px; }
+        .btn-buy { background: var(--accent); color: white; border: none; padding: 6px; border-radius: 6px; font-size: 12px; cursor: pointer; width: 100%; margin-top: 5px; }
+
         /* Кнопки */
         .btn-main { padding: 14px; border-radius: 12px; background: var(--accent); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.2s; }
         .btn-main:active { transform: scale(0.96); }
@@ -72,9 +78,10 @@
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)">🎰 Гача</button>
         <button onclick="showTab('gamesMenu', this)">🎮 Игры</button>
+        <button onclick="showTab('shop', this)">🛒 Магазин</button>
     </div>
 
-    <!-- ГАЧА -->
+    <!-- ГАЧА (Колесо) -->
     <div id="gacha" class="content">
         <h3 style="margin:0;">Колесо Фортуны</h3>
         <div class="wheel-container">
@@ -119,17 +126,20 @@
         </div>
     </div>
 
+    <!-- МАГАЗИН -->
+    <div id="shop" class="content hidden">
+        <h3 style="margin:0;">Рамки профиля</h3>
+        <div class="shop-grid" id="shopGrid"></div>
+    </div>
+
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
-        tg.ready();
 
         // --- 1. ПРОФИЛЬ ИЗ TELEGRAM ---
         const user = tg.initDataUnsafe?.user;
         if (user) {
-            // Ник
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
-            // Аватарка
             if (user.photo_url) {
                 document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
             } else {
@@ -137,38 +147,37 @@
             }
         }
 
-        // --- 2. ЗАГРУЗКА БАЛАНСА ---
-        // Мы ждем данные от бота (через initDataUnsafe.balance)
-        // Если бот не передал, ставим 0.
-        let balance = parseInt(tg.initDataUnsafe?.balance) || 0;
-        
-        // Обновляем экран при загрузке
+        // --- 2. ЗАГРУЗКА БАЛАНСА ИЗ ОБЛАКА TELEGRAM ---
+        let balance = 100; // Значение по умолчанию
+
         function updateBalanceUI() {
             document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
         }
-        updateBalanceUI();
 
-        // Отправляем боту при закрытии (чтобы сохранить)
-        function saveBalanceToBot() {
-            if (tg.sendData) {
-                tg.sendData(JSON.stringify({ 
-                    action: "save_balance", 
-                    balance: balance 
-                }));
+        function saveBalanceToCloud() {
+            if (tg.CloudStorage) {
+                tg.CloudStorage.setItem('user_balance', balance.toString(), (err, success) => {
+                    if (err) console.log("Ошибка сохранения баланса", err);
+                });
             }
         }
 
-        // Отслеживаем закрытие приложения
-        window.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'hidden') {
-                saveBalanceToBot();
-            }
-        });
+        // Загружаем баланс при старте
+        if (tg.CloudStorage) {
+            tg.CloudStorage.getItem('user_balance', (err, value) => {
+                if (!err && value) {
+                    balance = parseInt(value);
+                }
+                updateBalanceUI();
+            });
+        } else {
+            updateBalanceUI();
+        }
 
         function updateBalance(newBalance) {
             balance = newBalance;
             updateBalanceUI();
-            saveBalanceToBot();
+            saveBalanceToCloud();
         }
 
         function showTab(id, btn) {
@@ -264,7 +273,6 @@
                 const rarity = rarities[selectedIndex];
                 const label = document.getElementById('rarityLabel');
                 
-                // Начисляем награду
                 updateBalance(balance + rarity.reward);
 
                 label.innerHTML = `🎉 ${rarity.name} <br><span style="color:var(--gold)">+${rarity.reward} 💎</span>`;
@@ -275,7 +283,7 @@
         // ==========================================
         // 4. ТЕТРИС
         // ==========================================
-        // (Код Тетриса остается без изменений, он не требует API)
+        // (Код Тетриса остается без изменений, но использует updateBalance для начисления очков)
         const COLS = 10;
         const ROWS = 20;
         let board = [];
@@ -440,6 +448,37 @@
                 startQuiz();
             } else {
                 alert("❌ Неправильно!");
+            }
+        }
+
+        // ==========================================
+        // 6. МАГАЗИН
+        // ==========================================
+        const frames = [
+            { id: "f1", price: 10, style: "box-shadow: 0 0 10px 3px #ff4500;" },
+            { id: "f2", price: 15, style: "box-shadow: 0 0 10px 3px #00ffff;" },
+            { id: "f3", price: 20, style: "box-shadow: 0 0 10px 3px #ffd700;" },
+            { id: "f4", price: 25, style: "box-shadow: 0 0 10px 3px #ff00ff;" }
+        ];
+        
+        function renderShop() {
+            const grid = document.getElementById('shopGrid');
+            grid.innerHTML = '';
+            frames.forEach(f => {
+                const div = document.createElement('div');
+                div.className = 'shop-card';
+                div.innerHTML = `<div class="frame-preview" style="${f.style}">👤</div><div style="font-size:12px">${f.price} 💎</div><button class="btn-buy" onclick="buy('${f.id}', ${f.price})">Купить</button>`;
+                grid.appendChild(div);
+            });
+        }
+        renderShop();
+
+        function buy(id, price) {
+            if (balance >= price) {
+                updateBalance(balance - price);
+                alert("Куплено! (Рамка активна)");
+            } else {
+                alert("Мало Bramiki!");
             }
         }
     </script>
