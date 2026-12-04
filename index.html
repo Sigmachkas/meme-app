@@ -54,12 +54,6 @@
         .quiz-btn { background: var(--card-bg); border: 1px solid #444; color: white; padding: 15px; border-radius: 10px; font-size: 16px; cursor: pointer; transition: 0.2s; }
         .quiz-btn:active { background: var(--accent); }
 
-        /* Магазин */
-        .shop-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
-        .shop-card { background: var(--card-bg); padding: 12px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; width: 80px; border: 1px solid #333; }
-        .frame-preview { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 5px; }
-        .btn-buy { background: var(--accent); color: white; border: none; padding: 6px; border-radius: 6px; font-size: 12px; cursor: pointer; width: 100%; margin-top: 5px; }
-
         /* Кнопки */
         .btn-main { padding: 14px; border-radius: 12px; background: var(--accent); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.2s; }
         .btn-main:active { transform: scale(0.96); }
@@ -72,16 +66,15 @@
             <div class="user-avatar" id="avatarBox">😎</div>
             <div class="user-name" id="userName">Загрузка...</div>
         </div>
-        <div class="balance" id="balanceDisplay">💎 100</div>
+        <div class="balance" id="balanceDisplay">💎 ...</div>
     </div>
 
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)">🎰 Гача</button>
         <button onclick="showTab('gamesMenu', this)">🎮 Игры</button>
-        <button onclick="showTab('shop', this)">🛒 Магазин</button>
     </div>
 
-    <!-- ГАЧА (Колесо) -->
+    <!-- ГАЧА -->
     <div id="gacha" class="content">
         <h3 style="margin:0;">Колесо Фортуны</h3>
         <div class="wheel-container">
@@ -121,26 +114,22 @@
         <div class="quiz-container">
             <h3 style="margin-top:0;">Угадай эмодзи</h3>
             <div class="quiz-question" id="quizQuestion">❓</div>
-            <div class="quiz-options" id="quizOptions">
-                <!-- Кнопки генерируются в JS -->
-            </div>
+            <div class="quiz-options" id="quizOptions"></div>
             <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
         </div>
-    </div>
-
-    <!-- МАГАЗИН -->
-    <div id="shop" class="content hidden">
-        <h3 style="margin:0;">Рамки профиля</h3>
-        <div class="shop-grid" id="shopGrid"></div>
     </div>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
+        tg.ready();
 
+        // --- 1. ПРОФИЛЬ ИЗ TELEGRAM ---
         const user = tg.initDataUnsafe?.user;
         if (user) {
+            // Ник
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
+            // Аватарка
             if (user.photo_url) {
                 document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
             } else {
@@ -148,12 +137,38 @@
             }
         }
 
-        let balance = 100;
-        document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-
-        function updateBalance() {
+        // --- 2. ЗАГРУЗКА БАЛАНСА ---
+        // Мы ждем данные от бота (через initDataUnsafe.balance)
+        // Если бот не передал, ставим 0.
+        let balance = parseInt(tg.initDataUnsafe?.balance) || 0;
+        
+        // Обновляем экран при загрузке
+        function updateBalanceUI() {
             document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-            tg.sendData(JSON.stringify({ action: "save_balance", balance: balance }));
+        }
+        updateBalanceUI();
+
+        // Отправляем боту при закрытии (чтобы сохранить)
+        function saveBalanceToBot() {
+            if (tg.sendData) {
+                tg.sendData(JSON.stringify({ 
+                    action: "save_balance", 
+                    balance: balance 
+                }));
+            }
+        }
+
+        // Отслеживаем закрытие приложения
+        window.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                saveBalanceToBot();
+            }
+        });
+
+        function updateBalance(newBalance) {
+            balance = newBalance;
+            updateBalanceUI();
+            saveBalanceToBot();
         }
 
         function showTab(id, btn) {
@@ -164,7 +179,7 @@
         }
 
         // ==========================================
-        // 1. КОЛЕСО ФОРТУНЫ
+        // 3. КОЛЕСО ФОРТУНЫ
         // ==========================================
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
@@ -226,8 +241,7 @@
             if (balance < 5) return alert("Мало Bramiki!");
 
             isSpinning = true;
-            balance -= 5;
-            updateBalance();
+            updateBalance(balance - 5);
             document.getElementById('rarityLabel').innerText = "";
 
             const randomNum = Math.random() * 100;
@@ -250,19 +264,18 @@
                 const rarity = rarities[selectedIndex];
                 const label = document.getElementById('rarityLabel');
                 
-                balance += rarity.reward;
-                updateBalance();
+                // Начисляем награду
+                updateBalance(balance + rarity.reward);
 
                 label.innerHTML = `🎉 ${rarity.name} <br><span style="color:var(--gold)">+${rarity.reward} 💎</span>`;
                 label.style.color = "#fff";
-                
             }, 4100);
         }
 
-
         // ==========================================
-        // 2. ТЕТРИС
+        // 4. ТЕТРИС
         // ==========================================
+        // (Код Тетриса остается без изменений, он не требует API)
         const COLS = 10;
         const ROWS = 20;
         let board = [];
@@ -300,11 +313,7 @@
         }
 
         function spawnPiece() {
-            const shapes = [
-                [[1,1],[1,1]],
-                [[1,1,1,1]],
-                [[1,0],[1,1]]
-            ];
+            const shapes = [ [[1,1],[1,1]], [[1,1,1,1]], [[1,0],[1,1]] ];
             const shape = shapes[Math.floor(Math.random() * shapes.length)];
             currentPiece = {
                 shape: shape,
@@ -392,40 +401,13 @@
             showTab('tetrisGame', document.querySelectorAll('.nav button')[1]);
         }
 
-        function stopTetris() {
-            if (gameInterval) clearInterval(gameInterval);
-        }
-
-        function moveTetris(dir) {
-            if (!currentPiece) return;
-            currentPiece.x += dir;
-            if (collision()) currentPiece.x -= dir;
-            drawBoard();
-            gameLoop();
-        }
-
-        function rotateTetris() {
-            if (!currentPiece) return;
-            const oldShape = currentPiece.shape;
-            const newShape = oldShape[0].map((_, i) => oldShape.map(row => row[i]).reverse());
-            currentPiece.shape = newShape;
-            if (collision()) currentPiece.shape = oldShape;
-            drawBoard();
-            gameLoop();
-        }
-
-        function dropTetris() {
-            if (!currentPiece) return;
-            while (!collision()) {
-                currentPiece.y++;
-            }
-            currentPiece.y--;
-            gameLoop();
-        }
-
+        function stopTetris() { if (gameInterval) clearInterval(gameInterval); }
+        function moveTetris(dir) { if (!currentPiece) return; currentPiece.x += dir; if (collision()) currentPiece.x -= dir; drawBoard(); gameLoop(); }
+        function rotateTetris() { if (!currentPiece) return; const old = currentPiece.shape; currentPiece.shape = old[0].map((_, i) => old.map(row => row[i]).reverse()); if (collision()) currentPiece.shape = old; drawBoard(); gameLoop(); }
+        function dropTetris() { if (!currentPiece) return; while (!collision()) currentPiece.y++; currentPiece.y--; gameLoop(); }
 
         // ==========================================
-        // 3. УГАДАЙКА
+        // 5. УГАДАЙКА
         // ==========================================
         const quizData = [
             { q: "🍎", options: ["Яблоко", "Груша", "Апельсин", "Банан"], answer: "Яблоко" },
@@ -441,7 +423,6 @@
             document.getElementById('quizQuestion').innerText = currentQuiz.q;
             const optionsEl = document.getElementById('quizOptions');
             optionsEl.innerHTML = '';
-            
             currentQuiz.options.forEach(opt => {
                 const btn = document.createElement('button');
                 btn.className = 'quiz-btn';
@@ -449,51 +430,16 @@
                 btn.onclick = () => checkQuizAnswer(opt);
                 optionsEl.appendChild(btn);
             });
-            
             showTab('quizGame', document.querySelectorAll('.nav button')[1]);
         }
 
         function checkQuizAnswer(opt) {
             if (opt === currentQuiz.answer) {
                 alert("🎉 Правильно! +1 Bramik");
-                balance += 1;
-                updateBalance();
-                startQuiz(); // Следующий вопрос
+                updateBalance(balance + 1);
+                startQuiz();
             } else {
                 alert("❌ Неправильно!");
-            }
-        }
-
-
-        // ==========================================
-        // 4. МАГАЗИН
-        // ==========================================
-        const frames = [
-            { id: "f1", price: 10, style: "box-shadow: 0 0 10px 3px #ff4500;" },
-            { id: "f2", price: 15, style: "box-shadow: 0 0 10px 3px #00ffff;" },
-            { id: "f3", price: 20, style: "box-shadow: 0 0 10px 3px #ffd700;" },
-            { id: "f4", price: 25, style: "box-shadow: 0 0 10px 3px #ff00ff;" }
-        ];
-        
-        function renderShop() {
-            const grid = document.getElementById('shopGrid');
-            grid.innerHTML = '';
-            frames.forEach(f => {
-                const div = document.createElement('div');
-                div.className = 'shop-card';
-                div.innerHTML = `<div class="frame-preview" style="${f.style}">👤</div><div style="font-size:12px">${f.price} 💎</div><button class="btn-buy" onclick="buy('${f.id}', ${f.price})">Купить</button>`;
-                grid.appendChild(div);
-            });
-        }
-        renderShop();
-
-        function buy(id, price) {
-            if (balance >= price) {
-                balance -= price;
-                updateBalance();
-                alert("Куплено! (Рамка активна)");
-            } else {
-                alert("Мало Bramiki!");
             }
         }
     </script>
