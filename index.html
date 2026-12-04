@@ -12,7 +12,7 @@
         body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         
         /* Шапка */
-        .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card-bg); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card-bg); border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; }
         .user-info { display: flex; align-items: center; gap: 10px; }
         .user-avatar { width: 45px; height: 45px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; border: 2px solid var(--accent); }
         .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -26,7 +26,7 @@
         .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 15px; overflow-y: auto; }
         .hidden { display: none !important; }
 
-        /* Колесо */
+        /* Колесо (Гача) */
         .wheel-container { position: relative; width: 280px; height: 280px; margin: 20px 0; border-radius: 50%; box-shadow: 0 0 30px rgba(108, 92, 231, 0.3); }
         .wheel { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--gold); position: relative; overflow: hidden; transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
         .pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 25px solid var(--gold); z-index: 10; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
@@ -47,19 +47,23 @@
         .control-btn { background: var(--card-bg); color: white; border: 1px solid #444; padding: 12px 20px; border-radius: 10px; font-size: 18px; cursor: pointer; transition: 0.1s; }
         .control-btn:active { background: var(--accent); }
 
-        /* Угадайка */
-        .quiz-container { width: 100%; max-width: 320px; text-align: center; }
-        .quiz-question { font-size: 40px; margin: 20px 0; font-weight: bold; }
-        .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .quiz-btn { background: var(--card-bg); border: 1px solid #444; color: white; padding: 15px; border-radius: 10px; font-size: 16px; cursor: pointer; transition: 0.2s; }
-        .quiz-btn:active { background: var(--accent); }
+        /* Угадайка (Мемори) */
+        .memory-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; width: 100%; max-width: 340px; margin: 0 auto; }
+        .memory-card { background: var(--card-bg); border-radius: 8px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; border: 2px solid #333; transition: 0.3s; }
+        .memory-card.flipped { background: var(--accent); transform: rotateY(180deg); }
+        .memory-card.matched { background: var(--success); opacity: 0.5; pointer-events: none; }
 
-        /* Магазин */
-        .shop-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
-        .shop-card { background: var(--card-bg); padding: 12px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; width: 80px; border: 1px solid #333; }
-        .frame-preview { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 5px; }
-        .btn-buy { background: var(--accent); color: white; border: none; padding: 6px; border-radius: 6px; font-size: 12px; cursor: pointer; width: 100%; margin-top: 5px; }
+        /* Слоты (Барабан) */
+        .slots-container { display: flex; gap: 10px; margin: 20px 0; }
+        .slot-reel { width: 70px; height: 90px; background: #111; border: 2px solid #444; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 40px; overflow: hidden; position: relative; }
+        .slot-symbol { position: absolute; transition: transform 0.1s; }
+        .bet-controls { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+        .bet-input { background: var(--card-bg); color: white; border: 1px solid #444; padding: 10px; border-radius: 8px; width: 80px; text-align: center; }
 
+        /* Модальное окно */
+        .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-content { background: var(--card-bg); padding: 30px; border-radius: 20px; text-align: center; border: 1px solid var(--accent); }
+        
         /* Кнопки */
         .btn-main { padding: 14px; border-radius: 12px; background: var(--accent); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.2s; }
         .btn-main:active { transform: scale(0.96); }
@@ -78,7 +82,6 @@
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)">🎰 Гача</button>
         <button onclick="showTab('gamesMenu', this)">🎮 Игры</button>
-        <button onclick="showTab('shop', this)">🛒 Магазин</button>
     </div>
 
     <!-- ГАЧА (Колесо) -->
@@ -97,7 +100,8 @@
         <h3 style="margin:0;">Мини-игры</h3>
         <div class="games-menu">
             <div class="game-btn" onclick="startTetris()">🧩 Тетрис</div>
-            <div class="game-btn" onclick="startQuiz()">🧠 Угадайка</div>
+            <div class="game-btn" onclick="startMemory()">🧠 Угадайка (Мемори)</div>
+            <div class="game-btn" onclick="startSlots()">🎰 Барабан (Слоты)</div>
         </div>
     </div>
 
@@ -116,60 +120,67 @@
         </div>
     </div>
 
-    <!-- УГАДАЙКА -->
+    <!-- УГАДАЙКА (МЕМОРИ) -->
     <div id="quizGame" class="content hidden">
-        <div class="quiz-container">
-            <h3 style="margin-top:0;">Угадай эмодзи</h3>
-            <div class="quiz-question" id="quizQuestion">❓</div>
-            <div class="quiz-options" id="quizOptions"></div>
-            <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
-        </div>
+        <h3 style="margin-top:0;">Найди пару</h3>
+        <p style="font-size:12px; color:#888; margin-top:0; margin-bottom:10px;">Найди все 15 пар!</p>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
-    <!-- МАГАЗИН -->
-    <div id="shop" class="content hidden">
-        <h3 style="margin:0;">Рамки профиля</h3>
-        <div class="shop-grid" id="shopGrid"></div>
+    <!-- БАРАБАН (СЛОТЫ) -->
+    <div id="slotsGame" class="content hidden">
+        <h3 style="margin-top:0;">Барабан</h3>
+        <p style="font-size:12px; color:#888;">Собери 3️⃣ семерки и умножь ставку на 5!</p>
+        
+        <div class="slots-container">
+            <div class="slot-reel" id="reel0">❓</div>
+            <div class="slot-reel" id="reel1">❓</div>
+            <div class="slot-reel" id="reel2">❓</div>
+        </div>
+
+        <div class="bet-controls">
+            <span>Ставка:</span>
+            <input type="number" id="betAmount" class="bet-input" value="10" min="1" step="1">
+        </div>
+        <button class="btn-main" onclick="spinSlots()" id="spinSlotsBtn">Крутить</button>
+        
+        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО (GAME OVER / WIN) -->
+    <div id="gameOverModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modalTitle">Игра окончена!</h2>
+            <p id="modalScore">Ваш счет: 0</p>
+            <p id="modalReward" style="color: var(--gold); font-weight: bold;">Выигрыш: 0 💎</p>
+            <button class="btn-main" onclick="closeModal()">ОК</button>
+        </div>
     </div>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // --- 1. ПРОФИЛЬ ИЗ TELEGRAM ---
+        // --- 1. ПРОФИЛЬ ---
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
-            if (user.photo_url) {
-                document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
-            } else {
-                document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
-            }
+            if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+            else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
         }
 
-        // --- 2. БАЛАНС (Синхронизация с облаком) ---
+        // --- 2. БАЛАНС ---
         let balance = 100;
-        function updateBalanceUI() {
-            document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-        }
-        function saveBalanceToCloud() {
-            if (tg.CloudStorage) {
-                tg.CloudStorage.setItem('user_balance', balance.toString());
-            }
-        }
+        function updateBalanceUI() { document.getElementById('balanceDisplay').innerText = `💎 ${balance}`; }
+        function saveBalanceToCloud() { if (tg.CloudStorage) tg.CloudStorage.setItem('user_balance', balance.toString()); }
         if (tg.CloudStorage) {
             tg.CloudStorage.getItem('user_balance', (err, value) => {
                 if (!err && value) balance = parseInt(value);
                 updateBalanceUI();
             });
-        } else {
-            updateBalanceUI();
-        }
-        function updateBalance(newBalance) {
-            balance = newBalance;
-            updateBalanceUI();
-            saveBalanceToCloud();
-        }
+        } else { updateBalanceUI(); }
+        function updateBalance(newBalance) { balance = newBalance; updateBalanceUI(); saveBalanceToCloud(); }
 
         function showTab(id, btn) {
             document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
@@ -178,8 +189,17 @@
             btn.classList.add('active');
         }
 
+        // --- МОДАЛКА ---
+        function showModal(title, score, reward) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalScore').innerText = `Ваш счет: ${score}`;
+            document.getElementById('modalReward').innerText = `Выигрыш: ${reward} 💎`;
+            document.getElementById('gameOverModal').classList.remove('hidden');
+        }
+        function closeModal() { document.getElementById('gameOverModal').classList.add('hidden'); }
+
         // ==========================================
-        // 3. КОЛЕСО ФОРТУНЫ (Исправленный угол)
+        // 3. КОЛЕСО ФОРТУНЫ
         // ==========================================
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
@@ -214,20 +234,13 @@
 
         function drawWheel() {
             for (let i = 0; i < numSectors; i++) {
-                ctx.beginPath();
-                ctx.moveTo(centerX, centerY);
+                ctx.beginPath(); ctx.moveTo(centerX, centerY);
                 ctx.arc(centerX, centerY, radius, i * angleStep, (i + 1) * angleStep);
-                ctx.fillStyle = rarities[i].color;
-                ctx.fill();
-                ctx.strokeStyle = "#222";
-                ctx.lineWidth = 1;
-                ctx.stroke();
-
-                ctx.save();
-                ctx.translate(centerX, centerY);
+                ctx.fillStyle = rarities[i].color; ctx.fill();
+                ctx.strokeStyle = "#222"; ctx.lineWidth = 1; ctx.stroke();
+                ctx.save(); ctx.translate(centerX, centerY);
                 ctx.rotate(i * angleStep + angleStep / 2);
-                ctx.textAlign = "right";
-                ctx.fillStyle = "#000";
+                ctx.textAlign = "right"; ctx.fillStyle = "#000";
                 ctx.font = "bold 9px Arial";
                 ctx.fillText(rarities[i].name, radius - 10, 4);
                 ctx.restore();
@@ -236,17 +249,15 @@
         drawWheel();
 
         let isSpinning = false;
-        let currentRotation = 0; // Храним текущий угол в радианах
+        let currentRotation = 0;
 
         function spinGacha() {
             if (isSpinning) return;
             if (balance < 5) return alert("Мало Bramiki!");
-
             isSpinning = true;
             updateBalance(balance - 5);
             document.getElementById('rarityLabel').innerText = "";
 
-            // 1. Выбираем приз по шансам
             const randomNum = Math.random() * 100;
             let cumulativeChance = 0;
             let selectedIndex = 0;
@@ -255,34 +266,23 @@
                 if (randomNum <= cumulativeChance) { selectedIndex = i; break; }
             }
 
-            // 2. ВЫЧИСЛЕНИЕ УГЛА (ИСПРАВЛЕННОЕ)
-            // Вычисляем угол до центра выпавшего сектора.
-            // Затем вычитаем его из 360 (или 2*PI), чтобы повернуть колесо так,
-            // чтобы центр сектора оказался ровно на 12 часах (где стрелка).
             const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
-            
-            // Крутим на 5 полных оборотов вперед (2*PI * 5) 
-            // и добавляем разницу между 360 (PI*2) и углом сектора.
             const targetRotation = currentRotation + (2 * Math.PI * 5) + (2 * Math.PI - sectorCenterAngle) - (Math.PI / 2);
-            
             currentRotation = targetRotation;
             canvas.style.transform = `rotate(${currentRotation}rad)`;
 
-            // 3. Показываем результат после остановки
             setTimeout(() => {
                 isSpinning = false;
                 const rarity = rarities[selectedIndex];
                 const label = document.getElementById('rarityLabel');
-                
                 updateBalance(balance + rarity.reward);
-
                 label.innerHTML = `🎉 <span style="color:${rarity.color}">${rarity.name}</span> <br><span style="color:var(--gold)">+${rarity.reward} 💎</span>`;
             }, 5000);
         }
 
 
         // ==========================================
-        // 4. ТЕТРИС
+        // 4. ТЕТРИС (С наградой)
         // ==========================================
         const COLS = 10;
         const ROWS = 20;
@@ -290,6 +290,7 @@
         let currentPiece = null;
         let gameInterval = null;
         let score = 0;
+        let tetrisActive = false;
 
         function initBoard() {
             board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
@@ -304,63 +305,47 @@
                 }
             }
         }
-
         function drawBoard() {
             for (let r = 0; r < ROWS; r++) {
                 for (let c = 0; c < COLS; c++) {
                     const cell = document.getElementById(`cell-${r}-${c}`);
-                    if (board[r][c] !== 0) {
-                        cell.style.background = board[r][c];
-                        cell.classList.add('active');
-                    } else {
-                        cell.style.background = '#111';
-                        cell.classList.remove('active');
-                    }
+                    if (board[r][c] !== 0) { cell.style.background = board[r][c]; cell.classList.add('active'); }
+                    else { cell.style.background = '#111'; cell.classList.remove('active'); }
                 }
             }
         }
-
         function spawnPiece() {
             const shapes = [ [[1,1],[1,1]], [[1,1,1,1]], [[1,0],[1,1]] ];
             const shape = shapes[Math.floor(Math.random() * shapes.length)];
-            currentPiece = {
-                shape: shape,
-                x: Math.floor(COLS / 2) - Math.floor(shape[0].length / 2),
-                y: 0,
-                color: '#' + Math.floor(Math.random()*16777215).toString(16)
-            };
+            currentPiece = { shape: shape, x: Math.floor(COLS / 2) - Math.floor(shape[0].length / 2), y: 0, color: '#' + Math.floor(Math.random()*16777215).toString(16) };
             if (collision()) {
                 clearInterval(gameInterval);
-                alert("Игра окончена! Счет: " + score);
-                gameInterval = null;
+                tetrisActive = false;
+                // Начисляем награду: 1 Bramik за каждые 100 очков
+                let reward = Math.floor(score / 100);
+                if (reward > 0) updateBalance(balance + reward);
+                showModal("Игра окончена!", score, reward);
             }
         }
-
         function collision() {
             for (let r = 0; r < currentPiece.shape.length; r++) {
                 for (let c = 0; c < currentPiece.shape[r].length; c++) {
                     if (currentPiece.shape[r][c] !== 0) {
                         const boardX = currentPiece.x + c;
                         const boardY = currentPiece.y + r;
-                        if (boardX < 0 || boardX >= COLS || boardY >= ROWS || board[boardY][boardX] !== 0) {
-                            return true;
-                        }
+                        if (boardX < 0 || boardX >= COLS || boardY >= ROWS || board[boardY][boardX] !== 0) return true;
                     }
                 }
             }
             return false;
         }
-
         function mergePiece() {
             for (let r = 0; r < currentPiece.shape.length; r++) {
                 for (let c = 0; c < currentPiece.shape[r].length; c++) {
-                    if (currentPiece.shape[r][c] !== 0) {
-                        board[currentPiece.y + r][currentPiece.x + c] = currentPiece.color;
-                    }
+                    if (currentPiece.shape[r][c] !== 0) board[currentPiece.y + r][currentPiece.x + c] = currentPiece.color;
                 }
             }
         }
-
         function clearLines() {
             for (let r = ROWS - 1; r >= 0; r--) {
                 if (board[r].every(cell => cell !== 0)) {
@@ -372,16 +357,10 @@
                 }
             }
         }
-
         function gameLoop() {
-            if (!currentPiece) return;
+            if (!currentPiece || !tetrisActive) return;
             currentPiece.y++;
-            if (collision()) {
-                currentPiece.y--;
-                mergePiece();
-                clearLines();
-                spawnPiece();
-            }
+            if (collision()) { currentPiece.y--; mergePiece(); clearLines(); spawnPiece(); }
             drawBoard();
             if (currentPiece) {
                 for (let r = 0; r < currentPiece.shape.length; r++) {
@@ -398,88 +377,153 @@
                 }
             }
         }
-
         function startTetris() {
             initBoard();
             score = 0;
             document.getElementById('tetrisScore').innerText = score;
             spawnPiece();
             if (gameInterval) clearInterval(gameInterval);
+            tetrisActive = true;
             gameInterval = setInterval(gameLoop, 500);
             showTab('tetrisGame', document.querySelectorAll('.nav button')[1]);
         }
+        function stopTetris() { if (gameInterval) clearInterval(gameInterval); tetrisActive = false; }
+        function moveTetris(dir) { if (!currentPiece || !tetrisActive) return; currentPiece.x += dir; if (collision()) currentPiece.x -= dir; drawBoard(); gameLoop(); }
+        function rotateTetris() { if (!currentPiece || !tetrisActive) return; const old = currentPiece.shape; currentPiece.shape = old[0].map((_, i) => old.map(row => row[i]).reverse()); if (collision()) currentPiece.shape = old; drawBoard(); gameLoop(); }
+        function dropTetris() { if (!currentPiece || !tetrisActive) return; while (!collision()) currentPiece.y++; currentPiece.y--; gameLoop(); }
 
-        function stopTetris() { if (gameInterval) clearInterval(gameInterval); }
-        function moveTetris(dir) { if (!currentPiece) return; currentPiece.x += dir; if (collision()) currentPiece.x -= dir; drawBoard(); gameLoop(); }
-        function rotateTetris() { if (!currentPiece) return; const old = currentPiece.shape; currentPiece.shape = old[0].map((_, i) => old.map(row => row[i]).reverse()); if (collision()) currentPiece.shape = old; drawBoard(); gameLoop(); }
-        function dropTetris() { if (!currentPiece) return; while (!collision()) currentPiece.y++; currentPiece.y--; gameLoop(); }
 
         // ==========================================
-        // 5. УГАДАЙКА
+        // 5. УГАДАЙКА (МЕМОРИ - Найди пару)
         // ==========================================
-        const quizData = [
-            { q: "🍎", options: ["Яблоко", "Груша", "Апельсин", "Банан"], answer: "Яблоко" },
-            { q: "🐶", options: ["Кошка", "Собака", "Волк", "Лиса"], answer: "Собака" },
-            { q: "🚗", options: ["Самолет", "Поезд", "Машина", "Велосипед"], answer: "Машина" },
-            { q: "☀️", options: ["Луна", "Солнце", "Звезда", "Облако"], answer: "Солнце" },
-            { q: "🍕", options: ["Бургер", "Пицца", "Хот-дог", "Суши"], answer: "Пицца" }
-        ];
-        let currentQuiz = null;
+        const emojis = ["🐶", "🐱", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🐔", "🐧", "🐦"];
+        let memoryCards = [];
+        let firstCard = null;
+        let secondCard = null;
+        let lockBoard = false;
+        let matchedPairs = 0;
 
-        function startQuiz() {
-            currentQuiz = quizData[Math.floor(Math.random() * quizData.length)];
-            document.getElementById('quizQuestion').innerText = currentQuiz.q;
-            const optionsEl = document.getElementById('quizOptions');
-            optionsEl.innerHTML = '';
-            currentQuiz.options.forEach(opt => {
-                const btn = document.createElement('button');
-                btn.className = 'quiz-btn';
-                btn.innerText = opt;
-                btn.onclick = () => checkQuizAnswer(opt);
-                optionsEl.appendChild(btn);
-            });
+        function startMemory() {
             showTab('quizGame', document.querySelectorAll('.nav button')[1]);
-        }
-
-        function checkQuizAnswer(opt) {
-            if (opt === currentQuiz.answer) {
-                alert("🎉 Правильно! +1 Bramik");
-                updateBalance(balance + 1);
-                startQuiz();
-            } else {
-                alert("❌ Неправильно!");
-            }
-        }
-
-        // ==========================================
-        // 6. МАГАЗИН
-        // ==========================================
-        const frames = [
-            { id: "f1", price: 10, style: "box-shadow: 0 0 10px 3px #ff4500;" },
-            { id: "f2", price: 15, style: "box-shadow: 0 0 10px 3px #00ffff;" },
-            { id: "f3", price: 20, style: "box-shadow: 0 0 10px 3px #ffd700;" },
-            { id: "f4", price: 25, style: "box-shadow: 0 0 10px 3px #ff00ff;" }
-        ];
-        
-        function renderShop() {
-            const grid = document.getElementById('shopGrid');
+            const grid = document.getElementById('memoryGrid');
             grid.innerHTML = '';
-            frames.forEach(f => {
-                const div = document.createElement('div');
-                div.className = 'shop-card';
-                div.innerHTML = `<div class="frame-preview" style="${f.style}">👤</div><div style="font-size:12px">${f.price} 💎</div><button class="btn-buy" onclick="buy('${f.id}', ${f.price})">Купить</button>`;
-                grid.appendChild(div);
+            
+            // Создаем 30 карточек (15 пар)
+            memoryCards = [...emojis, ...emojis]; // 30 штук
+            memoryCards.sort(() => 0.5 - Math.random()); // Перемешиваем
+            
+            firstCard = null; secondCard = null; lockBoard = false; matchedPairs = 0;
+
+            memoryCards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+                card.innerText = "?";
+                card.onclick = () => flipCard(card);
+                grid.appendChild(card);
             });
         }
-        renderShop();
 
-        function buy(id, price) {
-            if (balance >= price) {
-                updateBalance(balance - price);
-                alert("Куплено! (Рамка активна)");
-            } else {
-                alert("Мало Bramiki!");
+        function flipCard(card) {
+            if (lockBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+            card.classList.add('flipped');
+            card.innerText = card.dataset.emoji;
+
+            if (!firstCard) {
+                firstCard = card;
+                return;
             }
+
+            secondCard = card;
+            lockBoard = true;
+
+            if (firstCard.dataset.emoji === secondCard.dataset.emoji) {
+                // Совпадение
+                firstCard.classList.add('matched');
+                secondCard.classList.add('matched');
+                matchedPairs++;
+                resetBoard();
+
+                if (matchedPairs === 15) {
+                    alert("🎉 Вы нашли все пары! +5 Bramiki");
+                    updateBalance(balance + 5);
+                }
+            } else {
+                // Не совпало
+                setTimeout(() => {
+                    firstCard.classList.remove('flipped');
+                    secondCard.classList.remove('flipped');
+                    firstCard.innerText = "?";
+                    secondCard.innerText = "?";
+                    resetBoard();
+                }, 1000);
+            }
+        }
+
+        function resetBoard() {
+            [firstCard, secondCard, lockBoard] = [null, null, false];
+        }
+
+
+        // ==========================================
+        // 6. БАРАБАН (СЛОТЫ)
+        // ==========================================
+        const slotSymbols = ["🍒", "🍋", "🔔", "💎", "7️⃣"]; // 5 комбинаций
+        let isSlotsSpinning = false;
+        
+        function startSlots() {
+            showTab('slotsGame', document.querySelectorAll('.nav button')[1]);
+            document.getElementById('reel0').innerText = "❓";
+            document.getElementById('reel1').innerText = "❓";
+            document.getElementById('reel2').innerText = "❓";
+        }
+
+        function spinSlots() {
+            if (isSlotsSpinning) return;
+            const betInput = document.getElementById('betAmount');
+            let bet = parseInt(betInput.value);
+            
+            if (isNaN(bet) || bet <= 0) return alert("Введите корректную ставку!");
+            if (balance < bet) return alert("Мало Bramiki!");
+
+            isSlotsSpinning = true;
+            updateBalance(balance - bet); // Списываем ставку
+            document.getElementById('spinSlotsBtn').disabled = true;
+
+            const reels = [document.getElementById('reel0'), document.getElementById('reel1'), document.getElementById('reel2')];
+            
+            // Анимация кручения (просто меняем символы 10 раз)
+            let spins = 0;
+            const spinInterval = setInterval(() => {
+                reels.forEach(reel => {
+                    reel.innerText = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+                });
+                spins++;
+                if (spins > 15) {
+                    clearInterval(spinInterval);
+                    // Итоговый результат
+                    const finalResult = [];
+                    reels.forEach(reel => {
+                        const sym = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+                        reel.innerText = sym;
+                        finalResult.push(sym);
+                    });
+
+                    // Проверка на выигрыш (3 семерки)
+                    if (finalResult[0] === "7️⃣" && finalResult[1] === "7️⃣" && finalResult[2] === "7️⃣") {
+                        const win = bet * 5;
+                        updateBalance(balance + win);
+                        showModal("ДЖЕКПОТ!", "3 семерки!", `Выигрыш: ${win} 💎 (x5)`);
+                    } else {
+                        showModal("Не повезло", "Попробуйте еще", "0 💎");
+                    }
+                    
+                    isSlotsSpinning = false;
+                    document.getElementById('spinSlotsBtn').disabled = false;
+                }
+            }, 100);
         }
     </script>
 </body>
