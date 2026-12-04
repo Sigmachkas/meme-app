@@ -4,14 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Meme Games</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        :root { --bg: #0f0f13; --card-bg: #1c1c24; --accent: #6c5ce7; --text: #ffffff; --gold: #ff9f0a; }
+        :root {
+            --bg: #0f0f13; --card-bg: #1c1c24; --accent: #6c5ce7;
+            --text: #ffffff; --gold: #ff9f0a; --danger: #ff3b30; --success: #4cd964;
+        }
         body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card-bg); }
         .user-info { display: flex; align-items: center; gap: 10px; }
         .user-avatar { width: 45px; height: 45px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; border: 2px solid var(--accent); }
         .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .user-name { font-weight: bold; font-size: 16px; }
         .balance { background: var(--card-bg); padding: 8px 15px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); }
         .nav { display: flex; justify-content: space-around; background: var(--card-bg); padding: 10px 0; }
         .nav button { background: none; border: none; color: #8e8e93; font-size: 14px; font-weight: bold; padding: 8px; cursor: pointer; }
@@ -20,55 +26,82 @@
         .hidden { display: none !important; }
 
         /* КОЛЕСО ФОРТУНЫ */
-        .wheel-container { position: relative; width: 300px; height: 300px; margin-bottom: 30px; }
+        .wheel-container { position: relative; width: 280px; height: 280px; margin-bottom: 20px; }
         .wheel { width: 100%; height: 100%; border-radius: 50%; border: 5px solid #333; position: relative; overflow: hidden; transition: transform 4s cubic-bezier(0.25, 0.1, 0.25, 1); }
         /* Стрелка */
         .pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 25px solid var(--gold); z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
         
-        .btn-main { padding: 14px 28px; border-radius: 12px; background: var(--accent); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
+        #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; }
+
+        /* ТЕТРИС */
+        .tetris-grid { display: grid; grid-template-columns: repeat(3, 80px); gap: 5px; margin-top: 20px; }
+        .tetris-cell { width: 80px; height: 80px; background: var(--card-bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; }
+
+        /* МАГАЗИН */
+        .shop-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+        .shop-card { background: var(--card-bg); padding: 15px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; width: 90px; }
+        .frame-preview { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 5px; }
+        .btn-buy { background: var(--accent); color: white; border: none; padding: 8px; border-radius: 8px; font-size: 12px; cursor: pointer; width: 100%; margin-top: 5px; }
+
+        /* КНОПКИ */
+        .btn-main { padding: 14px; border-radius: 12px; background: var(--accent); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
     </style>
 </head>
 <body>
     <div class="header">
         <div class="user-info">
             <div class="user-avatar" id="avatarBox">😎</div>
-            <div id="userName">Загрузка...</div>
+            <div class="user-name" id="userName">Загрузка...</div>
         </div>
         <div class="balance" id="balanceDisplay">💎 100</div>
     </div>
 
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)">🎰 Гача</button>
-        <button onclick="showTab('games', this)">🎮 Игры</button>
+        <button onclick="showTab('games', this)">🎮 Тетрис</button>
+        <button onclick="showTab('shop', this)">🛒 Магазин</button>
     </div>
 
-    <!-- ГАЧА С КОЛЕСОМ -->
+    <!-- ГАЧА (Колесо) -->
     <div id="gacha" class="content">
         <h3>Колесо Фортуны</h3>
-        <p style="font-size: 12px; color: #888;">Потрать 5 Bramiki и испытай удачу!</p>
         
         <div class="wheel-container">
             <div class="pointer"></div>
             <canvas id="wheelCanvas" class="wheel" width="300" height="300"></canvas>
         </div>
         
-        <div id="rarityLabel" style="height: 40px; font-weight: bold; text-align: center; font-size: 18px;"></div>
-        <button class="btn-main" onclick="spinWheel()">Крутить за 5 💎</button>
+        <div id="rarityLabel"></div>
+        <button class="btn-main" onclick="spinGacha()">Крутить за 5 💎</button>
     </div>
 
-    <!-- ДРУГИЕ ВКЛАДКИ (заглушки) -->
+    <!-- ТЕТРИС -->
     <div id="games" class="content hidden">
-        <h3>Игры скоро!</h3>
+        <h3>Найди мем</h3>
+        <p style="font-size:12px; color:#888;">Нажми на клетку, где спрятан мем!</p>
+        <div class="tetris-grid" id="tetrisGrid"></div>
+        <button class="btn-main" style="margin-top:20px;" onclick="startTetris()">Начать заново</button>
+    </div>
+
+    <!-- МАГАЗИН -->
+    <div id="shop" class="content hidden">
+        <h3>Рамки профиля</h3>
+        <div class="shop-grid" id="shopGrid"></div>
     </div>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
 
+        // Загружаем профиль
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
-            if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}">`;
+            if (user.photo_url) {
+                document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+            } else {
+                document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
+            }
         }
 
         let balance = 100;
@@ -81,7 +114,7 @@
             btn.classList.add('active');
         }
 
-        // --- 20 РЕДКОСТЕЙ (Для секторов) ---
+        // 20 РЕДКОСТЕЙ (Цвета для колеса)
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00 },
             { name: "Скучный", color: "#a9a9a9", chance: 15.00 },
@@ -105,7 +138,7 @@
             { name: "Легенда", color: "#ff0000", chance: 0.0001 }
         ];
 
-        // --- ОТРИСОВКА КОЛЕСА НА CANVAS ---
+        // --- ОТРИСОВКА КОЛЕСА ---
         const canvas = document.getElementById('wheelCanvas');
         const ctx = canvas.getContext('2d');
         const numSectors = rarities.length;
@@ -116,7 +149,6 @@
 
         function drawWheel() {
             for (let i = 0; i < numSectors; i++) {
-                // Рисуем сектор
                 ctx.beginPath();
                 ctx.moveTo(centerX, centerY);
                 ctx.arc(centerX, centerY, radius, i * angleStep, (i + 1) * angleStep);
@@ -124,24 +156,23 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Пишем текст на секторе
                 ctx.save();
                 ctx.translate(centerX, centerY);
                 ctx.rotate(i * angleStep + angleStep / 2);
                 ctx.textAlign = "right";
                 ctx.fillStyle = "#000";
-                ctx.font = "bold 12px Arial";
+                ctx.font = "bold 10px Arial";
                 ctx.fillText(rarities[i].name, radius - 10, 5);
                 ctx.restore();
             }
         }
         drawWheel();
 
-        // --- ЛОГИКА ВРАЩЕНИЯ С УЧЕТОМ ШАНСОВ ---
+        // --- ЛОГИКА ВРАЩЕНИЯ ---
         let isSpinning = false;
         let currentRotation = 0;
 
-        function spinWheel() {
+        function spinGacha() {
             if (isSpinning) return;
             if (balance < 5) return alert("Мало Bramiki!");
 
@@ -150,7 +181,7 @@
             document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
             document.getElementById('rarityLabel').innerText = "";
 
-            // 1. Определяем, какая редкость выпадет по шансам
+            // Выбираем приз по шансам
             const randomNum = Math.random() * 100;
             let cumulativeChance = 0;
             let selectedIndex = 0;
@@ -163,19 +194,14 @@
                 }
             }
 
-            // 2. Вычисляем, куда крутить колесо (стрелка сверху)
-            // Один сектор = angleStep. Центр сектора = index * angleStep + angleStep/2
+            // Вычисляем угол для остановки
             const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
+            const targetRotation = (2 * Math.PI * 5) - sectorCenterAngle;
             
-            // Чтобы выпавший сектор оказался под стрелкой (на 12 часах), нужно вычесть 90 градусов (PI/2) 
-            // и сделать несколько полных оборотов (например, 5 кругов = 10 * PI)
-            const targetRotation = (2 * Math.PI * 5) - sectorCenterAngle; 
-            
-            // Увеличиваем общую ротацию, чтобы колесо крутилось дальше, а не дергалось назад
             currentRotation += targetRotation;
             canvas.style.transform = `rotate(${currentRotation}rad)`;
 
-            // 3. Показываем результат после остановки
+            // Показываем результат
             setTimeout(() => {
                 isSpinning = false;
                 const rarity = rarities[selectedIndex];
@@ -183,10 +209,78 @@
                 
                 label.innerHTML = `🎉 Выпало: <span style="color:${rarity.color}">${rarity.name}</span>! <br><span style="font-size:12px; color:#888;">(Шанс: ${rarity.chance}%)</span>`;
                 
-                // Отправляем боту (он спишет баланс)
+                // Отправляем боту
                 tg.sendData(JSON.stringify({ action: "gacha_spin" }));
-                
-            }, 4100); // 4.1 сек (чуть больше, чем анимация в 4с)
+            }, 4100);
+        }
+
+        // ТЕТРИС
+        let correctCell = Math.floor(Math.random() * 9);
+        let gameActive = false;
+
+        function startTetris() {
+            const grid = document.getElementById('tetrisGrid');
+            grid.innerHTML = '';
+            correctCell = Math.floor(Math.random() * 9);
+            gameActive = true;
+            
+            const emojis = ["😂", "😭", "🔥", "💩", "👑", "🐱", "👽"];
+            const hiddenEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'tetris-cell';
+                cell.innerText = "❓";
+                cell.onclick = () => checkCell(cell, i, hiddenEmoji);
+                grid.appendChild(cell);
+            }
+        }
+
+        function checkCell(cell, index, emoji) {
+            if (!gameActive) return;
+            if (index === correctCell) {
+                cell.style.background = '#4cd964';
+                cell.innerText = emoji;
+                alert("Угадал! +1 Bramik");
+                balance += 1;
+                document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
+                gameActive = false;
+            } else {
+                cell.style.background = '#ff3b30';
+                cell.innerText = "💩";
+            }
+        }
+        
+        startTetris();
+
+        // МАГАЗИН
+        const frames = [
+            { id: "f1", price: 10, style: "box-shadow: 0 0 10px 3px #ff4500;" },
+            { id: "f2", price: 15, style: "box-shadow: 0 0 10px 3px #00ffff;" },
+            { id: "f3", price: 20, style: "box-shadow: 0 0 10px 3px #ffd700;" },
+            { id: "f4", price: 25, style: "box-shadow: 0 0 10px 3px #ff00ff;" }
+        ];
+        
+        function renderShop() {
+            const grid = document.getElementById('shopGrid');
+            grid.innerHTML = '';
+            frames.forEach(f => {
+                const div = document.createElement('div');
+                div.className = 'shop-card';
+                div.innerHTML = `<div class="frame-preview" style="${f.style}">👤</div><div style="font-size:12px">${f.price} 💎</div><button class="btn-buy" onclick="buy('${f.id}', ${f.price})">Купить</button>`;
+                grid.appendChild(div);
+            });
+        }
+        renderShop();
+
+        function buy(id, price) {
+            if (balance >= price) {
+                balance -= price;
+                document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
+                alert("Куплено!");
+            } else {
+                alert("Мало Bramiki!");
+            }
         }
     </script>
 </body>
