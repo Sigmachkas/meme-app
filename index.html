@@ -27,10 +27,24 @@
         .hidden { display: none !important; }
 
         /* Колесо */
-        .wheel-container { position: relative; width: 260px; height: 260px; margin: 10px 0; }
-        .wheel { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #333; position: relative; overflow: hidden; transition: transform 4s cubic-bezier(0.25, 0.1, 0.25, 1); }
-        .pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 20px solid var(--gold); z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
-        #rarityLabel { margin-top: 10px; font-size: 15px; font-weight: bold; text-align: center; height: 40px; }
+        .wheel-container { 
+            position: relative; width: 280px; height: 280px; margin: 20px 0; 
+            border-radius: 50%; box-shadow: 0 0 30px rgba(108, 92, 231, 0.3);
+        }
+        .wheel { 
+            width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--gold); 
+            position: relative; overflow: hidden; 
+            transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99); /* Плавная остановка */
+        }
+        /* Стрелка */
+        .pointer { 
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%); 
+            width: 0; height: 0; 
+            border-left: 15px solid transparent; border-right: 15px solid transparent; 
+            border-top: 25px solid var(--gold); z-index: 10; 
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); 
+        }
+        #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; height: 40px; }
 
         /* Меню игр */
         .games-menu { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 300px; margin-top: 20px; }
@@ -86,7 +100,7 @@
         <h3 style="margin:0;">Колесо Фортуны</h3>
         <div class="wheel-container">
             <div class="pointer"></div>
-            <canvas id="wheelCanvas" class="wheel" width="260" height="260"></canvas>
+            <canvas id="wheelCanvas" class="wheel" width="280" height="280"></canvas>
         </div>
         <div id="rarityLabel"></div>
         <button class="btn-main" onclick="spinGacha()">Крутить за 5 💎</button>
@@ -147,33 +161,24 @@
             }
         }
 
-        // --- 2. ЗАГРУЗКА БАЛАНСА ИЗ ОБЛАКА TELEGRAM ---
-        let balance = 100; // Значение по умолчанию
-
+        // --- 2. БАЛАНС (Синхронизация с облаком) ---
+        let balance = 100;
         function updateBalanceUI() {
             document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
         }
-
         function saveBalanceToCloud() {
             if (tg.CloudStorage) {
-                tg.CloudStorage.setItem('user_balance', balance.toString(), (err, success) => {
-                    if (err) console.log("Ошибка сохранения баланса", err);
-                });
+                tg.CloudStorage.setItem('user_balance', balance.toString());
             }
         }
-
-        // Загружаем баланс при старте
         if (tg.CloudStorage) {
             tg.CloudStorage.getItem('user_balance', (err, value) => {
-                if (!err && value) {
-                    balance = parseInt(value);
-                }
+                if (!err && value) balance = parseInt(value);
                 updateBalanceUI();
             });
         } else {
             updateBalanceUI();
         }
-
         function updateBalance(newBalance) {
             balance = newBalance;
             updateBalanceUI();
@@ -188,7 +193,7 @@
         }
 
         // ==========================================
-        // 3. КОЛЕСО ФОРТУНЫ
+        // 3. КОЛЕСО ФОРТУНЫ (Точное совпадение с сектором)
         // ==========================================
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
@@ -228,6 +233,8 @@
                 ctx.arc(centerX, centerY, radius, i * angleStep, (i + 1) * angleStep);
                 ctx.fillStyle = rarities[i].color;
                 ctx.fill();
+                ctx.strokeStyle = "#222"; // Обводка секторов
+                ctx.lineWidth = 1;
                 ctx.stroke();
 
                 ctx.save();
@@ -236,14 +243,14 @@
                 ctx.textAlign = "right";
                 ctx.fillStyle = "#000";
                 ctx.font = "bold 9px Arial";
-                ctx.fillText(rarities[i].name, radius - 8, 4);
+                ctx.fillText(rarities[i].name, radius - 10, 4);
                 ctx.restore();
             }
         }
         drawWheel();
 
         let isSpinning = false;
-        let currentRotation = 0;
+        let currentRotation = 0; // Храним текущий угол в радианах
 
         function spinGacha() {
             if (isSpinning) return;
@@ -253,21 +260,33 @@
             updateBalance(balance - 5);
             document.getElementById('rarityLabel').innerText = "";
 
+            // 1. Выбираем приз по шансам
             const randomNum = Math.random() * 100;
             let cumulativeChance = 0;
             let selectedIndex = 0;
-
             for (let i = 0; i < rarities.length; i++) {
                 cumulativeChance += rarities[i].chance;
                 if (randomNum <= cumulativeChance) { selectedIndex = i; break; }
             }
 
-            const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
-            const targetRotation = (2 * Math.PI * 5) - sectorCenterAngle;
+            // 2. Вычисляем угол
+            // Стрелка у нас смотрит ВНИЗ (на 90 градусов или PI/2).
+            // Чтобы сектор оказался под стрелкой, нужно повернуть колесо так, 
+            // чтобы центр сектора (angleStep / 2 + selectedIndex * angleStep) 
+            // оказался на месте стрелки.
             
+            const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
+            
+            // Добавляем 5 полных оборотов (10 * PI), чтобы колесо красиво крутилось
+            // И вычитаем угол сектора (чтобы он встал на место)
+            // Также делаем поправку на 90 градусов (- Math.PI / 2), так как стрелка сверху.
+            const targetRotation = (2 * Math.PI * 5) - sectorCenterAngle - (Math.PI / 2);
+            
+            // Прибавляем к текущему углу (чтобы колесо не дергалось назад)
             currentRotation += targetRotation;
             canvas.style.transform = `rotate(${currentRotation}rad)`;
 
+            // 3. Показываем результат после остановки (5 секунд)
             setTimeout(() => {
                 isSpinning = false;
                 const rarity = rarities[selectedIndex];
@@ -275,15 +294,14 @@
                 
                 updateBalance(balance + rarity.reward);
 
-                label.innerHTML = `🎉 ${rarity.name} <br><span style="color:var(--gold)">+${rarity.reward} 💎</span>`;
-                label.style.color = "#fff";
-            }, 4100);
+                label.innerHTML = `🎉 <span style="color:${rarity.color}">${rarity.name}</span> <br><span style="color:var(--gold)">+${rarity.reward} 💎</span>`;
+            }, 5000);
         }
+
 
         // ==========================================
         // 4. ТЕТРИС
         // ==========================================
-        // (Код Тетриса остается без изменений, но использует updateBalance для начисления очков)
         const COLS = 10;
         const ROWS = 20;
         let board = [];
