@@ -179,7 +179,7 @@
         }
 
         // ==========================================
-        // 3. КОЛЕСО ФОРТУНЫ (ИСПРАВЛЕННЫЙ УГОЛ)
+        // 3. КОЛЕСО ФОРТУНЫ (Исправленный угол)
         // ==========================================
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
@@ -236,7 +236,7 @@
         drawWheel();
 
         let isSpinning = false;
-        let currentRotation = 0;
+        let currentRotation = 0; // Храним текущий угол в радианах
 
         function spinGacha() {
             if (isSpinning) return;
@@ -256,13 +256,16 @@
             }
 
             // 2. ВЫЧИСЛЕНИЕ УГЛА (ИСПРАВЛЕННОЕ)
-            // Стрелка на 12 часах (-90 градусов или -PI/2).
+            // Вычисляем угол до центра выпавшего сектора.
+            // Затем вычитаем его из 360 (или 2*PI), чтобы повернуть колесо так,
+            // чтобы центр сектора оказался ровно на 12 часах (где стрелка).
             const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
             
-            // 5 полных оборотов + поправка, чтобы центр сектора встал под стрелку
-            const targetRotation = (2 * Math.PI * 5) - sectorCenterAngle + (Math.PI / 2);
+            // Крутим на 5 полных оборотов вперед (2*PI * 5) 
+            // и добавляем разницу между 360 (PI*2) и углом сектора.
+            const targetRotation = currentRotation + (2 * Math.PI * 5) + (2 * Math.PI - sectorCenterAngle) - (Math.PI / 2);
             
-            currentRotation += targetRotation;
+            currentRotation = targetRotation;
             canvas.style.transform = `rotate(${currentRotation}rad)`;
 
             // 3. Показываем результат после остановки
