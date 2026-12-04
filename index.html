@@ -8,42 +8,47 @@
     <link rel="apple-touch-icon" href="icon.png">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        :root {
-            --bg: #0f0f13; --card-bg: #1c1c24; --accent: #6c5ce7;
-            --text: #ffffff; --gold: #ff9f0a; --danger: #ff3b30; --success: #4cd964;
-        }
+        :root { --bg: #0f0f13; --card-bg: #1c1c24; --accent: #6c5ce7; --text: #fff; --gold: #ff9f0a; --danger: #ff3b30; --success: #4cd964; }
         body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        
+        /* Шапка */
         .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card-bg); }
         .user-info { display: flex; align-items: center; gap: 10px; }
         .user-avatar { width: 45px; height: 45px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; border: 2px solid var(--accent); }
         .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .user-name { font-weight: bold; font-size: 16px; }
         .balance { background: var(--card-bg); padding: 8px 15px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); }
+        
+        /* Навигация */
         .nav { display: flex; justify-content: space-around; background: var(--card-bg); padding: 10px 0; }
         .nav button { background: none; border: none; color: #8e8e93; font-size: 14px; font-weight: bold; padding: 8px; cursor: pointer; }
         .nav button.active { color: white; background: var(--accent); border-radius: 8px; }
-        .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
         .hidden { display: none !important; }
 
-        /* КОЛЕСО ФОРТУНЫ */
+        /* Колесо */
         .wheel-container { position: relative; width: 280px; height: 280px; margin-bottom: 20px; }
         .wheel { width: 100%; height: 100%; border-radius: 50%; border: 5px solid #333; position: relative; overflow: hidden; transition: transform 4s cubic-bezier(0.25, 0.1, 0.25, 1); }
-        /* Стрелка */
         .pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 25px solid var(--gold); z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+        #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; height: 40px; }
+
+        /* Игры (Меню) */
+        .games-menu { display: flex; flex-direction: column; gap: 15px; width: 80%; max-width: 300px; }
+        .game-btn { background: var(--card-bg); padding: 20px; border-radius: 15px; border: 1px solid #333; font-size: 20px; font-weight: bold; text-align: center; cursor: pointer; }
+
+        /* Тетрис */
+        .tetris-board { display: grid; grid-template-columns: repeat(10, 25px); grid-template-rows: repeat(20, 25px); gap: 1px; background: #000; border: 2px solid #444; margin-bottom: 20px; }
+        .tetris-cell { width: 25px; height: 25px; background: #111; border-radius: 2px; }
+        .tetris-cell.active { background: var(--accent); box-shadow: inset 0 0 5px #fff; }
+        .controls { display: flex; gap: 10px; }
+        .control-btn { background: var(--card-bg); color: white; border: 1px solid #333; padding: 15px 25px; border-radius: 10px; font-size: 20px; cursor: pointer; }
         
-        #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; }
-
-        /* ТЕТРИС */
-        .tetris-grid { display: grid; grid-template-columns: repeat(3, 80px); gap: 5px; margin-top: 20px; }
-        .tetris-cell { width: 80px; height: 80px; background: var(--card-bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; }
-
-        /* МАГАЗИН */
+        /* Магазин */
         .shop-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
         .shop-card { background: var(--card-bg); padding: 15px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; width: 90px; }
         .frame-preview { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 5px; }
         .btn-buy { background: var(--accent); color: white; border: none; padding: 8px; border-radius: 8px; font-size: 12px; cursor: pointer; width: 100%; margin-top: 5px; }
 
-        /* КНОПКИ */
+        /* Кнопки */
         .btn-main { padding: 14px; border-radius: 12px; background: var(--accent); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
     </style>
 </head>
@@ -58,29 +63,41 @@
 
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)">🎰 Гача</button>
-        <button onclick="showTab('games', this)">🎮 Тетрис</button>
+        <button onclick="showTab('gamesMenu', this)">🎮 Игры</button>
         <button onclick="showTab('shop', this)">🛒 Магазин</button>
     </div>
 
-    <!-- ГАЧА (Колесо) -->
+    <!-- ГАЧА -->
     <div id="gacha" class="content">
         <h3>Колесо Фортуны</h3>
-        
         <div class="wheel-container">
             <div class="pointer"></div>
             <canvas id="wheelCanvas" class="wheel" width="300" height="300"></canvas>
         </div>
-        
         <div id="rarityLabel"></div>
         <button class="btn-main" onclick="spinGacha()">Крутить за 5 💎</button>
     </div>
 
+    <!-- МЕНЮ ИГР -->
+    <div id="gamesMenu" class="content hidden">
+        <h3>Выбери игру</h3>
+        <div class="games-menu">
+            <div class="game-btn" onclick="startTetris()">🧩 Тетрис</div>
+            <!-- Сюда можно будет добавить другие игры -->
+        </div>
+    </div>
+
     <!-- ТЕТРИС -->
-    <div id="games" class="content hidden">
-        <h3>Найди мем</h3>
-        <p style="font-size:12px; color:#888;">Нажми на клетку, где спрятан мем!</p>
-        <div class="tetris-grid" id="tetrisGrid"></div>
-        <button class="btn-main" style="margin-top:20px;" onclick="startTetris()">Начать заново</button>
+    <div id="tetrisGame" class="content hidden">
+        <h3>Тетрис</h3>
+        <div class="tetris-board" id="tetrisBoard"></div>
+        <div class="controls">
+            <button class="control-btn" onclick="moveTetris(-1)">◀</button>
+            <button class="control-btn" onclick="rotateTetris()">🔄</button>
+            <button class="control-btn" onclick="moveTetris(1)">▶</button>
+            <button class="control-btn" onclick="dropTetris()">▼</button>
+        </div>
+        <button class="btn-main" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
     <!-- МАГАЗИН -->
@@ -93,19 +110,20 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // Загружаем профиль
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
-            if (user.photo_url) {
-                document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
-            } else {
-                document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
-            }
+            if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+            else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
         }
 
         let balance = 100;
         document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
+
+        function updateBalance() {
+            document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
+            tg.sendData(JSON.stringify({ action: "save_balance", balance: balance })); // Отправляем в бота
+        }
 
         function showTab(id, btn) {
             document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
@@ -114,31 +132,32 @@
             btn.classList.add('active');
         }
 
-        // 20 РЕДКОСТЕЙ (Цвета для колеса)
+        // ==========================================
+        // 1. КОЛЕСО ФОРТУНЫ
+        // ==========================================
         const rarities = [
-            { name: "Мусор", color: "#808080", chance: 65.00 },
-            { name: "Скучный", color: "#a9a9a9", chance: 15.00 },
-            { name: "Среднячок", color: "#b0c4de", chance: 8.00 },
-            { name: "Смешной", color: "#add8e6", chance: 5.00 },
-            { name: "Забавный", color: "#90ee90", chance: 3.00 },
-            { name: "Убойный", color: "#ffb6c1", chance: 1.50 },
-            { name: "Хайповый", color: "#ffa07a", chance: 1.00 },
-            { name: "Кринжовый", color: "#ff69b4", chance: 0.50 },
-            { name: "Инопланетный", color: "#9370db", chance: 0.30 },
-            { name: "Гениальный", color: "#ffd700", chance: 0.20 },
-            { name: "Золотой фонд", color: "#ffcc00", chance: 0.15 },
-            { name: "Проверенный", color: "#ff8c00", chance: 0.10 },
-            { name: "Ламповый", color: "#ffa500", chance: 0.08 },
-            { name: "Хтонический", color: "#8b0000", chance: 0.05 },
-            { name: "Абсурдный", color: "#00ced1", chance: 0.03 },
-            { name: "Высший разум", color: "#ffffff", chance: 0.02 },
-            { name: "Божественный", color: "#fffacd", chance: 0.01 },
-            { name: "Мемный бог", color: "#ff4500", chance: 0.005 },
-            { name: "Мастер", color: "#00ff00", chance: 0.001 },
-            { name: "Легенда", color: "#ff0000", chance: 0.0001 }
+            { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
+            { name: "Скучный", color: "#a9a9a9", chance: 15.00, reward: 1 },
+            { name: "Среднячок", color: "#b0c4de", chance: 8.00, reward: 2 },
+            { name: "Смешной", color: "#add8e6", chance: 5.00, reward: 5 },
+            { name: "Забавный", color: "#90ee90", chance: 3.00, reward: 10 },
+            { name: "Убойный", color: "#ffb6c1", chance: 1.50, reward: 15 },
+            { name: "Хайповый", color: "#ffa07a", chance: 1.00, reward: 20 },
+            { name: "Кринжовый", color: "#ff69b4", chance: 0.50, reward: 30 },
+            { name: "Инопланетный", color: "#9370db", chance: 0.30, reward: 50 },
+            { name: "Гениальный", color: "#ffd700", chance: 0.20, reward: 70 },
+            { name: "Золотой фонд", color: "#ffcc00", chance: 0.15, reward: 100 },
+            { name: "Проверенный", color: "#ff8c00", chance: 0.10, reward: 150 },
+            { name: "Ламповый", color: "#ffa500", chance: 0.08, reward: 200 },
+            { name: "Хтонический", color: "#8b0000", chance: 0.05, reward: 300 },
+            { name: "Абсурдный", color: "#00ced1", chance: 0.03, reward: 500 },
+            { name: "Высший разум", color: "#ffffff", chance: 0.02, reward: 700 },
+            { name: "Божественный", color: "#fffacd", chance: 0.01, reward: 1000 },
+            { name: "Мемный бог", color: "#ff4500", chance: 0.005, reward: 1500 },
+            { name: "Мастер", color: "#00ff00", chance: 0.001, reward: 3000 },
+            { name: "Легенда", color: "#ff0000", chance: 0.0001, reward: 10000 }
         ];
 
-        // --- ОТРИСОВКА КОЛЕСА ---
         const canvas = document.getElementById('wheelCanvas');
         const ctx = canvas.getContext('2d');
         const numSectors = rarities.length;
@@ -168,7 +187,6 @@
         }
         drawWheel();
 
-        // --- ЛОГИКА ВРАЩЕНИЯ ---
         let isSpinning = false;
         let currentRotation = 0;
 
@@ -178,82 +196,206 @@
 
             isSpinning = true;
             balance -= 5;
-            document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
+            updateBalance();
             document.getElementById('rarityLabel').innerText = "";
 
-            // Выбираем приз по шансам
             const randomNum = Math.random() * 100;
             let cumulativeChance = 0;
             let selectedIndex = 0;
 
             for (let i = 0; i < rarities.length; i++) {
                 cumulativeChance += rarities[i].chance;
-                if (randomNum <= cumulativeChance) {
-                    selectedIndex = i;
-                    break;
-                }
+                if (randomNum <= cumulativeChance) { selectedIndex = i; break; }
             }
 
-            // Вычисляем угол для остановки
             const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
             const targetRotation = (2 * Math.PI * 5) - sectorCenterAngle;
             
             currentRotation += targetRotation;
             canvas.style.transform = `rotate(${currentRotation}rad)`;
 
-            // Показываем результат
             setTimeout(() => {
                 isSpinning = false;
                 const rarity = rarities[selectedIndex];
                 const label = document.getElementById('rarityLabel');
                 
-                label.innerHTML = `🎉 Выпало: <span style="color:${rarity.color}">${rarity.name}</span>! <br><span style="font-size:12px; color:#888;">(Шанс: ${rarity.chance}%)</span>`;
+                // Начисляем награду
+                balance += rarity.reward;
+                updateBalance();
+
+                label.innerHTML = `🎉 Выпало: <span style="color:${rarity.color}">${rarity.name}</span>! <br><span style="font-size:12px; color:#888;">(Шанс: ${rarity.chance}%)</span><br><span style="color:var(--gold)">+${rarity.reward} Bramiki</span>`;
+                label.style.color = "#fff";
                 
-                // Отправляем боту
-                tg.sendData(JSON.stringify({ action: "gacha_spin" }));
             }, 4100);
         }
 
-        // ТЕТРИС
-        let correctCell = Math.floor(Math.random() * 9);
-        let gameActive = false;
+
+        // ==========================================
+        // 2. ТЕТРИС (Полноценный)
+        // ==========================================
+        const COLS = 10;
+        const ROWS = 20;
+        const BLOCK_SIZE = 25;
+        let board = [];
+        let currentPiece = null;
+        let gameInterval = null;
+        let score = 0;
+
+        function initBoard() {
+            board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+            const boardEl = document.getElementById('tetrisBoard');
+            boardEl.innerHTML = '';
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'tetris-cell';
+                    cell.id = `cell-${r}-${c}`;
+                    boardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function drawBoard() {
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    const cell = document.getElementById(`cell-${r}-${c}`);
+                    if (board[r][c] !== 0) {
+                        cell.style.background = board[r][c];
+                        cell.classList.add('active');
+                    } else {
+                        cell.style.background = '#111';
+                        cell.classList.remove('active');
+                    }
+                }
+            }
+        }
+
+        function spawnPiece() {
+            // Простые фигуры (квадрат и палка для теста)
+            const shapes = [
+                [[1,1],[1,1]], // Квадрат
+                [[1,1,1,1]],   // Палка
+                [[1,0],[1,1]]  // L-фигура
+            ];
+            const shape = shapes[Math.floor(Math.random() * shapes.length)];
+            currentPiece = {
+                shape: shape,
+                x: Math.floor(COLS / 2) - Math.floor(shape[0].length / 2),
+                y: 0,
+                color: '#' + Math.floor(Math.random()*16777215).toString(16) // Случайный цвет
+            };
+            if (collision()) {
+                clearInterval(gameInterval);
+                alert("Игра окончена! Счет: " + score);
+                gameInterval = null;
+            }
+        }
+
+        function collision() {
+            for (let r = 0; r < currentPiece.shape.length; r++) {
+                for (let c = 0; c < currentPiece.shape[r].length; c++) {
+                    if (currentPiece.shape[r][c] !== 0) {
+                        const boardX = currentPiece.x + c;
+                        const boardY = currentPiece.y + r;
+                        if (boardX < 0 || boardX >= COLS || boardY >= ROWS || board[boardY][boardX] !== 0) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        function mergePiece() {
+            for (let r = 0; r < currentPiece.shape.length; r++) {
+                for (let c = 0; c < currentPiece.shape[r].length; c++) {
+                    if (currentPiece.shape[r][c] !== 0) {
+                        board[currentPiece.y + r][currentPiece.x + c] = currentPiece.color;
+                    }
+                }
+            }
+        }
+
+        function clearLines() {
+            for (let r = ROWS - 1; r >= 0; r--) {
+                if (board[r].every(cell => cell !== 0)) {
+                    board.splice(r, 1);
+                    board.unshift(Array(COLS).fill(0));
+                    score += 100;
+                    r++;
+                }
+            }
+        }
+
+        function gameLoop() {
+            if (!currentPiece) return;
+            currentPiece.y++;
+            if (collision()) {
+                currentPiece.y--;
+                mergePiece();
+                clearLines();
+                spawnPiece();
+            }
+            drawBoard();
+            // Рисуем текущую фигуру
+            if (currentPiece) {
+                for (let r = 0; r < currentPiece.shape.length; r++) {
+                    for (let c = 0; c < currentPiece.shape[r].length; c++) {
+                        if (currentPiece.shape[r][c] !== 0) {
+                            const boardY = currentPiece.y + r;
+                            const boardX = currentPiece.x + c;
+                            if (boardY >= 0 && boardY < ROWS && boardX >= 0 && boardX < COLS) {
+                                const cell = document.getElementById(`cell-${boardY}-${boardX}`);
+                                cell.style.background = currentPiece.color;
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         function startTetris() {
-            const grid = document.getElementById('tetrisGrid');
-            grid.innerHTML = '';
-            correctCell = Math.floor(Math.random() * 9);
-            gameActive = true;
-            
-            const emojis = ["😂", "😭", "🔥", "💩", "👑", "🐱", "👽"];
-            const hiddenEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-
-            for (let i = 0; i < 9; i++) {
-                const cell = document.createElement('div');
-                cell.className = 'tetris-cell';
-                cell.innerText = "❓";
-                cell.onclick = () => checkCell(cell, i, hiddenEmoji);
-                grid.appendChild(cell);
-            }
+            initBoard();
+            board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+            score = 0;
+            spawnPiece();
+            if (gameInterval) clearInterval(gameInterval);
+            gameInterval = setInterval(gameLoop, 500); // Скорость падения
+            showTab('tetrisGame', document.querySelectorAll('.nav button')[1]);
         }
 
-        function checkCell(cell, index, emoji) {
-            if (!gameActive) return;
-            if (index === correctCell) {
-                cell.style.background = '#4cd964';
-                cell.innerText = emoji;
-                alert("Угадал! +1 Bramik");
-                balance += 1;
-                document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-                gameActive = false;
-            } else {
-                cell.style.background = '#ff3b30';
-                cell.innerText = "💩";
-            }
+        function moveTetris(dir) {
+            if (!currentPiece) return;
+            currentPiece.x += dir;
+            if (collision()) currentPiece.x -= dir;
+            drawBoard();
+            gameLoop(); // Принудительная отрисовка
         }
-        
-        startTetris();
 
-        // МАГАЗИН
+        function rotateTetris() {
+            if (!currentPiece) return;
+            const oldShape = currentPiece.shape;
+            // Транспонируем матрицу для поворота
+            const newShape = oldShape[0].map((_, i) => oldShape.map(row => row[i]).reverse());
+            currentPiece.shape = newShape;
+            if (collision()) currentPiece.shape = oldShape;
+            drawBoard();
+            gameLoop();
+        }
+
+        function dropTetris() {
+            if (!currentPiece) return;
+            while (!collision()) {
+                currentPiece.y++;
+            }
+            currentPiece.y--;
+            gameLoop(); // Вызовет mergePiece и spawnPiece
+        }
+
+
+        // ==========================================
+        // 3. МАГАЗИН
+        // ==========================================
         const frames = [
             { id: "f1", price: 10, style: "box-shadow: 0 0 10px 3px #ff4500;" },
             { id: "f2", price: 15, style: "box-shadow: 0 0 10px 3px #00ffff;" },
@@ -276,8 +418,8 @@
         function buy(id, price) {
             if (balance >= price) {
                 balance -= price;
-                document.getElementById('balanceDisplay').innerText = `💎 ${balance}`;
-                alert("Куплено!");
+                updateBalance();
+                alert("Куплено! (Рамка активна)");
             } else {
                 alert("Мало Bramiki!");
             }
