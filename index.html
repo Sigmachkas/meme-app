@@ -170,18 +170,15 @@
             <div class="user-name" id="userName">Загрузка...</div>
         </div>
         <div class="header-right">
-            <!-- БОНУС (картинка 0b3b...) -->
             <button class="btn-daily" onclick="showTab('daily', document.getElementById('navDailyBtn'))">
                 <img src="images/0b3b30f5926bf5dccd8abd1e47bc276c.jpg" class="icon-img" alt="bonus"> Бонус
             </button>
-            <!-- БАЛАНС (картинка photo...) -->
             <div class="balance">
                 <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" alt="bramiki"> <span id="balanceDisplay">...</span>
             </div>
         </div>
     </div>
 
-    <!-- Меню внизу -->
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)"><i>🎰</i>Гача</button>
         <button onclick="showTab('gamesMenu', this)"><i>🎮</i>Игры</button>
@@ -191,7 +188,6 @@
         <button id="navProfileBtn" class="hidden" onclick="showTab('profile', this)"></button>
     </div>
 
-    <!-- ГАЧА -->
     <div id="gacha" class="content">
         <h3 style="margin:0; text-shadow: 0 2px 5px rgba(0,0,0,0.5);">Колесо Фортуны</h3>
         <div class="wheel-container">
@@ -202,7 +198,6 @@
         <button class="btn-main" onclick="spinGacha()">Крутить за 5 <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:16px;height:16px;"></button>
     </div>
 
-    <!-- МЕНЮ ИГР -->
     <div id="gamesMenu" class="content hidden">
         <h3 style="margin:0;">Мини-игры</h3>
         <div class="games-menu">
@@ -212,7 +207,6 @@
         </div>
     </div>
 
-    <!-- ТЕТРИС -->
     <div id="tetrisGame" class="content hidden">
         <div class="tetris-wrapper">
             <div class="tetris-header">Счет: <span id="tetrisScore">0</span></div>
@@ -227,7 +221,6 @@
         </div>
     </div>
 
-    <!-- МЕМОРИ -->
     <div id="quizGame" class="content hidden">
         <h3 style="margin-top:0;">Найди пару</h3>
         <div class="memory-stats">Попытки: <span id="memoryAttempts">25</span></div>
@@ -235,19 +228,15 @@
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
-    <!-- БАРАБАН -->
     <div id="slotsGame" class="content hidden">
         <h3 style="margin-top:0;">Барабан</h3>
         <p style="font-size:14px; color:#aaa; margin-top:0;">Собери 3 одинаковых!</p>
-        
         <div class="slots-container">
             <div class="slot-reel" id="reel0">❓</div>
             <div class="slot-reel" id="reel1">❓</div>
             <div class="slot-reel" id="reel2">❓</div>
         </div>
-
         <div class="slots-result" id="slotsResult"></div>
-
         <div class="bet-controls">
             <span>Ставка:</span>
             <input type="number" id="betAmount" class="bet-input" value="10" min="1" step="1">
@@ -256,27 +245,21 @@
         <button class="btn-main btn-back" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
-    <!-- МАГАЗИН -->
     <div id="shop" class="content hidden">
         <h3 style="margin:0;">Магазин рамок</h3>
         <div class="shop-grid" id="shopGrid"></div>
     </div>
 
-    <!-- ДРУЗЬЯ -->
     <div id="referral" class="content hidden">
         <h3 style="margin:0;">Пригласи друга</h3>
         <p style="text-align:center; color:#aaa; font-size:14px; margin: 10px 0;">Отправь ссылку другу и получи <b>25 Bramiki</b>!</p>
-        
         <div style="background: var(--card-bg); padding: 15px; border-radius: 10px; width: 100%; word-break: break-all; text-align: center; margin-bottom: 15px;">
-            <span id="refLink">https://t.me/Memacikis_bot</span>
+            <span id="refLink">https://t.me/ВашБот?start=ref_123</span>
         </div>
-        
         <button class="btn-main" onclick="shareRef()">📤 Переслать другу</button>
-        
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- БОНУС -->
     <div id="daily" class="content hidden">
         <h3 style="margin:0;">7 Дней входа</h3>
         <div class="daily-grid" id="dailyGrid"></div>
@@ -284,19 +267,15 @@
         <button class="btn-main btn-back" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- КРАСИВЫЙ ПРОФИЛЬ -->
     <div id="profile" class="content hidden">
         <div class="profile-card">
             <div class="profile-avatar-big" id="profileAvatar">😎</div>
             <div class="profile-name" id="profileName">Загрузка...</div>
             <div class="profile-id">ID: <span id="profileId"></span></div>
-            
-            <!-- Баланс с картинкой -->
             <div class="profile-balance">
                 <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img-lg" alt="bramiki"> 
                 <span id="profileBalance">0</span>
             </div>
-            
             <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
                 <h4 style="color: var(--gold); margin-bottom: 10px;">Активная рамка</h4>
                 <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
@@ -305,11 +284,9 @@
                 </div>
             </div>
         </div>
-        
         <button class="btn-main btn-back" style="margin-top:30px; max-width: 300px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО -->
     <div id="gameOverModal" class="modal hidden">
         <div class="modal-content">
             <h2 id="modalTitle" style="color: var(--gold);">Результат</h2>
@@ -326,38 +303,31 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // --- ПРОФИЛЬ ---
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
             if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
             else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
-            
             document.getElementById('profileName').innerText = (user.first_name || "") + " " + (user.last_name || "");
             document.getElementById('profileId').innerText = user.id;
             if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
-
             document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
         }
 
-        // --- БАЛАНС ---
         let balance = 100;
         function updateBalanceUI() { 
             document.getElementById('balanceDisplay').innerText = balance; 
             document.getElementById('profileBalance').innerText = balance; 
         }
         function saveBalanceToCloud() { if (tg.CloudStorage) tg.CloudStorage.setItem('user_balance', balance.toString()); }
-        
         if (tg.CloudStorage) {
             tg.CloudStorage.getItem('user_balance', (err, value) => {
                 if (!err && value) balance = parseInt(value);
                 updateBalanceUI();
             });
         } else { updateBalanceUI(); }
-        
         function updateBalance(newBalance) { balance = newBalance; updateBalanceUI(); saveBalanceToCloud(); }
 
-        // --- НАВИГАЦИЯ ---
         function showTab(id, btn) {
             document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
             document.getElementById(id).classList.remove('hidden');
@@ -373,23 +343,14 @@
         }
         function closeModal() { document.getElementById('gameOverModal').classList.add('hidden'); }
 
-        // --- ДРУЗЬЯ ---
         let hasShared = false;
-
         function shareRef() {
             if (hasShared) return alert("Вы уже получили награду!");
-            
             const link = document.getElementById('refLink').innerText;
-            const text = "🤖 Добро пожаловать в BrosMemos!\n\n" +
-                         "Здесь тебя ждут мемы, юмор и отдых от повседневной суеты.\n" +
-                         "👥 Позови друга — пусть смеемся вместе с тобой!\n\n" +
-                         "👇 Жми сюда:\n" + link;
-            
+            const text = "🤖 Добро пожаловать в BrosMemos!\n\nЗдесь тебя ждут мемы, юмор и отдых от повседневной суеты.\n👥 Позови друга — пусть смеемся вместе с тобой!\n\n👇 Жми сюда:\n" + link;
             const shareUrl = `https://t.me/share/url?url=&text=${encodeURIComponent(text)}`;
-            
             if (tg.openTelegramLink) {
                 tg.openTelegramLink(shareUrl);
-                
                 setTimeout(() => {
                     if (!hasShared) {
                         updateBalance(balance + 25);
@@ -397,12 +358,12 @@
                         alert("🎉 Спасибо за репост! Вам начислено 25 Bramiki.");
                     }
                 }, 1000);
-            } else {
-                alert("Ошибка: функция пересылки недоступна.");
-            }
+            } else { alert("Ошибка: функция пересылки недоступна."); }
         }
 
-        // --- ИСПРАВЛЕННОЕ КОЛЕСО ФОРТУНЫ ---
+        // ==========================================
+        // ИСПРАВЛЕННОЕ КОЛЕСО ФОРТУНЫ
+        // ==========================================
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
             { name: "Скучный", color: "#a9a9a9", chance: 15.00, reward: 1 },
@@ -436,21 +397,14 @@
 
         function drawWheel() {
             for (let i = 0; i < numSectors; i++) {
-                ctx.beginPath(); 
-                ctx.moveTo(centerX, centerY);
+                ctx.beginPath(); ctx.moveTo(centerX, centerY);
                 ctx.arc(centerX, centerY, radius, i * angleStep, (i + 1) * angleStep);
-                ctx.fillStyle = rarities[i].color; 
-                ctx.fill();
-                ctx.strokeStyle = "#222"; 
-                ctx.lineWidth = 1; 
-                ctx.stroke();
-                ctx.save(); 
-                ctx.translate(centerX, centerY);
+                ctx.fillStyle = rarities[i].color; ctx.fill();
+                ctx.strokeStyle = "#222"; ctx.lineWidth = 1; ctx.stroke();
+                ctx.save(); ctx.translate(centerX, centerY);
                 ctx.rotate(i * angleStep + angleStep / 2);
-                ctx.textAlign = "right"; 
-                ctx.fillStyle = "#000";
+                ctx.textAlign = "right"; ctx.fillStyle = "#000";
                 ctx.font = "bold 10px Arial";
-                // Немного поворачиваем текст для читаемости
                 ctx.fillText(rarities[i].name, radius - 10, 4);
                 ctx.restore();
             }
@@ -458,7 +412,7 @@
         drawWheel();
 
         let isSpinning = false;
-        let currentRotation = 0;
+        let currentRotation = 0; // Храним текущий угол, чтобы крутить от него
 
         function spinGacha() {
             if (isSpinning) return;
@@ -468,7 +422,7 @@
             updateBalance(balance - 5);
             document.getElementById('rarityLabel').innerText = "";
 
-            // 1. Рандомный выбор сектора
+            // 1. Выбираем выигрышный сектор по шансам
             const randomNum = Math.random() * 100;
             let cumulativeChance = 0;
             let selectedIndex = 0;
@@ -477,25 +431,30 @@
                 if (randomNum <= cumulativeChance) { selectedIndex = i; break; }
             }
 
-            // 2. МАТЕМАТИКА ПРАВИЛЬНОЙ ОСТАНОВКИ
+            // 2. Считаем угол для остановки
+            // Нам нужно, чтобы центр выбранного сектора оказался сверху (под стрелкой).
+            // В Canvas 0 градусов — это "3 часа", а стрелка у нас сверху (это -90 градусов или 270).
+            const targetPointerAngle = -Math.PI / 2; // Угол стрелки
+            
+            // Угол центра выбранного сектора
             const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
             
-            // Стрелка смотрит ВНИЗ (180 градусов) в обычной системе Canvas, 
-            // но если рисовать через arc, 0 градусов — это 3 часа.
-            // Наша стрелка нарисована сверху. Значит, нужный сектор должен оказаться на -90 градусов (или 270).
-            const pointerAngle = -Math.PI / 2; 
+            // Вычисляем нужный "доворот"
+            const offset = targetPointerAngle - sectorCenterAngle;
             
-            // Сколько нужно "довернуть" от текущего положения
-            const offset = pointerAngle - sectorCenterAngle;
-            const extraSpins = 2 * Math.PI * 5; // 5 оборотов
-
-            // Итоговый угол: текущий + обороты + доворот
+            // Добавляем 4 полных оборота (2 * PI * 4)
+            const extraSpins = 2 * Math.PI * 4;
+            
+            // Итоговый угол поворота: текущий + обороты + доворот
             const targetRotation = currentRotation + extraSpins + offset;
-
-            // Сохраняем
+            
+            // Сохраняем новый угол
             currentRotation = targetRotation;
+            
+            // Применяем CSS-трансформацию
             canvas.style.transform = `rotate(${currentRotation}rad)`;
 
+            // 3. Ждем окончания анимации (5 секунд)
             setTimeout(() => {
                 isSpinning = false;
                 const rarity = rarities[selectedIndex];
