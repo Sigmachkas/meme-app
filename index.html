@@ -13,7 +13,8 @@
         
         /* Шапка */
         .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card-bg); border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; }
-        .user-info { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .user-info { display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s; padding: 5px; border-radius: 10px; }
+        .user-info:active { background: rgba(255,255,255,0.1); }
         .user-avatar { width: 45px; height: 45px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; border: 2px solid var(--accent); }
         .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .user-name { font-weight: bold; font-size: 16px; }
@@ -95,12 +96,12 @@
 </head>
 <body>
     <div class="header">
-        <div class="user-info" onclick="showTab('profile', document.querySelectorAll('.nav button')[5])">
+        <div class="user-info" onclick="showTab('profile', document.querySelectorAll('.nav button')[4])">
             <div class="user-avatar" id="avatarBox">😎</div>
             <div class="user-name" id="userName">Загрузка...</div>
         </div>
         <div class="header-right">
-            <button class="btn-daily" onclick="showTab('daily', document.querySelectorAll('.nav button')[4])">🎁 Бонус</button>
+            <button class="btn-daily" onclick="showTab('daily', document.querySelectorAll('.nav button')[3])">🎁 Бонус</button>
             <div class="balance" id="balanceDisplay">💎 ...</div>
         </div>
     </div>
@@ -110,7 +111,6 @@
         <button onclick="showTab('gamesMenu', this)"><i>🎮</i>Игры</button>
         <button onclick="showTab('shop', this)"><i>🛒</i>Магазин</button>
         <button onclick="showTab('referral', this)"><i>👥</i>Друзья</button>
-        <button onclick="showTab('daily', this)"><i>📅</i>Бонус</button>
         <button onclick="showTab('profile', this)"><i>👤</i>Профиль</button>
     </div>
 
@@ -190,18 +190,11 @@
         <p style="text-align:center; color:#aaa; font-size:14px; margin: 10px 0;">Отправь ссылку другу и получи <b>100 Bramiki</b>!</p>
         
         <div style="background: var(--card-bg); padding: 15px; border-radius: 10px; width: 100%; word-break: break-all; text-align: center; margin-bottom: 15px;">
-            <span id="refLink">https://t.me/ВашБот?start=ref_123</span>
+            <span id="refLink">https://t.me/Memacikis_bot</span>
         </div>
         
         <button class="btn-main" onclick="shareRef()">📤 Переслать другу</button>
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
-    </div>
-
-    <!-- ЕЖЕДНЕВНЫЙ БОНУС -->
-    <div id="daily" class="content hidden">
-        <h3 style="margin:0;">7 Дней входа</h3>
-        <div class="daily-grid" id="dailyGrid"></div>
-        <p style="font-size:12px; color:#888; text-align:center; margin-top:10px;" id="dailyStatus">Заходите каждый день, чтобы получить награду!</p>
     </div>
 
     <!-- ПРОФИЛЬ -->
@@ -212,6 +205,7 @@
             <div class="user-avatar" id="profileAvatar" style="width: 80px; height: 80px; font-size: 40px; margin-bottom: 15px;">😎</div>
             <div id="profileName" style="font-size: 20px; font-weight: bold;">Загрузка...</div>
             <div style="color: #888; margin-top: 5px;">ID: <span id="profileId"></span></div>
+            <div class="balance" style="margin-top: 10px; padding: 10px 20px; font-size: 18px;">💎 <span id="profileBalance">0</span></div>
         </div>
 
         <div style="width: 100%; max-width: 300px; margin-top: 30px;">
@@ -255,7 +249,10 @@
 
         // --- 2. БАЛАНС ---
         let balance = 100;
-        function updateBalanceUI() { document.getElementById('balanceDisplay').innerText = `💎 ${balance}`; }
+        function updateBalanceUI() { 
+            document.getElementById('balanceDisplay').innerText = `💎 ${balance}`; 
+            document.getElementById('profileBalance').innerText = balance; 
+        }
         function saveBalanceToCloud() { if (tg.CloudStorage) tg.CloudStorage.setItem('user_balance', balance.toString()); }
         
         if (tg.CloudStorage) {
@@ -283,8 +280,12 @@
         }
         function closeModal() { document.getElementById('gameOverModal').classList.add('hidden'); }
 
-        // --- ПЕРЕСЛАТЬ РЕФЕРАЛКУ ---
+        // --- ПЕРЕСЛАТЬ РЕФЕРАЛКУ (С проверкой) ---
+        let hasShared = false; // Флаг, чтобы не начислять бесконечно
+
         function shareRef() {
+            if (hasShared) return alert("Вы уже получили награду за приглашение!");
+            
             const link = document.getElementById('refLink').innerText;
             const text = "🤖 Добро пожаловать в BrosMemos! / Welcome to BrosMemos!\n\n" +
                          "Здесь тебя ждут мемы, юмор и отдых от повседневной суеты. / " +
@@ -297,17 +298,22 @@
             if (tg.openTelegramLink) {
                 tg.openTelegramLink(shareUrl);
                 
+                // Проверка: если окно пересылки открылось, считаем что человек поделился
+                // (В реальности бот должен проверять, перешел ли друг по ссылке)
                 setTimeout(() => {
-                    updateBalance(balance + 100);
-                    alert("🎉 Спасибо за репост! Вам начислено 100 Bramiki.");
-                }, 1000);
+                    if (!hasShared) {
+                        updateBalance(balance + 100);
+                        hasShared = true;
+                        alert("🎉 Спасибо за репост! Вам начислено 100 Bramiki.");
+                    }
+                }, 2000); // Ждем 2 секунды, чтобы человек успел нажать "Отправить"
             } else {
                 alert("Ошибка: функция пересылки недоступна.");
             }
         }
 
         // ==========================================
-        // 3. КОЛЕСО ФОРТУНЫ
+        // 3. КОЛЕСО ФОРТУНЫ (Исправлено)
         // ==========================================
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
@@ -366,7 +372,8 @@
             updateBalance(balance - 5);
             document.getElementById('rarityLabel').innerText = "";
 
-            tg.sendData(JSON.stringify({ action: "gacha_spin" }));
+            // ВАЖНО: Убрали tg.sendData, чтобы не было сообщения "Вы успешно передали данные".
+            // Теперь бот узнает о списании через save_balance при выходе.
 
             const randomNum = Math.random() * 100;
             let cumulativeChance = 0;
@@ -669,89 +676,6 @@
                 alert("Мало Bramiki!");
             }
         }
-
-        // ==========================================
-        // 8. ЕЖЕДНЕВНЫЙ БОНУС (7 дней)
-        // ==========================================
-        const dailyRewards = [
-            { day: 1, reward: "10 💎", type: "bramiki" },
-            { day: 2, reward: "20 💎", type: "bramiki" },
-            { day: 3, reward: "🎁 Рамка", type: "frame" },
-            { day: 4, reward: "50 💎", type: "bramiki" },
-            { day: 5, reward: "70 💎", type: "bramiki" },
-            { day: 6, reward: "100 💎", type: "bramiki" },
-            { day: 7, reward: "👑 500 💎", type: "bramiki" }
-        ];
-
-        function renderDaily() {
-            const grid = document.getElementById('dailyGrid');
-            grid.innerHTML = '';
-            
-            if (!tg.CloudStorage) {
-                grid.innerHTML = "<p>Ошибка: хранилище недоступно</p>";
-                return;
-            }
-
-            tg.CloudStorage.getItem('daily_data', (err, dataStr) => {
-                let dailyData = { streak: 0, lastClaim: "" };
-                if (!err && dataStr) {
-                    try { dailyData = JSON.parse(dataStr); } catch(e) {}
-                }
-
-                const today = new Date().toDateString();
-                const canClaim = dailyData.lastClaim !== today;
-
-                dailyRewards.forEach(r => {
-                    const div = document.createElement('div');
-                    div.className = 'daily-day';
-                    
-                    if (r.day < dailyData.streak) div.classList.add('claimed');
-                    if (r.day === dailyData.streak + 1 && canClaim) div.classList.add('today');
-                    if (r.day === 3 || r.day === 7) div.classList.add('special');
-
-                    div.innerHTML = `
-                        <div class="day-num">День ${r.day}</div>
-                        <div class="reward">${r.reward}</div>
-                    `;
-                    
-                    if (r.day === dailyData.streak + 1 && canClaim) {
-                        div.onclick = () => claimDaily(r, dailyData);
-                        div.style.cursor = "pointer";
-                    }
-
-                    grid.appendChild(div);
-                });
-
-                if (!canClaim) {
-                    document.getElementById('dailyStatus').innerText = "Вы уже забрали награду сегодня! Приходите завтра.";
-                } else if (dailyData.streak >= 7) {
-                    document.getElementById('dailyStatus').innerText = "Вы прошли 7 дней! Начните заново завтра.";
-                } else {
-                    document.getElementById('dailyStatus').innerText = "Нажмите на подсвеченный день, чтобы забрать!";
-                }
-            });
-        }
-
-        function claimDaily(rewardObj, dailyData) {
-            const today = new Date().toDateString();
-            
-            if (rewardObj.type === "bramiki") {
-                const amount = parseInt(rewardObj.reward);
-                updateBalance(balance + amount);
-                alert(`Вы получили ${amount} Bramiki!`);
-            } else {
-                alert("Вы получили эксклюзивную рамку!");
-            }
-
-            dailyData.streak += 1;
-            if (dailyData.streak > 7) dailyData.streak = 1;
-            dailyData.lastClaim = today;
-
-            tg.CloudStorage.setItem('daily_data', JSON.stringify(dailyData));
-            renderDaily();
-        }
-
-        renderDaily();
     </script>
 </body>
 </html>
