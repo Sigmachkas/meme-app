@@ -8,29 +8,99 @@
     <link rel="apple-touch-icon" href="icon.png">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        :root { --bg: #0f0f13; --card-bg: #1c1c24; --accent: #6c5ce7; --text: #fff; --gold: #ff9f0a; --danger: #ff3b30; --success: #4cd964; }
-        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        :root { 
+            --bg: #0f0f13; 
+            --card-bg: #1c1c24; 
+            --accent: #6c5ce7; 
+            --text: #fff; 
+            --gold: #ff9f0a; 
+            --danger: #ff3b30; 
+            --success: #4cd964; 
+            --nav-height: 70px; /* Высота нижнего меню */
+        }
         
-        /* --- Пункт 6: Сделано красивее (общие стили) --- */
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+            overflow: hidden; 
+            padding-bottom: var(--nav-height); /* Отступ для нижнего меню */
+        }
+        
+        /* --- Стили для картинок --- */
+        .icon-img {
+            width: 20px;
+            height: 20px;
+            object-fit: cover;
+            border-radius: 4px;
+            vertical-align: middle;
+        }
+        .icon-img-lg {
+            width: 32px;
+            height: 32px;
+            object-fit: cover;
+            border-radius: 6px;
+            vertical-align: middle;
+        }
+
+        /* --- Шапка --- */
         .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card-bg); border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; }
-        /* Пункт 2: Профиль открывается только по клику на аватарку */
         .user-info { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 5px; border-radius: 10px; transition: 0.2s; }
         .user-info:active { background: rgba(255,255,255,0.1); }
         .user-avatar { width: 45px; height: 45px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; border: 2px solid var(--accent); }
         .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .user-name { font-weight: bold; font-size: 16px; }
         .header-right { display: flex; align-items: center; gap: 10px; }
-        .balance { background: var(--card-bg); padding: 8px 15px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); }
         
-        .btn-daily { background: var(--success); color: white; border: none; padding: 8px 12px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.2s; box-shadow: 0 4px 10px rgba(76, 217, 100, 0.3); }
+        .balance { 
+            background: var(--card-bg); padding: 8px 15px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); 
+            display: flex; align-items: center; gap: 5px;
+        }
+        
+        .btn-daily { 
+            background: var(--success); color: white; border: none; padding: 8px 12px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.2s; box-shadow: 0 4px 10px rgba(76, 217, 100, 0.3); 
+            display: flex; align-items: center; gap: 5px;
+        }
         .btn-daily:active { transform: scale(0.95); }
 
-        .nav { display: flex; justify-content: space-around; background: var(--card-bg); padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .nav button { background: none; border: none; color: #8e8e93; font-size: 12px; font-weight: bold; padding: 8px; cursor: pointer; border-radius: 8px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        /* --- НИЖНЕЕ МЕНЮ --- */
+        .nav { 
+            position: fixed; bottom: 0; left: 0; right: 0; 
+            display: flex; justify-content: space-around; 
+            background: var(--card-bg); padding: 10px 0; 
+            border-top: 1px solid rgba(255,255,255,0.05); 
+            z-index: 1000; height: var(--nav-height); box-sizing: border-box;
+        }
+        .nav button { background: none; border: none; color: #8e8e93; font-size: 12px; font-weight: bold; padding: 8px; cursor: pointer; border-radius: 8px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1;}
         .nav button.active { color: white; background: var(--accent); }
-        .nav button i { font-size: 20px; }
+        .nav button i { font-size: 20px; font-style: normal; }
+
         .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 15px; overflow-y: auto; }
         .hidden { display: none !important; }
+
+        /* --- КРАСИВЫЙ ПРОФИЛЬ --- */
+        .profile-card {
+            background: linear-gradient(180deg, #2b2b36 0%, #1c1c24 100%);
+            border-radius: 20px; padding: 30px 20px; width: 100%; max-width: 350px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-top: 20px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .profile-avatar-big {
+            width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 15px;
+            border: 4px solid var(--accent); box-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+            display: flex; align-items: center; justify-content: center; font-size: 50px; overflow: hidden; background: #333;
+        }
+        .profile-avatar-big img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-name { font-size: 24px; font-weight: bold; margin-bottom: 5px; }
+        .profile-id { color: #888; font-size: 14px; margin-bottom: 20px; }
+        .profile-balance {
+            background: rgba(255, 159, 10, 0.1); color: var(--gold);
+            padding: 10px 20px; border-radius: 15px; font-size: 20px; font-weight: bold;
+            display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--gold);
+        }
 
         /* Колесо */
         .wheel-container { position: relative; width: 280px; height: 280px; margin: 15px 0; border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(108, 92, 231, 0.4); }
@@ -67,7 +137,7 @@
         .bet-controls { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
         .bet-input { background: var(--card-bg); color: white; border: 1px solid #444; padding: 12px; border-radius: 10px; width: 90px; text-align: center; box-shadow: inset 0 3px 6px rgba(0,0,0,0.5); font-size: 16px; }
         
-        /* Магазин (Пункт 4: Добавлены новые рамки) */
+        /* Магазин */
         .shop-grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 15px; width: 100%; max-width: 350px; }
         .shop-card { background: var(--card-bg); padding: 15px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; width: 100px; border: 1px solid #333; box-shadow: 0 8px 15px rgba(0,0,0,0.5); transition: 0.2s; }
         .frame-preview { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 10px; border: 2px solid #fff; }
@@ -95,30 +165,33 @@
 </head>
 <body>
     <div class="header">
-        <!-- Пункт 2: Профиль открывается только по клику на аватарку -->
         <div class="user-info" onclick="showTab('profile', document.getElementById('navProfileBtn'))">
             <div class="user-avatar" id="avatarBox">😎</div>
             <div class="user-name" id="userName">Загрузка...</div>
         </div>
         <div class="header-right">
-            <!-- Пункт 7: Кнопка бонуса ведет на отдельную страницу -->
-            <button class="btn-daily" onclick="showTab('daily', document.getElementById('navDailyBtn'))">🎁 Бонус</button>
-            <div class="balance" id="balanceDisplay">💎 ...</div>
+            <!-- БОНУС (картинка 0b3b...) -->
+            <button class="btn-daily" onclick="showTab('daily', document.getElementById('navDailyBtn'))">
+                <img src="images/0b3b30f5926bf5dccd8abd1e47bc276c.jpg" class="icon-img" alt="bonus"> Бонус
+            </button>
+            <!-- БАЛАНС (картинка photo...) -->
+            <div class="balance">
+                <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" alt="bramiki"> <span id="balanceDisplay">...</span>
+            </div>
         </div>
     </div>
 
-    <!-- Пункт 2: Убран "Профиль" из нижнего меню, вместо него Друзья и Бонус -->
+    <!-- Меню внизу -->
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)"><i>🎰</i>Гача</button>
         <button onclick="showTab('gamesMenu', this)"><i>🎮</i>Игры</button>
         <button onclick="showTab('shop', this)"><i>🛒</i>Магазин</button>
         <button onclick="showTab('referral', this)"><i>👥</i>Друзья</button>
         <button id="navDailyBtn" onclick="showTab('daily', this)"><i>📅</i>Бонус</button>
-        <!-- Скрытая кнопка профиля для переключения -->
         <button id="navProfileBtn" class="hidden" onclick="showTab('profile', this)"></button>
     </div>
 
-    <!-- ГАЧА (Пункт 1: Исправлена математика) -->
+    <!-- ГАЧА -->
     <div id="gacha" class="content">
         <h3 style="margin:0; text-shadow: 0 2px 5px rgba(0,0,0,0.5);">Колесо Фортуны</h3>
         <div class="wheel-container">
@@ -126,7 +199,7 @@
             <canvas id="wheelCanvas" class="wheel" width="280" height="280"></canvas>
         </div>
         <div id="rarityLabel"></div>
-        <button class="btn-main" onclick="spinGacha()">Крутить за 5 💎</button>
+        <button class="btn-main" onclick="spinGacha()">Крутить за 5 <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:16px;height:16px;"></button>
     </div>
 
     <!-- МЕНЮ ИГР -->
@@ -135,7 +208,6 @@
         <div class="games-menu">
             <div class="game-btn" onclick="startTetris()">🧩 Тетрис</div>
             <div class="game-btn" onclick="startMemory()">🧠 Мемори</div>
-            <!-- Пункт 5: Барабан теперь открывается тут -->
             <div class="game-btn" onclick="startSlots()">🎰 Барабан</div>
         </div>
     </div>
@@ -163,7 +235,7 @@
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
-    <!-- БАРАБАН (Пункт 5: Убран модальный, красивее) -->
+    <!-- БАРАБАН -->
     <div id="slotsGame" class="content hidden">
         <h3 style="margin-top:0;">Барабан</h3>
         <p style="font-size:14px; color:#aaa; margin-top:0;">Собери 3 одинаковых!</p>
@@ -184,13 +256,13 @@
         <button class="btn-main btn-back" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
-    <!-- МАГАЗИН (Пункт 4: Новые рамки) -->
+    <!-- МАГАЗИН -->
     <div id="shop" class="content hidden">
         <h3 style="margin:0;">Магазин рамок</h3>
         <div class="shop-grid" id="shopGrid"></div>
     </div>
 
-    <!-- ДРУЗЬЯ (Пункт 3: Пересылка работает, кнопка "Переслал" убрана) -->
+    <!-- ДРУЗЬЯ -->
     <div id="referral" class="content hidden">
         <h3 style="margin:0;">Пригласи друга</h3>
         <p style="text-align:center; color:#aaa; font-size:14px; margin: 10px 0;">Отправь ссылку другу и получи <b>25 Bramiki</b>!</p>
@@ -199,13 +271,12 @@
             <span id="refLink">https://t.me/ВашБот?start=ref_123</span>
         </div>
         
-        <!-- Кнопка пересылки теперь сама начисляет бонус -->
         <button class="btn-main" onclick="shareRef()">📤 Переслать другу</button>
         
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- БОНУС (Пункт 7: Отдельное окно) -->
+    <!-- БОНУС -->
     <div id="daily" class="content hidden">
         <h3 style="margin:0;">7 Дней входа</h3>
         <div class="daily-grid" id="dailyGrid"></div>
@@ -213,26 +284,29 @@
         <button class="btn-main btn-back" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- ПРОФИЛЬ (Пункт 2) -->
+    <!-- КРАСИВЫЙ ПРОФИЛЬ -->
     <div id="profile" class="content hidden">
-        <h3 style="margin:0;">Ваш профиль</h3>
-        
-        <div style="display: flex; flex-direction: column; align-items: center; margin-top: 20px;">
-            <div class="user-avatar" id="profileAvatar" style="width: 100px; height: 100px; font-size: 50px; margin-bottom: 15px; box-shadow: 0 0 20px rgba(108, 92, 231, 0.5);">😎</div>
-            <div id="profileName" style="font-size: 22px; font-weight: bold;">Загрузка...</div>
-            <div style="color: #888; margin-top: 5px;">ID: <span id="profileId"></span></div>
-            <div class="balance" style="margin-top: 15px; padding: 12px 25px; font-size: 22px; border-width: 2px;">💎 <span id="profileBalance">0</span></div>
-        </div>
-
-        <div style="width: 100%; max-width: 300px; margin-top: 30px;">
-            <h4 style="color: var(--gold); text-align: center;">Активная рамка</h4>
-            <div style="background: var(--card-bg); padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333;">
-                <span>Текущая рамка:</span>
-                <span id="activeFrameName" style="font-weight: bold; color: var(--accent);">Нет</span>
+        <div class="profile-card">
+            <div class="profile-avatar-big" id="profileAvatar">😎</div>
+            <div class="profile-name" id="profileName">Загрузка...</div>
+            <div class="profile-id">ID: <span id="profileId"></span></div>
+            
+            <!-- Баланс с картинкой -->
+            <div class="profile-balance">
+                <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img-lg" alt="bramiki"> 
+                <span id="profileBalance">0</span>
+            </div>
+            
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <h4 style="color: var(--gold); margin-bottom: 10px;">Активная рамка</h4>
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Текущая рамка:</span>
+                    <span id="activeFrameName" style="font-weight: bold; color: var(--accent);">Нет</span>
+                </div>
             </div>
         </div>
         
-        <button class="btn-main btn-back" style="margin-top:30px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
+        <button class="btn-main btn-back" style="margin-top:30px; max-width: 300px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
@@ -240,7 +314,10 @@
         <div class="modal-content">
             <h2 id="modalTitle" style="color: var(--gold);">Результат</h2>
             <p id="modalScore" style="font-size: 18px;">Ваш счет: 0</p>
-            <p id="modalReward" style="color: var(--success); font-weight: bold; font-size: 24px;">Выигрыш: 0 💎</p>
+            <p id="modalReward" style="color: var(--success); font-weight: bold; font-size: 24px; display: flex; justify-content: center; align-items: center; gap: 5px;">
+                Выигрыш: <span id="modalRewardText">0</span> 
+                <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img-lg" alt="bramiki">
+            </p>
             <button class="btn-main" onclick="closeModal()">ОК</button>
         </div>
     </div>
@@ -266,7 +343,7 @@
         // --- БАЛАНС ---
         let balance = 100;
         function updateBalanceUI() { 
-            document.getElementById('balanceDisplay').innerText = `💎 ${balance}`; 
+            document.getElementById('balanceDisplay').innerText = balance; 
             document.getElementById('profileBalance').innerText = balance; 
         }
         function saveBalanceToCloud() { if (tg.CloudStorage) tg.CloudStorage.setItem('user_balance', balance.toString()); }
@@ -291,12 +368,12 @@
         function showModal(title, score, reward) {
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalScore').innerText = `Ваш счет: ${score}`;
-            document.getElementById('modalReward').innerText = `Выигрыш: ${reward} 💎`;
+            document.getElementById('modalRewardText').innerText = reward;
             document.getElementById('gameOverModal').classList.remove('hidden');
         }
         function closeModal() { document.getElementById('gameOverModal').classList.add('hidden'); }
 
-        // --- ДРУЗЬЯ (Пункт 3: Бонус сразу при пересылке) ---
+        // --- ДРУЗЬЯ ---
         let hasShared = false;
 
         function shareRef() {
@@ -313,7 +390,6 @@
             if (tg.openTelegramLink) {
                 tg.openTelegramLink(shareUrl);
                 
-                // Начисляем сразу, так как проверить факт пересылки невозможно
                 setTimeout(() => {
                     if (!hasShared) {
                         updateBalance(balance + 25);
@@ -326,9 +402,7 @@
             }
         }
 
-        // ==========================================
-        // 3. КОЛЕСО ФОРТУНЫ (Пункт 1: Исправлена математика)
-        // ==========================================
+        // --- КОЛЕСО ФОРТУНЫ ---
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
             { name: "Скучный", color: "#a9a9a9", chance: 15.00, reward: 1 },
@@ -394,7 +468,6 @@
                 if (randomNum <= cumulativeChance) { selectedIndex = i; break; }
             }
 
-            // Формула, которая идеально ставит сектор под стрелку
             const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
             const targetRotation = currentRotation + (2 * Math.PI * 5) - sectorCenterAngle + (Math.PI / 2);
             
@@ -406,13 +479,12 @@
                 const rarity = rarities[selectedIndex];
                 const label = document.getElementById('rarityLabel');
                 updateBalance(balance + rarity.reward);
-                label.innerHTML = `🎉 <span style="color:${rarity.color}">${rarity.name}</span> <br><span style="color:var(--gold)">+${rarity.reward} 💎</span>`;
+                // Тут тоже добавлена картинка баланса в текст
+                label.innerHTML = `🎉 <span style="color:${rarity.color}">${rarity.name}</span> <br><span style="color:var(--gold)">+${rarity.reward} <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:14px;height:14px;"></span>`;
             }, 5000);
         }
 
-        // ==========================================
-        // 4. ТЕТРИС
-        // ==========================================
+        // --- ТЕТРИС ---
         const COLS = 10;
         const ROWS = 20;
         let board = [];
@@ -520,9 +592,7 @@
         function rotateTetris() { if (!currentPiece || !tetrisActive) return; const old = currentPiece.shape; currentPiece.shape = old[0].map((_, i) => old.map(row => row[i]).reverse()); if (collision()) currentPiece.shape = old; drawBoard(); gameLoop(); }
         function dropTetris() { if (!currentPiece || !tetrisActive) return; while (!collision()) currentPiece.y++; currentPiece.y--; gameLoop(); }
 
-        // ==========================================
-        // 5. МЕМОРИ
-        // ==========================================
+        // --- МЕМОРИ ---
         const emojis = ["🐶", "🐱", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🐔", "🐧", "🐦"];
         let memoryCards = [];
         let firstCard = null;
@@ -582,9 +652,7 @@
         }
         function resetBoard() { [firstCard, secondCard, lockBoard] = [null, null, false]; }
 
-        // ==========================================
-        // 6. БАРАБАН (Пункт 5)
-        // ==========================================
+        // --- БАРАБАН ---
         const slotSymbols = [
             { icon: "🍒", multiplier: 0.25, chance: 40 },
             { icon: "🍋", multiplier: 0.5, chance: 30 },
@@ -639,7 +707,7 @@
                         const win = Math.floor(bet * mult);
                         updateBalance(balance + win);
                         resultDiv.style.color = "var(--success)";
-                        resultDiv.innerText = `ВЫИГРЫШ: ${win} 💎 (x${mult})`;
+                        resultDiv.innerHTML = `ВЫИГРЫШ: ${win} <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:14px;height:14px;"> (x${mult})`;
                     } else {
                         resultDiv.style.color = "var(--danger)";
                         resultDiv.innerText = "Не повезло. Попробуйте еще!";
@@ -664,9 +732,7 @@
             spinNextReel();
         }
 
-        // ==========================================
-        // 7. МАГАЗИН (Пункт 4: Добавлены новые рамки)
-        // ==========================================
+        // --- МАГАЗИН ---
         const frames = [
             { id: "f1", price: 10, style: "box-shadow: 0 0 15px 5px #ff4500;", name: "Огонь 🔥" },
             { id: "f2", price: 15, style: "box-shadow: 0 0 15px 5px #00ffff;", name: "Лед ❄️" },
@@ -691,7 +757,7 @@
                     <div class="frame-preview" style="${f.style}">👤</div>
                     <div style="font-size:12px; font-weight: bold; margin-top: 5px;">${f.name}</div>
                     <button class="btn-buy ${isOwned ? 'owned' : ''}" onclick="buy('${f.id}', ${f.price})">
-                        ${isOwned ? 'Куплено' : `Купить ${f.price} 💎`}
+                        ${isOwned ? 'Куплено' : `Купить ${f.price} <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:12px;height:12px;">`}
                     </button>
                 `;
                 grid.appendChild(div);
@@ -715,17 +781,15 @@
             }
         }
 
-        // ==========================================
-        // 8. ЕЖЕДНЕВНЫЙ БОНУС (Пункт 7)
-        // ==========================================
+        // --- БОНУС ---
         const dailyRewards = [
-            { day: 1, reward: "10 💎", type: "bramiki" },
-            { day: 2, reward: "20 💎", type: "bramiki" },
+            { day: 1, reward: "10", type: "bramiki" },
+            { day: 2, reward: "20", type: "bramiki" },
             { day: 3, reward: "🎁 Рамка", type: "frame" },
-            { day: 4, reward: "50 💎", type: "bramiki" },
-            { day: 5, reward: "70 💎", type: "bramiki" },
-            { day: 6, reward: "100 💎", type: "bramiki" },
-            { day: 7, reward: "👑 500 💎", type: "bramiki" }
+            { day: 4, reward: "50", type: "bramiki" },
+            { day: 5, reward: "70", type: "bramiki" },
+            { day: 6, reward: "100", type: "bramiki" },
+            { day: 7, reward: "👑 500", type: "bramiki" }
         ];
 
         function renderDaily() {
@@ -754,9 +818,15 @@
                     if (r.day === dailyData.streak + 1 && canClaim) div.classList.add('today');
                     if (r.day === 3 || r.day === 7) div.classList.add('special');
 
+                    // Если награда в бромиках, добавляем картинку
+                    let rewardHtml = r.reward;
+                    if (r.type === "bramiki") {
+                        rewardHtml += ` <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:14px;height:14px;">`;
+                    }
+
                     div.innerHTML = `
                         <div class="day-num">День ${r.day}</div>
-                        <div class="reward">${r.reward}</div>
+                        <div class="reward">${rewardHtml}</div>
                     `;
                     
                     if (r.day === dailyData.streak + 1 && canClaim) {
@@ -781,7 +851,8 @@
             const today = new Date().toDateString();
             
             if (rewardObj.type === "bramiki") {
-                const amount = parseInt(rewardObj.reward);
+                // Берем только цифры из строки
+                const amount = parseInt(rewardObj.reward.replace(/\D/g,''));
                 updateBalance(balance + amount);
                 alert(`Вы получили ${amount} Bramiki!`);
             } else {
