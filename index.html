@@ -402,7 +402,7 @@
             }
         }
 
-        // --- КОЛЕСО ФОРТУНЫ ---
+        // --- ИСПРАВЛЕННОЕ КОЛЕСО ФОРТУНЫ ---
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
             { name: "Скучный", color: "#a9a9a9", chance: 15.00, reward: 1 },
@@ -436,14 +436,21 @@
 
         function drawWheel() {
             for (let i = 0; i < numSectors; i++) {
-                ctx.beginPath(); ctx.moveTo(centerX, centerY);
+                ctx.beginPath(); 
+                ctx.moveTo(centerX, centerY);
                 ctx.arc(centerX, centerY, radius, i * angleStep, (i + 1) * angleStep);
-                ctx.fillStyle = rarities[i].color; ctx.fill();
-                ctx.strokeStyle = "#222"; ctx.lineWidth = 1; ctx.stroke();
-                ctx.save(); ctx.translate(centerX, centerY);
+                ctx.fillStyle = rarities[i].color; 
+                ctx.fill();
+                ctx.strokeStyle = "#222"; 
+                ctx.lineWidth = 1; 
+                ctx.stroke();
+                ctx.save(); 
+                ctx.translate(centerX, centerY);
                 ctx.rotate(i * angleStep + angleStep / 2);
-                ctx.textAlign = "right"; ctx.fillStyle = "#000";
+                ctx.textAlign = "right"; 
+                ctx.fillStyle = "#000";
                 ctx.font = "bold 10px Arial";
+                // Немного поворачиваем текст для читаемости
                 ctx.fillText(rarities[i].name, radius - 10, 4);
                 ctx.restore();
             }
@@ -456,10 +463,12 @@
         function spinGacha() {
             if (isSpinning) return;
             if (balance < 5) return alert("Мало Bramiki!");
+            
             isSpinning = true;
             updateBalance(balance - 5);
             document.getElementById('rarityLabel').innerText = "";
 
+            // 1. Рандомный выбор сектора
             const randomNum = Math.random() * 100;
             let cumulativeChance = 0;
             let selectedIndex = 0;
@@ -468,9 +477,22 @@
                 if (randomNum <= cumulativeChance) { selectedIndex = i; break; }
             }
 
+            // 2. МАТЕМАТИКА ПРАВИЛЬНОЙ ОСТАНОВКИ
             const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
-            const targetRotation = currentRotation + (2 * Math.PI * 5) - sectorCenterAngle + (Math.PI / 2);
             
+            // Стрелка смотрит ВНИЗ (180 градусов) в обычной системе Canvas, 
+            // но если рисовать через arc, 0 градусов — это 3 часа.
+            // Наша стрелка нарисована сверху. Значит, нужный сектор должен оказаться на -90 градусов (или 270).
+            const pointerAngle = -Math.PI / 2; 
+            
+            // Сколько нужно "довернуть" от текущего положения
+            const offset = pointerAngle - sectorCenterAngle;
+            const extraSpins = 2 * Math.PI * 5; // 5 оборотов
+
+            // Итоговый угол: текущий + обороты + доворот
+            const targetRotation = currentRotation + extraSpins + offset;
+
+            // Сохраняем
             currentRotation = targetRotation;
             canvas.style.transform = `rotate(${currentRotation}rad)`;
 
@@ -479,7 +501,6 @@
                 const rarity = rarities[selectedIndex];
                 const label = document.getElementById('rarityLabel');
                 updateBalance(balance + rarity.reward);
-                // Тут тоже добавлена картинка баланса в текст
                 label.innerHTML = `🎉 <span style="color:${rarity.color}">${rarity.name}</span> <br><span style="color:var(--gold)">+${rarity.reward} <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:14px;height:14px;"></span>`;
             }, 5000);
         }
@@ -818,7 +839,6 @@
                     if (r.day === dailyData.streak + 1 && canClaim) div.classList.add('today');
                     if (r.day === 3 || r.day === 7) div.classList.add('special');
 
-                    // Если награда в бромиках, добавляем картинку
                     let rewardHtml = r.reward;
                     if (r.type === "bramiki") {
                         rewardHtml += ` <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:14px;height:14px;">`;
@@ -851,7 +871,6 @@
             const today = new Date().toDateString();
             
             if (rewardObj.type === "bramiki") {
-                // Берем только цифры из строки
                 const amount = parseInt(rewardObj.reward.replace(/\D/g,''));
                 updateBalance(balance + amount);
                 alert(`Вы получили ${amount} Bramiki!`);
