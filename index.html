@@ -13,7 +13,7 @@
         
         /* Шапка */
         .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card-bg); border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; }
-        .user-info { display: flex; align-items: center; gap: 10px; }
+        .user-info { display: flex; align-items: center; gap: 10px; cursor: pointer; }
         .user-avatar { width: 45px; height: 45px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; border: 2px solid var(--accent); }
         .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .user-name { font-weight: bold; font-size: 16px; }
@@ -26,8 +26,9 @@
 
         /* Навигация */
         .nav { display: flex; justify-content: space-around; background: var(--card-bg); padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .nav button { background: none; border: none; color: #8e8e93; font-size: 14px; font-weight: bold; padding: 8px 12px; cursor: pointer; border-radius: 8px; transition: 0.2s; }
+        .nav button { background: none; border: none; color: #8e8e93; font-size: 12px; font-weight: bold; padding: 8px; cursor: pointer; border-radius: 8px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .nav button.active { color: white; background: var(--accent); }
+        .nav button i { font-size: 20px; }
         .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 15px; overflow-y: auto; }
         .hidden { display: none !important; }
 
@@ -59,17 +60,9 @@
         .memory-card.flipped { background: var(--accent); transform: rotateY(180deg); }
         .memory-card.matched { background: var(--success); opacity: 0.5; pointer-events: none; }
 
-        /* Слоты (3D) */
+        /* Слоты */
         .slots-container { display: flex; gap: 15px; margin: 20px 0; perspective: 1000px; }
-        .slot-reel { 
-            width: 80px; height: 110px; 
-            background: linear-gradient(180deg, #2b2b36 0%, #0f0f13 100%); 
-            border: 3px solid var(--gold); border-radius: 15px; 
-            display: flex; align-items: center; justify-content: center; 
-            font-size: 50px; position: relative; overflow: hidden;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 20px rgba(0,0,0,0.6), 0 0 10px rgba(255,159,10,0.3);
-            transform-style: preserve-3d;
-        }
+        .slot-reel { width: 80px; height: 110px; background: linear-gradient(180deg, #2b2b36 0%, #0f0f13 100%); border: 3px solid var(--gold); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 50px; position: relative; overflow: hidden; box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 20px rgba(0,0,0,0.6), 0 0 10px rgba(255,159,10,0.3); transform-style: preserve-3d; }
         .bet-controls { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
         .bet-input { background: var(--card-bg); color: white; border: 1px solid #444; padding: 10px; border-radius: 8px; width: 80px; text-align: center; box-shadow: inset 0 2px 5px rgba(0,0,0,0.5); }
         
@@ -79,6 +72,7 @@
         .frame-preview { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 10px; }
         .btn-buy { background: var(--accent); color: white; border: none; padding: 8px; border-radius: 8px; font-size: 12px; cursor: pointer; width: 100%; margin-top: 5px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
         .btn-buy:active { transform: scale(0.95); box-shadow: inset 0 4px 6px rgba(0,0,0,0.6); }
+        .btn-buy.owned { background: var(--success); cursor: default; }
 
         /* Модальное окно */
         .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(5px); }
@@ -101,7 +95,7 @@
 </head>
 <body>
     <div class="header">
-        <div class="user-info">
+        <div class="user-info" onclick="showTab('profile', document.querySelectorAll('.nav button')[5])">
             <div class="user-avatar" id="avatarBox">😎</div>
             <div class="user-name" id="userName">Загрузка...</div>
         </div>
@@ -112,11 +106,12 @@
     </div>
 
     <div class="nav">
-        <button class="active" onclick="showTab('gacha', this)">🎰 Гача</button>
-        <button onclick="showTab('gamesMenu', this)">🎮 Игры</button>
-        <button onclick="showTab('shop', this)">🛒 Магазин</button>
-        <button onclick="showTab('referral', this)">👥 Друзья</button>
-        <button onclick="showTab('daily', this)">📅 Бонус</button>
+        <button class="active" onclick="showTab('gacha', this)"><i>🎰</i>Гача</button>
+        <button onclick="showTab('gamesMenu', this)"><i>🎮</i>Игры</button>
+        <button onclick="showTab('shop', this)"><i>🛒</i>Магазин</button>
+        <button onclick="showTab('referral', this)"><i>👥</i>Друзья</button>
+        <button onclick="showTab('daily', this)"><i>📅</i>Бонус</button>
+        <button onclick="showTab('profile', this)"><i>👤</i>Профиль</button>
     </div>
 
     <!-- ГАЧА -->
@@ -185,18 +180,20 @@
 
     <!-- МАГАЗИН -->
     <div id="shop" class="content hidden">
-        <h3 style="margin:0;">Рамки профиля</h3>
+        <h3 style="margin:0;">Магазин рамок</h3>
         <div class="shop-grid" id="shopGrid"></div>
     </div>
 
     <!-- РЕФЕРАЛЫ -->
     <div id="referral" class="content hidden">
         <h3 style="margin:0;">Пригласи друга</h3>
-        <p style="text-align:center; color:#aaa; font-size:14px; margin: 10px 0;">Пригласи друга и получи <b>100 Bramiki</b>!</p>
+        <p style="text-align:center; color:#aaa; font-size:14px; margin: 10px 0;">Отправь ссылку другу и получи <b>100 Bramiki</b>!</p>
+        
         <div style="background: var(--card-bg); padding: 15px; border-radius: 10px; width: 100%; word-break: break-all; text-align: center; margin-bottom: 15px;">
-            <span id="refLink">https://t.me/Memacikis_bot</span>
+            <span id="refLink">https://t.me/ВашБот?start=ref_123</span>
         </div>
-        <button class="btn-main" onclick="copyRef()">Скопировать ссылку</button>
+        
+        <button class="btn-main" onclick="shareRef()">📤 Переслать другу</button>
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
@@ -205,6 +202,27 @@
         <h3 style="margin:0;">7 Дней входа</h3>
         <div class="daily-grid" id="dailyGrid"></div>
         <p style="font-size:12px; color:#888; text-align:center; margin-top:10px;" id="dailyStatus">Заходите каждый день, чтобы получить награду!</p>
+    </div>
+
+    <!-- ПРОФИЛЬ -->
+    <div id="profile" class="content hidden">
+        <h3 style="margin:0;">Ваш профиль</h3>
+        
+        <div style="display: flex; flex-direction: column; align-items: center; margin-top: 20px;">
+            <div class="user-avatar" id="profileAvatar" style="width: 80px; height: 80px; font-size: 40px; margin-bottom: 15px;">😎</div>
+            <div id="profileName" style="font-size: 20px; font-weight: bold;">Загрузка...</div>
+            <div style="color: #888; margin-top: 5px;">ID: <span id="profileId"></span></div>
+        </div>
+
+        <div style="width: 100%; max-width: 300px; margin-top: 30px;">
+            <h4 style="color: var(--gold);">Активная рамка</h4>
+            <div style="background: var(--card-bg); padding: 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                <span>Текущая рамка:</span>
+                <span id="activeFrameName" style="font-weight: bold; color: var(--accent);">Нет</span>
+            </div>
+        </div>
+        
+        <button class="btn-main btn-back" style="margin-top:30px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
@@ -228,6 +246,10 @@
             if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
             else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
             
+            document.getElementById('profileName').innerText = (user.first_name || "") + " " + (user.last_name || "");
+            document.getElementById('profileId').innerText = user.id;
+            if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+
             document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
         }
 
@@ -250,7 +272,7 @@
             document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
             document.getElementById(id).classList.remove('hidden');
             document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            if(btn) btn.classList.add('active');
         }
 
         function showModal(title, score, reward) {
@@ -260,6 +282,29 @@
             document.getElementById('gameOverModal').classList.remove('hidden');
         }
         function closeModal() { document.getElementById('gameOverModal').classList.add('hidden'); }
+
+        // --- ПЕРЕСЛАТЬ РЕФЕРАЛКУ ---
+        function shareRef() {
+            const link = document.getElementById('refLink').innerText;
+            const text = "🤖 Добро пожаловать в BrosMemos! / Welcome to BrosMemos!\n\n" +
+                         "Здесь тебя ждут мемы, юмор и отдых от повседневной суеты. / " +
+                         "Find memes, laughs, and a break from the daily grind.\n" +
+                         "👥 Позови друга — пусть смеемся вместе с тобой! / Invite a friend to laugh along!\n\n" +
+                         "👇 Жми сюда:";
+            
+            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+            
+            if (tg.openTelegramLink) {
+                tg.openTelegramLink(shareUrl);
+                
+                setTimeout(() => {
+                    updateBalance(balance + 100);
+                    alert("🎉 Спасибо за репост! Вам начислено 100 Bramiki.");
+                }, 1000);
+            } else {
+                alert("Ошибка: функция пересылки недоступна.");
+            }
+        }
 
         // ==========================================
         // 3. КОЛЕСО ФОРТУНЫ
@@ -321,7 +366,6 @@
             updateBalance(balance - 5);
             document.getElementById('rarityLabel').innerText = "";
 
-            // ВАЖНО: отправляем боту, что мы крутим
             tg.sendData(JSON.stringify({ action: "gacha_spin" }));
 
             const randomNum = Math.random() * 100;
@@ -332,13 +376,7 @@
                 if (randomNum <= cumulativeChance) { selectedIndex = i; break; }
             }
 
-            // ПРАВИЛЬНАЯ МАТЕМАТИКА:
-            // 1. Вычисляем угол до центра сектора.
-            // 2. Вычитаем его из 360 (2*PI), чтобы повернуть по часовой стрелке.
-            // 3. Делаем поправку на 90 градусов (PI/2), так как стрелка на 12 часах.
             const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
-            
-            // + 5 полных оборотов
             const targetRotation = currentRotation + (2 * Math.PI * 5) - sectorCenterAngle + (Math.PI / 2);
             
             currentRotation = targetRotation;
@@ -464,7 +502,7 @@
         function dropTetris() { if (!currentPiece || !tetrisActive) return; while (!collision()) currentPiece.y++; currentPiece.y--; gameLoop(); }
 
         // ==========================================
-        // 5. МЕМОРИ (С попытками)
+        // 5. МЕМОРИ
         // ==========================================
         const emojis = ["🐶", "🐱", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🐔", "🐧", "🐦"];
         let memoryCards = [];
@@ -497,7 +535,6 @@
 
         function flipCard(card) {
             if (lockBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
-            
             if (memoryAttempts <= 0) return alert("Попытки закончились! Начните заново.");
 
             card.classList.add('flipped');
@@ -527,7 +564,7 @@
         function resetBoard() { [firstCard, secondCard, lockBoard] = [null, null, false]; }
 
         // ==========================================
-        // 6. БАРАБАН (СЛОТЫ) - Крутится по очереди!
+        // 6. БАРАБАН (СЛОТЫ)
         // ==========================================
         const slotSymbols = [
             { icon: "🍒", multiplier: 0.25, chance: 40 },
@@ -569,11 +606,9 @@
 
             const reels = [document.getElementById('reel0'), document.getElementById('reel1'), document.getElementById('reel2')];
             
-            // Крутим по очереди (сначала 1, потом 2, потом 3)
             let currentReel = 0;
             function spinNextReel() {
                 if (currentReel >= 3) {
-                    // Проверяем результат
                     const finalIcons = reels.map(r => r.innerText);
                     if (finalIcons[0] === finalIcons[1] && finalIcons[1] === finalIcons[2]) {
                         let sym = slotSymbols.find(s => s.icon === finalIcons[0]);
