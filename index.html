@@ -87,7 +87,6 @@
             width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 15px;
             border: 4px solid var(--accent);
             display: flex; align-items: center; justify-content: center; font-size: 50px; overflow: hidden; background: #333;
-            /* Анимация свечения */
             animation: frameGlow 3s ease-in-out infinite;
         }
         .profile-avatar-big img { width: 100%; height: 100%; object-fit: cover; }
@@ -106,7 +105,6 @@
         .pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 30px solid var(--gold); z-index: 10; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); }
         #rarityLabel { margin-top: 15px; font-size: 18px; font-weight: bold; text-align: center; height: 50px; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
 
-        /* Canvas для искр поверх колеса */
         #sparkCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; border-radius: 50%; z-index: 15; }
 
         /* --- Меню игр --- */
@@ -152,20 +150,14 @@
 
         /* --- Модальное окно --- */
         .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(5px); }
-        .modal-content { background: var(--card-bg); padding: 25px; border-radius: 20px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+        .modal-content { background: var(--card-bg); padding: 25px; border-radius: 20px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); position: relative; }
         
         .btn-main { padding: 15px; border-radius: 12px; background: linear-gradient(135deg, #6c5ce7, #5a4bcf); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.2s; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); }
         .btn-main:active { transform: scale(0.96); box-shadow: inset 0 5px 15px rgba(0,0,0,0.6); }
         .btn-back { background: #333; margin-top: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
 
-        /* Кнопка "Крутить" — дыхание */
-        #gacha .btn-main {
-            animation: breathe 2.5s ease-in-out infinite;
-        }
-        #gacha .btn-main.spinning {
-            animation: none;
-            opacity: 0.7;
-        }
+        #gacha .btn-main { animation: breathe 2.5s ease-in-out infinite; }
+        #gacha .btn-main.spinning { animation: none; opacity: 0.7; }
 
         /* --- Бонус (7 дней) --- */
         .daily-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; width: 100%; }
@@ -179,8 +171,6 @@
         /* ==========================================
            АНИМАЦИИ (KEYFRAMES)
            ========================================== */
-        
-        /* 1. Пульсация баланса */
         @keyframes balancePulse {
             0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255,159,10,0.7); }
             50%  { transform: scale(1.12); box-shadow: 0 0 20px 8px rgba(255,159,10,0.5); }
@@ -195,14 +185,12 @@
         }
         .profile-balance.pulse { animation: profileBalancePulse 0.6s ease-out; }
 
-        /* 2. Свечение рамки аватарки */
         @keyframes frameGlow {
             0%   { box-shadow: 0 0 20px rgba(108, 92, 231, 0.6), 0 0 40px rgba(108, 92, 231, 0.3); }
             50%  { box-shadow: 0 0 30px rgba(255, 159, 10, 0.8), 0 0 60px rgba(255, 159, 10, 0.4); }
             100% { box-shadow: 0 0 20px rgba(108, 92, 231, 0.6), 0 0 40px rgba(108, 92, 231, 0.3); }
         }
 
-        /* 4. Дыхание кнопки */
         @keyframes breathe {
             0%, 100% { transform: scale(1);    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); }
             50%      { transform: scale(1.03); box-shadow: 0 5px 25px rgba(108, 92, 231, 0.8), 0 0 15px rgba(255, 159, 10, 0.4); }
@@ -308,7 +296,7 @@
         <h3 style="margin:0;">Пригласи друга</h3>
         <p style="text-align:center; color:#aaa; font-size:14px; margin: 10px 0;">Отправь ссылку другу и получи <b>25 Bramiki</b>!</p>
         <div style="background: var(--card-bg); padding: 15px; border-radius: 10px; width: 100%; word-break: break-all; text-align: center; margin-bottom: 15px;">
-            <span id="refLink">https://t.me/Memacikis_bot</span>
+            <span id="refLink">https://t.me/ВашБот?start=ref_123</span>
         </div>
         <button class="btn-main" onclick="shareRef()">📤 Переслать другу</button>
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
@@ -343,16 +331,17 @@
         <button class="btn-main btn-back" style="margin-top:30px; max-width: 300px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО -->
-    <div id="gameOverModal" class="modal hidden">
+    <!-- МОДАЛЬНОЕ ОКНО (ИСПРАВЛЕННОЕ) -->
+    <div id="gameOverModal" class="modal hidden" style="display: none;">
         <div class="modal-content">
+            <div style="position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 20px; color: #888;" onclick="closeModal()">✕</div>
             <h2 id="modalTitle" style="color: var(--gold);">Результат</h2>
             <p id="modalScore" style="font-size: 18px;">Ваш счет: 0</p>
             <p id="modalReward" style="color: var(--success); font-weight: bold; font-size: 24px; display: flex; justify-content: center; align-items: center; gap: 5px;">
                 Выигрыш: <span id="modalRewardText">0</span> 
                 <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img-lg" alt="bramiki">
             </p>
-            <button class="btn-main" onclick="closeModal()">ОК</button>
+            <button class="btn-main" onclick="closeModal()" style="position: relative; z-index: 1001;">ОК</button>
         </div>
     </div>
 
@@ -360,21 +349,17 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // --- ПРОФИЛЬ ---
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
             if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
             else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
-            
             document.getElementById('profileName').innerText = (user.first_name || "") + " " + (user.last_name || "");
             document.getElementById('profileId').innerText = user.id;
             if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
-
             document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
         }
 
-        // --- БАЛАНС ---
         let balance = 100;
         let lastBalance = 100;
 
@@ -385,14 +370,12 @@
             display.innerText = balance; 
             profile.innerText = balance; 
 
-            // Пульс при изменении баланса
             if (balance !== lastBalance) {
                 const balanceBox = document.querySelector('.balance');
                 const profileBox = document.getElementById('profileBalanceBox');
                 
                 balanceBox.classList.remove('pulse');
                 profileBox.classList.remove('pulse');
-                // Форсируем reflow для перезапуска анимации
                 void balanceBox.offsetWidth;
                 void profileBox.offsetWidth;
                 balanceBox.classList.add('pulse');
@@ -413,7 +396,6 @@
         
         function updateBalance(newBalance) { balance = newBalance; updateBalanceUI(); saveBalanceToCloud(); }
 
-        // --- НАВИГАЦИЯ (с плавным переходом) ---
         function showTab(id, btn) {
             document.querySelectorAll('.content').forEach(el => {
                 el.classList.add('hidden');
@@ -421,7 +403,6 @@
             });
             const target = document.getElementById(id);
             target.classList.remove('hidden');
-            // Форсируем reflow, чтобы анимация сработала
             void target.offsetWidth;
             target.classList.add('visible');
             
@@ -433,19 +414,22 @@
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalScore').innerText = `Ваш счет: ${score}`;
             document.getElementById('modalRewardText').innerText = reward;
-            document.getElementById('gameOverModal').classList.remove('hidden');
+            const modal = document.getElementById('gameOverModal');
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex'; // Принудительно показываем
         }
-        function closeModal() { document.getElementById('gameOverModal').classList.add('hidden'); }
 
-        // --- ДРУЗЬЯ ---
+        function closeModal() { 
+            const modal = document.getElementById('gameOverModal');
+            modal.classList.add('hidden');
+            modal.style.display = 'none'; // Принудительно скрываем
+        }
+
         let hasShared = false;
         function shareRef() {
             if (hasShared) return alert("Вы уже получили награду!");
             const link = document.getElementById('refLink').innerText;
-            const text = "🤖 Добро пожаловать в BrosMemos!\n\n" +
-                         "Здесь тебя ждут мемы, юмор и отдых от повседневной суеты.\n" +
-                         "👥 Позови друга — пусть смеемся вместе с тобой!\n\n" +
-                         "👇 Жми сюда:\n" + link;
+            const text = "🤖 Добро пожаловать в BrosMemos!\n\nЗдесь тебя ждут мемы, юмор и отдых от повседневной суеты.\n👥 Позови друга — пусть смеемся вместе с тобой!\n\n👇 Жми сюда:\n" + link;
             const shareUrl = `https://t.me/share/url?url=&text=${encodeURIComponent(text)}`;
             if (tg.openTelegramLink) {
                 tg.openTelegramLink(shareUrl);
@@ -461,9 +445,7 @@
             }
         }
 
-        // ==========================================
-        // КОЛЕСО ФОРТУНЫ (исправленная математика)
-        // ==========================================
+        // --- КОЛЕСО ---
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
             { name: "Скучный", color: "#a9a9a9", chance: 15.00, reward: 1 },
@@ -518,15 +500,13 @@
         drawWheel();
 
         let isSpinning = false;
-        let currentRotation = 0; // Нормализованный текущий угол
+        let currentRotation = 0;
 
-        // Нормализация угла в [0, 2π)
         function normalizeAngle(angle) {
             const twoPi = Math.PI * 2;
             return ((angle % twoPi) + twoPi) % twoPi;
         }
 
-        // Искры при выигрыше
         function spawnSparks() {
             const sparkCanvas = document.getElementById('sparkCanvas');
             sparkCanvas.width = sparkCanvas.clientWidth;
@@ -542,8 +522,7 @@
                 const angle = Math.random() * Math.PI * 2;
                 const speed = 2 + Math.random() * 5;
                 particles.push({
-                    x: cx,
-                    y: cy,
+                    x: cx, y: cy,
                     vx: Math.cos(angle) * speed,
                     vy: Math.sin(angle) * speed,
                     life: 1,
@@ -558,8 +537,7 @@
                 particles.forEach(p => {
                     if (p.life <= 0) return;
                     alive = true;
-                    p.x += p.vx;
-                    p.y += p.vy;
+                    p.x += p.vx; p.y += p.vy;
                     p.vy += 0.05;
                     p.life -= 0.02;
                     sctx.globalAlpha = Math.max(p.life, 0);
@@ -586,7 +564,6 @@
             const spinBtn = document.getElementById('spinBtn');
             spinBtn.classList.add('spinning');
 
-            // 1. Выбираем выигрышный сектор по шансам
             const randomNum = Math.random() * 100;
             let cumulativeChance = 0;
             let selectedIndex = 0;
@@ -595,27 +572,18 @@
                 if (randomNum <= cumulativeChance) { selectedIndex = i; break; }
             }
 
-            // 2. Угол центра выбранного сектора (в системе колеса)
             const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
-
-            // 3. Стрелка сверху => её угол = -π/2
             const pointerAngle = -Math.PI / 2;
-
-            // 4. Нужный "доворот" от текущего положения колеса
             const targetAngleMod = normalizeAngle(pointerAngle - sectorCenterAngle);
             const currentMod = normalizeAngle(currentRotation);
             let delta = normalizeAngle(targetAngleMod - currentMod);
-
-            // Добавим 4 полных оборота
             delta += Math.PI * 2 * 4;
 
             const targetRotation = currentRotation + delta;
             canvas.style.transform = `rotate(${targetRotation}rad)`;
 
-            // 5. После анимации
             setTimeout(() => {
                 currentRotation = normalizeAngle(targetRotation);
-                // Сбрасываем transform на нормализованный угол без анимации, чтобы не было "прыжка"
                 canvas.style.transition = 'none';
                 canvas.style.transform = `rotate(${currentRotation}rad)`;
                 setTimeout(() => {
@@ -628,7 +596,6 @@
                 const label = document.getElementById('rarityLabel');
                 updateBalance(balance + rarity.reward);
                 
-                // Искры, если что-то выиграли
                 if (rarity.reward > 0) spawnSparks();
                 
                 label.innerHTML = `🎉 <span style="color:${rarity.color}">${rarity.name}</span> <br><span style="color:var(--gold)">+${rarity.reward} <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:14px;height:14px;"></span>`;
