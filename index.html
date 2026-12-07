@@ -51,11 +51,8 @@
             display: flex; align-items: center; gap: 5px; transition: border-color 0.2s, color 0.2s;
         }
         
-        .btn-daily { 
-            background: var(--success); color: white; border: none; padding: 8px 12px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.2s; box-shadow: 0 4px 10px rgba(76, 217, 100, 0.3); 
-            display: flex; align-items: center; gap: 5px;
-        }
-        .btn-daily:active { transform: scale(0.95); }
+        /* Убрали кнопку "Бонус" из шапки, оставили только баланс */
+        .btn-daily { display: none; }
 
         /* --- НИЖНЕЕ МЕНЮ --- */
         .nav { 
@@ -68,6 +65,9 @@
         .nav button { background: none; border: none; color: #8e8e93; font-size: 12px; font-weight: bold; padding: 8px; cursor: pointer; border-radius: 8px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1;}
         .nav button.active { color: white; background: var(--accent); }
         .nav button i { font-size: 20px; font-style: normal; }
+
+        /* Убрали скрытую кнопку профиля */
+        #navProfileBtn { display: none !important; }
 
         /* --- КОНТЕНТ --- */
         .content { 
@@ -108,12 +108,11 @@
         #rarityLabel { margin-top: 15px; font-size: 18px; font-weight: bold; text-align: center; height: 50px; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
         #sparkCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; border-radius: 50%; z-index: 15; }
 
-        /* --- ИГРЫ --- */
+        /* --- Остальные стили (игры, магазин, бонус) --- */
         .games-menu { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 300px; margin-top: 20px; }
         .game-btn { background: linear-gradient(135deg, #2b2b36, #1c1c24); padding: 20px; border-radius: 18px; border: 1px solid #444; font-size: 18px; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
         .game-btn:active { transform: scale(0.95); border-color: var(--accent); box-shadow: inset 0 5px 15px rgba(0,0,0,0.8); }
 
-        /* --- Тетрис --- */
         .tetris-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; }
         .tetris-header { font-size: 20px; font-weight: bold; margin-bottom: 15px; color: var(--gold); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .tetris-board { display: grid; grid-template-columns: repeat(10, 22px); grid-template-rows: repeat(20, 22px); gap: 1px; background: #000; border: 2px solid #444; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
@@ -123,21 +122,18 @@
         .control-btn { background: var(--card-bg); color: white; border: 1px solid #444; padding: 15px 25px; border-radius: 12px; font-size: 20px; cursor: pointer; transition: 0.1s; box-shadow: 0 5px 10px rgba(0,0,0,0.5); }
         .control-btn:active { background: var(--accent); box-shadow: inset 0 5px 10px rgba(0,0,0,0.8); }
 
-        /* --- Мемори --- */
         .memory-stats { font-size: 18px; margin-bottom: 15px; font-weight: bold; }
         .memory-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; max-width: 340px; margin: 0 auto; }
         .memory-card { background: linear-gradient(135deg, #2b2b36, #1c1c24); border-radius: 10px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; border: 2px solid #333; transition: transform 0.4s, background 0.4s; box-shadow: 0 5px 10px rgba(0,0,0,0.5); transform-style: preserve-3d; }
         .memory-card.flipped { background: var(--accent); transform: rotateY(180deg); box-shadow: inset 0 5px 10px rgba(0,0,0,0.5); }
         .memory-card.matched { background: var(--success); opacity: 0.6; pointer-events: none; }
 
-        /* --- Слоты --- */
         .slots-container { display: flex; gap: 15px; margin: 20px 0; perspective: 1000px; }
         .slot-reel { width: 80px; height: 110px; background: linear-gradient(180deg, #2b2b36 0%, #0f0f13 100%); border: 3px solid var(--gold); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 50px; position: relative; overflow: hidden; box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 20px rgba(0,0,0,0.6), 0 0 10px rgba(255,159,10,0.3); transform-style: preserve-3d; }
         .slots-result { height: 30px; font-size: 20px; font-weight: bold; color: var(--gold); margin-bottom: 15px; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .bet-controls { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
         .bet-input { background: var(--card-bg); color: white; border: 1px solid #444; padding: 12px; border-radius: 10px; width: 90px; text-align: center; box-shadow: inset 0 3px 6px rgba(0,0,0,0.5); font-size: 16px; }
         
-        /* --- Магазин --- */
         .shop-grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 15px; width: 100%; max-width: 350px; }
         .shop-card { 
             background: var(--card-bg); padding: 15px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; width: 100px; border: 1px solid #333; box-shadow: 0 8px 15px rgba(0,0,0,0.5); 
@@ -149,7 +145,6 @@
         .btn-buy:active { transform: scale(0.95); box-shadow: inset 0 4px 10px rgba(0,0,0,0.6); }
         .btn-buy.owned { background: var(--success); cursor: default; box-shadow: none; }
 
-        /* --- Модальное окно --- */
         .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(5px); }
         .modal-content { background: var(--card-bg); padding: 25px; border-radius: 20px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); position: relative; }
         
@@ -160,7 +155,6 @@
         #gacha .btn-main { animation: breathe 2.5s ease-in-out infinite; }
         #gacha .btn-main.spinning { animation: none; opacity: 0.7; }
 
-        /* --- Бонус --- */
         .daily-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; width: 100%; }
         .daily-day { background: var(--card-bg); border: 1px solid #333; border-radius: 12px; padding: 10px; text-align: center; position: relative; box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
         .daily-day.claimed { opacity: 0.5; background: #222; }
@@ -169,9 +163,6 @@
         .daily-day .reward { font-size: 16px; font-weight: bold; margin-top: 5px; }
         .daily-day.special { background: linear-gradient(135deg, #6c5ce7, #a29bfe); border: 1px solid #fff; }
 
-        /* ==========================================
-           АНИМАЦИИ
-           ========================================== */
         @keyframes balancePulse {
             0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255,159,10,0.7); }
             50%  { transform: scale(1.12); box-shadow: 0 0 20px 8px rgba(255,159,10,0.5); }
@@ -200,14 +191,12 @@
 </head>
 <body>
     <div class="header">
-        <div class="user-info" onclick="showTab('profile', document.getElementById('navProfileBtn'))">
+        <div class="user-info" onclick="showTab('profile', this)">
             <div class="user-avatar" id="avatarBox">😎</div>
             <div class="user-name" id="userName">Загрузка...</div>
         </div>
         <div class="header-right">
-            <button class="btn-daily" onclick="showTab('daily', document.getElementById('navDailyBtn'))">
-                <img src="images/0b3b30f5926bf5dccd8abd1e47bc276c.jpg" class="icon-img" alt="bonus"> Бонус
-            </button>
+            <!-- Кнопка Бонус убрана, оставлен только баланс -->
             <div class="balance">
                 <video class="video-icon" autoplay loop muted playsinline>
                     <source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4">
@@ -222,8 +211,8 @@
         <button onclick="showTab('gamesMenu', this)"><i>🎮</i>Игры</button>
         <button onclick="showTab('shop', this)"><i>🛒</i>Магазин</button>
         <button onclick="showTab('referral', this)"><i>👥</i>Друзья</button>
-        <button id="navDailyBtn" onclick="showTab('daily', this)"><i>📅</i>Бонус</button>
-        <button id="navProfileBtn" class="hidden" onclick="showTab('profile', this)"></button>
+        <button onclick="showTab('daily', this)"><i>📅</i>Бонус</button>
+        <!-- Скрытая кнопка профиля полностью удалена из HTML -->
     </div>
 
     <div id="gacha" class="content">
@@ -299,7 +288,6 @@
         <div style="background: var(--card-bg); padding: 15px; border-radius: 10px; width: 100%; word-break: break-all; text-align: center; margin-bottom: 15px;">
             <span id="refLink">https://t.me/ВашБот?start=ref_123</span>
         </div>
-        <!-- Улучшенная кнопка проверки -->
         <button class="btn-main" id="shareBtn" onclick="shareRef()">📤 Переслать другу</button>
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
@@ -311,7 +299,7 @@
         <button class="btn-main btn-back" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- ПРОФИЛЬ (без кнопки Назад) -->
+    <!-- ПРОФИЛЬ -->
     <div id="profile" class="content hidden">
         <div class="profile-card">
             <div class="profile-avatar-big" id="profileAvatar">😎</div>
@@ -352,17 +340,29 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // --- ПРОФИЛЬ ---
-        const user = tg.initDataUnsafe?.user;
-        if (user) {
-            document.getElementById('userName').innerText = user.first_name || "Пользователь";
-            if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
-            else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
-            document.getElementById('profileName').innerText = (user.first_name || "") + " " + (user.last_name || "");
-            document.getElementById('profileId').innerText = user.id;
-            if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
-            document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
+        // --- ПРОФИЛЬ (Улучшенная загрузка данных) ---
+        function initProfile() {
+            const user = tg.initDataUnsafe?.user;
+            if (user) {
+                document.getElementById('userName').innerText = user.first_name || "Пользователь";
+                if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+                else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
+                
+                document.getElementById('profileName').innerText = (user.first_name || "") + " " + (user.last_name || "");
+                document.getElementById('profileId').innerText = user.id;
+                if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+
+                document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
+            } else {
+                // Если данных нет (например, зашли не через Mini App), ставим заглушку
+                document.getElementById('userName').innerText = "Гость";
+                document.getElementById('profileName').innerText = "Гость";
+                document.getElementById('profileId').innerText = "Неизвестно";
+            }
         }
+        // Вызываем при загрузке и на всякий случай с задержкой (если Telegram тормозит)
+        initProfile();
+        setTimeout(initProfile, 1000); 
 
         // --- БАЛАНС ---
         let balance = 100;
@@ -431,7 +431,7 @@
             modal.style.display = 'none';
         }
 
-        // --- ДРУЗЬЯ (Улучшенная проверка) ---
+        // --- ДРУЗЬЯ (Проверка) ---
         let hasShared = false;
         let isWaitingForReturn = false;
 
@@ -457,13 +457,11 @@
             }
         }
 
-        // Ловим возвращение в приложение (событие focus)
         window.addEventListener('focus', () => {
             if (isWaitingForReturn && !hasShared) {
                 isWaitingForReturn = false;
                 const btn = document.getElementById('shareBtn');
                 
-                // Даем небольшую задержку, чтобы окно точно успело вернуться
                 setTimeout(() => {
                     if (!hasShared) {
                         updateBalance(balance + 25);
