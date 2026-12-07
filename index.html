@@ -31,9 +31,11 @@
             padding-bottom: var(--nav-height);
         }
         
-        /* --- Стили для картинок --- */
+        /* --- Стили для медиа --- */
         .icon-img { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; vertical-align: middle; }
         .icon-img-lg { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; vertical-align: middle; }
+        .video-icon { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; vertical-align: middle; }
+        .video-icon-lg { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; vertical-align: middle; }
 
         /* --- Шапка --- */
         .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card-bg); border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; }
@@ -67,7 +69,7 @@
         .nav button.active { color: white; background: var(--accent); }
         .nav button i { font-size: 20px; font-style: normal; }
 
-        /* --- КОНТЕНТ (с плавным переходом) --- */
+        /* --- КОНТЕНТ --- */
         .content { 
             flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; 
             padding: 15px; overflow-y: auto; 
@@ -77,7 +79,7 @@
         .content.hidden { display: none !important; }
         .content.visible { opacity: 1; transform: translateY(0); }
 
-        /* --- КРАСИВЫЙ ПРОФИЛЬ --- */
+        /* --- ПРОФИЛЬ --- */
         .profile-card {
             background: linear-gradient(180deg, #2b2b36 0%, #1c1c24 100%);
             border-radius: 20px; padding: 30px 20px; width: 100%; max-width: 350px; text-align: center;
@@ -104,10 +106,9 @@
         .wheel { width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--gold); position: relative; overflow: hidden; transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
         .pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 30px solid var(--gold); z-index: 10; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); }
         #rarityLabel { margin-top: 15px; font-size: 18px; font-weight: bold; text-align: center; height: 50px; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
-
         #sparkCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; border-radius: 50%; z-index: 15; }
 
-        /* --- Меню игр --- */
+        /* --- ИГРЫ --- */
         .games-menu { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 300px; margin-top: 20px; }
         .game-btn { background: linear-gradient(135deg, #2b2b36, #1c1c24); padding: 20px; border-radius: 18px; border: 1px solid #444; font-size: 18px; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
         .game-btn:active { transform: scale(0.95); border-color: var(--accent); box-shadow: inset 0 5px 15px rgba(0,0,0,0.8); }
@@ -159,7 +160,7 @@
         #gacha .btn-main { animation: breathe 2.5s ease-in-out infinite; }
         #gacha .btn-main.spinning { animation: none; opacity: 0.7; }
 
-        /* --- Бонус (7 дней) --- */
+        /* --- Бонус --- */
         .daily-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; width: 100%; }
         .daily-day { background: var(--card-bg); border: 1px solid #333; border-radius: 12px; padding: 10px; text-align: center; position: relative; box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
         .daily-day.claimed { opacity: 0.5; background: #222; }
@@ -169,7 +170,7 @@
         .daily-day.special { background: linear-gradient(135deg, #6c5ce7, #a29bfe); border: 1px solid #fff; }
 
         /* ==========================================
-           АНИМАЦИИ (KEYFRAMES)
+           АНИМАЦИИ
            ========================================== */
         @keyframes balancePulse {
             0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255,159,10,0.7); }
@@ -208,7 +209,10 @@
                 <img src="images/0b3b30f5926bf5dccd8abd1e47bc276c.jpg" class="icon-img" alt="bonus"> Бонус
             </button>
             <div class="balance">
-                <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" alt="bramiki"> <span id="balanceDisplay">...</span>
+                <video class="video-icon" autoplay loop muted playsinline>
+                    <source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4">
+                </video> 
+                <span id="balanceDisplay">...</span>
             </div>
         </div>
     </div>
@@ -222,7 +226,6 @@
         <button id="navProfileBtn" class="hidden" onclick="showTab('profile', this)"></button>
     </div>
 
-    <!-- ГАЧА -->
     <div id="gacha" class="content">
         <h3 style="margin:0; text-shadow: 0 2px 5px rgba(0,0,0,0.5);">Колесо Фортуны</h3>
         <div class="wheel-container">
@@ -231,10 +234,13 @@
             <canvas id="sparkCanvas"></canvas>
         </div>
         <div id="rarityLabel"></div>
-        <button class="btn-main" id="spinBtn" onclick="spinGacha()">Крутить за 5 <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:16px;height:16px;"></button>
+        <button class="btn-main" id="spinBtn" onclick="spinGacha()">Крутить за 5 
+            <video class="video-icon" autoplay loop muted playsinline style="width:16px;height:16px;">
+                <source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4">
+            </video>
+        </button>
     </div>
 
-    <!-- МЕНЮ ИГР -->
     <div id="gamesMenu" class="content hidden">
         <h3 style="margin:0;">Мини-игры</h3>
         <div class="games-menu">
@@ -244,7 +250,6 @@
         </div>
     </div>
 
-    <!-- ТЕТРИС -->
     <div id="tetrisGame" class="content hidden">
         <div class="tetris-wrapper">
             <div class="tetris-header">Счет: <span id="tetrisScore">0</span></div>
@@ -259,7 +264,6 @@
         </div>
     </div>
 
-    <!-- МЕМОРИ -->
     <div id="quizGame" class="content hidden">
         <h3 style="margin-top:0;">Найди пару</h3>
         <div class="memory-stats">Попытки: <span id="memoryAttempts">25</span></div>
@@ -267,7 +271,6 @@
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
-    <!-- БАРАБАН -->
     <div id="slotsGame" class="content hidden">
         <h3 style="margin-top:0;">Барабан</h3>
         <p style="font-size:14px; color:#aaa; margin-top:0;">Собери 3 одинаковых!</p>
@@ -285,24 +288,22 @@
         <button class="btn-main btn-back" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
-    <!-- МАГАЗИН -->
     <div id="shop" class="content hidden">
         <h3 style="margin:0;">Магазин рамок</h3>
         <div class="shop-grid" id="shopGrid"></div>
     </div>
 
-    <!-- ДРУЗЬЯ -->
     <div id="referral" class="content hidden">
         <h3 style="margin:0;">Пригласи друга</h3>
         <p style="text-align:center; color:#aaa; font-size:14px; margin: 10px 0;">Отправь ссылку другу и получи <b>25 Bramiki</b>!</p>
         <div style="background: var(--card-bg); padding: 15px; border-radius: 10px; width: 100%; word-break: break-all; text-align: center; margin-bottom: 15px;">
             <span id="refLink">https://t.me/ВашБот?start=ref_123</span>
         </div>
-        <button class="btn-main" onclick="shareRef()">📤 Переслать другу</button>
+        <!-- Улучшенная кнопка проверки -->
+        <button class="btn-main" id="shareBtn" onclick="shareRef()">📤 Переслать другу</button>
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- БОНУС -->
     <div id="daily" class="content hidden">
         <h3 style="margin:0;">7 Дней входа</h3>
         <div class="daily-grid" id="dailyGrid"></div>
@@ -310,14 +311,16 @@
         <button class="btn-main btn-back" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- ПРОФИЛЬ -->
+    <!-- ПРОФИЛЬ (без кнопки Назад) -->
     <div id="profile" class="content hidden">
         <div class="profile-card">
             <div class="profile-avatar-big" id="profileAvatar">😎</div>
             <div class="profile-name" id="profileName">Загрузка...</div>
             <div class="profile-id">ID: <span id="profileId"></span></div>
             <div class="profile-balance" id="profileBalanceBox">
-                <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img-lg" alt="bramiki"> 
+                <video class="video-icon-lg" autoplay loop muted playsinline>
+                    <source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4">
+                </video> 
                 <span id="profileBalance">0</span>
             </div>
             <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
@@ -328,10 +331,8 @@
                 </div>
             </div>
         </div>
-        <button class="btn-main btn-back" style="margin-top:30px; max-width: 300px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО (ИСПРАВЛЕННОЕ) -->
     <div id="gameOverModal" class="modal hidden" style="display: none;">
         <div class="modal-content">
             <div style="position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 20px; color: #888;" onclick="closeModal()">✕</div>
@@ -339,7 +340,9 @@
             <p id="modalScore" style="font-size: 18px;">Ваш счет: 0</p>
             <p id="modalReward" style="color: var(--success); font-weight: bold; font-size: 24px; display: flex; justify-content: center; align-items: center; gap: 5px;">
                 Выигрыш: <span id="modalRewardText">0</span> 
-                <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img-lg" alt="bramiki">
+                <video class="video-icon-lg" autoplay loop muted playsinline>
+                    <source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4">
+                </video>
             </p>
             <button class="btn-main" onclick="closeModal()" style="position: relative; z-index: 1001;">ОК</button>
         </div>
@@ -349,6 +352,7 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
+        // --- ПРОФИЛЬ ---
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
@@ -360,6 +364,7 @@
             document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
         }
 
+        // --- БАЛАНС ---
         let balance = 100;
         let lastBalance = 100;
 
@@ -396,6 +401,7 @@
         
         function updateBalance(newBalance) { balance = newBalance; updateBalanceUI(); saveBalanceToCloud(); }
 
+        // --- НАВИГАЦИЯ ---
         function showTab(id, btn) {
             document.querySelectorAll('.content').forEach(el => {
                 el.classList.add('hidden');
@@ -416,34 +422,58 @@
             document.getElementById('modalRewardText').innerText = reward;
             const modal = document.getElementById('gameOverModal');
             modal.classList.remove('hidden');
-            modal.style.display = 'flex'; // Принудительно показываем
+            modal.style.display = 'flex';
         }
 
         function closeModal() { 
             const modal = document.getElementById('gameOverModal');
             modal.classList.add('hidden');
-            modal.style.display = 'none'; // Принудительно скрываем
+            modal.style.display = 'none';
         }
 
+        // --- ДРУЗЬЯ (Улучшенная проверка) ---
         let hasShared = false;
+        let isWaitingForReturn = false;
+
         function shareRef() {
             if (hasShared) return alert("Вы уже получили награду!");
+            
+            const btn = document.getElementById('shareBtn');
+            btn.disabled = true;
+            btn.innerText = "⏳ Ожидание...";
+            isWaitingForReturn = true;
+
             const link = document.getElementById('refLink').innerText;
             const text = "🤖 Добро пожаловать в BrosMemos!\n\nЗдесь тебя ждут мемы, юмор и отдых от повседневной суеты.\n👥 Позови друга — пусть смеемся вместе с тобой!\n\n👇 Жми сюда:\n" + link;
             const shareUrl = `https://t.me/share/url?url=&text=${encodeURIComponent(text)}`;
+            
             if (tg.openTelegramLink) {
                 tg.openTelegramLink(shareUrl);
+            } else {
+                alert("Ошибка: функция пересылки недоступна.");
+                btn.disabled = false;
+                btn.innerText = "📤 Переслать другу";
+                isWaitingForReturn = false;
+            }
+        }
+
+        // Ловим возвращение в приложение (событие focus)
+        window.addEventListener('focus', () => {
+            if (isWaitingForReturn && !hasShared) {
+                isWaitingForReturn = false;
+                const btn = document.getElementById('shareBtn');
+                
+                // Даем небольшую задержку, чтобы окно точно успело вернуться
                 setTimeout(() => {
                     if (!hasShared) {
                         updateBalance(balance + 25);
                         hasShared = true;
+                        btn.innerText = "✅ Получено!";
                         alert("🎉 Спасибо за репост! Вам начислено 25 Bramiki.");
                     }
-                }, 1000);
-            } else {
-                alert("Ошибка: функция пересылки недоступна.");
+                }, 500);
             }
-        }
+        });
 
         // --- КОЛЕСО ---
         const rarities = [
@@ -598,7 +628,12 @@
                 
                 if (rarity.reward > 0) spawnSparks();
                 
-                label.innerHTML = `🎉 <span style="color:${rarity.color}">${rarity.name}</span> <br><span style="color:var(--gold)">+${rarity.reward} <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:14px;height:14px;"></span>`;
+                label.innerHTML = `🎉 <span style="color:${rarity.color}">${rarity.name}</span> <br>
+                <span style="color:var(--gold)">+${rarity.reward} 
+                <video class="video-icon" autoplay loop muted playsinline style="width:14px;height:14px;">
+                    <source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4">
+                </video>
+                </span>`;
             }, 5000);
         }
 
@@ -825,7 +860,11 @@
                         const win = Math.floor(bet * mult);
                         updateBalance(balance + win);
                         resultDiv.style.color = "var(--success)";
-                        resultDiv.innerHTML = `ВЫИГРЫШ: ${win} <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:14px;height:14px;"> (x${mult})`;
+                        resultDiv.innerHTML = `ВЫИГРЫШ: ${win} 
+                        <video class="video-icon" autoplay loop muted playsinline style="width:14px;height:14px;">
+                            <source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4">
+                        </video> 
+                        (x${mult})`;
                     } else {
                         resultDiv.style.color = "var(--danger)";
                         resultDiv.innerText = "Не повезло. Попробуйте еще!";
@@ -875,7 +914,10 @@
                     <div class="frame-preview" style="${f.style}">👤</div>
                     <div style="font-size:12px; font-weight: bold; margin-top: 5px;">${f.name}</div>
                     <button class="btn-buy ${isOwned ? 'owned' : ''}" onclick="buy('${f.id}', ${f.price})">
-                        ${isOwned ? 'Куплено' : `Купить ${f.price} <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:12px;height:12px;">`}
+                        ${isOwned ? 'Куплено' : `Купить ${f.price} 
+                        <video class="video-icon" autoplay loop muted playsinline style="width:12px;height:12px;">
+                            <source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4">
+                        </video>`}
                     </button>
                 `;
                 grid.appendChild(div);
@@ -938,7 +980,9 @@
 
                     let rewardHtml = r.reward;
                     if (r.type === "bramiki") {
-                        rewardHtml += ` <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:14px;height:14px;">`;
+                        rewardHtml += ` <video class="video-icon" autoplay loop muted playsinline style="width:14px;height:14px;">
+                            <source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4">
+                        </video>`;
                     }
 
                     div.innerHTML = `
