@@ -16,7 +16,7 @@
             --gold: #ff9f0a; 
             --danger: #ff3b30; 
             --success: #4cd964; 
-            --nav-height: 70px; /* Высота нижнего меню */
+            --nav-height: 70px;
         }
         
         body { 
@@ -28,24 +28,12 @@
             flex-direction: column; 
             height: 100vh; 
             overflow: hidden; 
-            padding-bottom: var(--nav-height); /* Отступ для нижнего меню */
+            padding-bottom: var(--nav-height);
         }
         
         /* --- Стили для картинок --- */
-        .icon-img {
-            width: 20px;
-            height: 20px;
-            object-fit: cover;
-            border-radius: 4px;
-            vertical-align: middle;
-        }
-        .icon-img-lg {
-            width: 32px;
-            height: 32px;
-            object-fit: cover;
-            border-radius: 6px;
-            vertical-align: middle;
-        }
+        .icon-img { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; vertical-align: middle; }
+        .icon-img-lg { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; vertical-align: middle; }
 
         /* --- Шапка --- */
         .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card-bg); border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; }
@@ -58,7 +46,7 @@
         
         .balance { 
             background: var(--card-bg); padding: 8px 15px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); 
-            display: flex; align-items: center; gap: 5px;
+            display: flex; align-items: center; gap: 5px; transition: border-color 0.2s, color 0.2s;
         }
         
         .btn-daily { 
@@ -79,8 +67,15 @@
         .nav button.active { color: white; background: var(--accent); }
         .nav button i { font-size: 20px; font-style: normal; }
 
-        .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 15px; overflow-y: auto; }
-        .hidden { display: none !important; }
+        /* --- КОНТЕНТ (с плавным переходом) --- */
+        .content { 
+            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; 
+            padding: 15px; overflow-y: auto; 
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            opacity: 1; transform: translateY(0);
+        }
+        .content.hidden { display: none !important; }
+        .content.visible { opacity: 1; transform: translateY(0); }
 
         /* --- КРАСИВЫЙ ПРОФИЛЬ --- */
         .profile-card {
@@ -90,8 +85,10 @@
         }
         .profile-avatar-big {
             width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 15px;
-            border: 4px solid var(--accent); box-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+            border: 4px solid var(--accent);
             display: flex; align-items: center; justify-content: center; font-size: 50px; overflow: hidden; background: #333;
+            /* Анимация свечения */
+            animation: frameGlow 3s ease-in-out infinite;
         }
         .profile-avatar-big img { width: 100%; height: 100%; object-fit: cover; }
         .profile-name { font-size: 24px; font-weight: bold; margin-bottom: 5px; }
@@ -100,20 +97,24 @@
             background: rgba(255, 159, 10, 0.1); color: var(--gold);
             padding: 10px 20px; border-radius: 15px; font-size: 20px; font-weight: bold;
             display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--gold);
+            transition: box-shadow 0.3s;
         }
 
-        /* Колесо */
+        /* --- Колесо --- */
         .wheel-container { position: relative; width: 280px; height: 280px; margin: 15px 0; border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(108, 92, 231, 0.4); }
         .wheel { width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--gold); position: relative; overflow: hidden; transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
         .pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 30px solid var(--gold); z-index: 10; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); }
         #rarityLabel { margin-top: 15px; font-size: 18px; font-weight: bold; text-align: center; height: 50px; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
 
-        /* Меню игр */
+        /* Canvas для искр поверх колеса */
+        #sparkCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; border-radius: 50%; z-index: 15; }
+
+        /* --- Меню игр --- */
         .games-menu { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 300px; margin-top: 20px; }
         .game-btn { background: linear-gradient(135deg, #2b2b36, #1c1c24); padding: 20px; border-radius: 18px; border: 1px solid #444; font-size: 18px; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
         .game-btn:active { transform: scale(0.95); border-color: var(--accent); box-shadow: inset 0 5px 15px rgba(0,0,0,0.8); }
 
-        /* Тетрис */
+        /* --- Тетрис --- */
         .tetris-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; }
         .tetris-header { font-size: 20px; font-weight: bold; margin-bottom: 15px; color: var(--gold); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .tetris-board { display: grid; grid-template-columns: repeat(10, 22px); grid-template-rows: repeat(20, 22px); gap: 1px; background: #000; border: 2px solid #444; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
@@ -123,29 +124,33 @@
         .control-btn { background: var(--card-bg); color: white; border: 1px solid #444; padding: 15px 25px; border-radius: 12px; font-size: 20px; cursor: pointer; transition: 0.1s; box-shadow: 0 5px 10px rgba(0,0,0,0.5); }
         .control-btn:active { background: var(--accent); box-shadow: inset 0 5px 10px rgba(0,0,0,0.8); }
 
-        /* Мемори */
+        /* --- Мемори --- */
         .memory-stats { font-size: 18px; margin-bottom: 15px; font-weight: bold; }
         .memory-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; max-width: 340px; margin: 0 auto; }
         .memory-card { background: linear-gradient(135deg, #2b2b36, #1c1c24); border-radius: 10px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; border: 2px solid #333; transition: transform 0.4s, background 0.4s; box-shadow: 0 5px 10px rgba(0,0,0,0.5); transform-style: preserve-3d; }
         .memory-card.flipped { background: var(--accent); transform: rotateY(180deg); box-shadow: inset 0 5px 10px rgba(0,0,0,0.5); }
         .memory-card.matched { background: var(--success); opacity: 0.6; pointer-events: none; }
 
-        /* Слоты */
+        /* --- Слоты --- */
         .slots-container { display: flex; gap: 15px; margin: 20px 0; perspective: 1000px; }
         .slot-reel { width: 80px; height: 110px; background: linear-gradient(180deg, #2b2b36 0%, #0f0f13 100%); border: 3px solid var(--gold); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 50px; position: relative; overflow: hidden; box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 20px rgba(0,0,0,0.6), 0 0 10px rgba(255,159,10,0.3); transform-style: preserve-3d; }
         .slots-result { height: 30px; font-size: 20px; font-weight: bold; color: var(--gold); margin-bottom: 15px; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .bet-controls { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
         .bet-input { background: var(--card-bg); color: white; border: 1px solid #444; padding: 12px; border-radius: 10px; width: 90px; text-align: center; box-shadow: inset 0 3px 6px rgba(0,0,0,0.5); font-size: 16px; }
         
-        /* Магазин */
+        /* --- Магазин --- */
         .shop-grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 15px; width: 100%; max-width: 350px; }
-        .shop-card { background: var(--card-bg); padding: 15px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; width: 100px; border: 1px solid #333; box-shadow: 0 8px 15px rgba(0,0,0,0.5); transition: 0.2s; }
+        .shop-card { 
+            background: var(--card-bg); padding: 15px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; width: 100px; border: 1px solid #333; box-shadow: 0 8px 15px rgba(0,0,0,0.5); 
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .shop-card:hover, .shop-card:active { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 12px 25px rgba(108, 92, 231, 0.5), 0 0 15px rgba(108, 92, 231, 0.3); }
         .frame-preview { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 10px; border: 2px solid #fff; }
         .btn-buy { background: var(--accent); color: white; border: none; padding: 10px; border-radius: 10px; font-size: 13px; cursor: pointer; width: 100%; margin-top: 5px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.4); transition: 0.1s; }
         .btn-buy:active { transform: scale(0.95); box-shadow: inset 0 4px 10px rgba(0,0,0,0.6); }
         .btn-buy.owned { background: var(--success); cursor: default; box-shadow: none; }
 
-        /* Модальное окно */
+        /* --- Модальное окно --- */
         .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(5px); }
         .modal-content { background: var(--card-bg); padding: 25px; border-radius: 20px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
         
@@ -153,7 +158,16 @@
         .btn-main:active { transform: scale(0.96); box-shadow: inset 0 5px 15px rgba(0,0,0,0.6); }
         .btn-back { background: #333; margin-top: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
 
-        /* Бонус (7 дней) */
+        /* Кнопка "Крутить" — дыхание */
+        #gacha .btn-main {
+            animation: breathe 2.5s ease-in-out infinite;
+        }
+        #gacha .btn-main.spinning {
+            animation: none;
+            opacity: 0.7;
+        }
+
+        /* --- Бонус (7 дней) --- */
         .daily-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; width: 100%; }
         .daily-day { background: var(--card-bg); border: 1px solid #333; border-radius: 12px; padding: 10px; text-align: center; position: relative; box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
         .daily-day.claimed { opacity: 0.5; background: #222; }
@@ -161,6 +175,38 @@
         .daily-day .day-num { font-size: 12px; color: #888; }
         .daily-day .reward { font-size: 16px; font-weight: bold; margin-top: 5px; }
         .daily-day.special { background: linear-gradient(135deg, #6c5ce7, #a29bfe); border: 1px solid #fff; }
+
+        /* ==========================================
+           АНИМАЦИИ (KEYFRAMES)
+           ========================================== */
+        
+        /* 1. Пульсация баланса */
+        @keyframes balancePulse {
+            0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255,159,10,0.7); }
+            50%  { transform: scale(1.12); box-shadow: 0 0 20px 8px rgba(255,159,10,0.5); }
+            100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255,159,10,0); }
+        }
+        .balance.pulse { animation: balancePulse 0.6s ease-out; border-color: var(--gold); color: #fff; }
+
+        @keyframes profileBalancePulse {
+            0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255,159,10,0.7); }
+            50%  { transform: scale(1.1);  box-shadow: 0 0 25px 10px rgba(255,159,10,0.5); }
+            100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255,159,10,0); }
+        }
+        .profile-balance.pulse { animation: profileBalancePulse 0.6s ease-out; }
+
+        /* 2. Свечение рамки аватарки */
+        @keyframes frameGlow {
+            0%   { box-shadow: 0 0 20px rgba(108, 92, 231, 0.6), 0 0 40px rgba(108, 92, 231, 0.3); }
+            50%  { box-shadow: 0 0 30px rgba(255, 159, 10, 0.8), 0 0 60px rgba(255, 159, 10, 0.4); }
+            100% { box-shadow: 0 0 20px rgba(108, 92, 231, 0.6), 0 0 40px rgba(108, 92, 231, 0.3); }
+        }
+
+        /* 4. Дыхание кнопки */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1);    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); }
+            50%      { transform: scale(1.03); box-shadow: 0 5px 25px rgba(108, 92, 231, 0.8), 0 0 15px rgba(255, 159, 10, 0.4); }
+        }
     </style>
 </head>
 <body>
@@ -188,16 +234,19 @@
         <button id="navProfileBtn" class="hidden" onclick="showTab('profile', this)"></button>
     </div>
 
+    <!-- ГАЧА -->
     <div id="gacha" class="content">
         <h3 style="margin:0; text-shadow: 0 2px 5px rgba(0,0,0,0.5);">Колесо Фортуны</h3>
         <div class="wheel-container">
             <div class="pointer"></div>
             <canvas id="wheelCanvas" class="wheel" width="280" height="280"></canvas>
+            <canvas id="sparkCanvas"></canvas>
         </div>
         <div id="rarityLabel"></div>
-        <button class="btn-main" onclick="spinGacha()">Крутить за 5 <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:16px;height:16px;"></button>
+        <button class="btn-main" id="spinBtn" onclick="spinGacha()">Крутить за 5 <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:16px;height:16px;"></button>
     </div>
 
+    <!-- МЕНЮ ИГР -->
     <div id="gamesMenu" class="content hidden">
         <h3 style="margin:0;">Мини-игры</h3>
         <div class="games-menu">
@@ -207,6 +256,7 @@
         </div>
     </div>
 
+    <!-- ТЕТРИС -->
     <div id="tetrisGame" class="content hidden">
         <div class="tetris-wrapper">
             <div class="tetris-header">Счет: <span id="tetrisScore">0</span></div>
@@ -221,6 +271,7 @@
         </div>
     </div>
 
+    <!-- МЕМОРИ -->
     <div id="quizGame" class="content hidden">
         <h3 style="margin-top:0;">Найди пару</h3>
         <div class="memory-stats">Попытки: <span id="memoryAttempts">25</span></div>
@@ -228,6 +279,7 @@
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
+    <!-- БАРАБАН -->
     <div id="slotsGame" class="content hidden">
         <h3 style="margin-top:0;">Барабан</h3>
         <p style="font-size:14px; color:#aaa; margin-top:0;">Собери 3 одинаковых!</p>
@@ -245,11 +297,13 @@
         <button class="btn-main btn-back" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
+    <!-- МАГАЗИН -->
     <div id="shop" class="content hidden">
         <h3 style="margin:0;">Магазин рамок</h3>
         <div class="shop-grid" id="shopGrid"></div>
     </div>
 
+    <!-- ДРУЗЬЯ -->
     <div id="referral" class="content hidden">
         <h3 style="margin:0;">Пригласи друга</h3>
         <p style="text-align:center; color:#aaa; font-size:14px; margin: 10px 0;">Отправь ссылку другу и получи <b>25 Bramiki</b>!</p>
@@ -260,6 +314,7 @@
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
+    <!-- БОНУС -->
     <div id="daily" class="content hidden">
         <h3 style="margin:0;">7 Дней входа</h3>
         <div class="daily-grid" id="dailyGrid"></div>
@@ -267,12 +322,13 @@
         <button class="btn-main btn-back" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
+    <!-- ПРОФИЛЬ -->
     <div id="profile" class="content hidden">
         <div class="profile-card">
             <div class="profile-avatar-big" id="profileAvatar">😎</div>
             <div class="profile-name" id="profileName">Загрузка...</div>
             <div class="profile-id">ID: <span id="profileId"></span></div>
-            <div class="profile-balance">
+            <div class="profile-balance" id="profileBalanceBox">
                 <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img-lg" alt="bramiki"> 
                 <span id="profileBalance">0</span>
             </div>
@@ -287,6 +343,7 @@
         <button class="btn-main btn-back" style="margin-top:30px; max-width: 300px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
+    <!-- МОДАЛЬНОЕ ОКНО -->
     <div id="gameOverModal" class="modal hidden">
         <div class="modal-content">
             <h2 id="modalTitle" style="color: var(--gold);">Результат</h2>
@@ -303,34 +360,71 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
+        // --- ПРОФИЛЬ ---
         const user = tg.initDataUnsafe?.user;
         if (user) {
             document.getElementById('userName').innerText = user.first_name || "Пользователь";
             if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
             else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
+            
             document.getElementById('profileName').innerText = (user.first_name || "") + " " + (user.last_name || "");
             document.getElementById('profileId').innerText = user.id;
             if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+
             document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
         }
 
+        // --- БАЛАНС ---
         let balance = 100;
+        let lastBalance = 100;
+
         function updateBalanceUI() { 
-            document.getElementById('balanceDisplay').innerText = balance; 
-            document.getElementById('profileBalance').innerText = balance; 
+            const display = document.getElementById('balanceDisplay');
+            const profile = document.getElementById('profileBalance');
+            
+            display.innerText = balance; 
+            profile.innerText = balance; 
+
+            // Пульс при изменении баланса
+            if (balance !== lastBalance) {
+                const balanceBox = document.querySelector('.balance');
+                const profileBox = document.getElementById('profileBalanceBox');
+                
+                balanceBox.classList.remove('pulse');
+                profileBox.classList.remove('pulse');
+                // Форсируем reflow для перезапуска анимации
+                void balanceBox.offsetWidth;
+                void profileBox.offsetWidth;
+                balanceBox.classList.add('pulse');
+                profileBox.classList.add('pulse');
+                
+                lastBalance = balance;
+            }
         }
         function saveBalanceToCloud() { if (tg.CloudStorage) tg.CloudStorage.setItem('user_balance', balance.toString()); }
+        
         if (tg.CloudStorage) {
             tg.CloudStorage.getItem('user_balance', (err, value) => {
                 if (!err && value) balance = parseInt(value);
+                lastBalance = balance;
                 updateBalanceUI();
             });
         } else { updateBalanceUI(); }
+        
         function updateBalance(newBalance) { balance = newBalance; updateBalanceUI(); saveBalanceToCloud(); }
 
+        // --- НАВИГАЦИЯ (с плавным переходом) ---
         function showTab(id, btn) {
-            document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(id).classList.remove('hidden');
+            document.querySelectorAll('.content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('visible');
+            });
+            const target = document.getElementById(id);
+            target.classList.remove('hidden');
+            // Форсируем reflow, чтобы анимация сработала
+            void target.offsetWidth;
+            target.classList.add('visible');
+            
             document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
             if(btn) btn.classList.add('active');
         }
@@ -343,11 +437,15 @@
         }
         function closeModal() { document.getElementById('gameOverModal').classList.add('hidden'); }
 
+        // --- ДРУЗЬЯ ---
         let hasShared = false;
         function shareRef() {
             if (hasShared) return alert("Вы уже получили награду!");
             const link = document.getElementById('refLink').innerText;
-            const text = "🤖 Добро пожаловать в BrosMemos!\n\nЗдесь тебя ждут мемы, юмор и отдых от повседневной суеты.\n👥 Позови друга — пусть смеемся вместе с тобой!\n\n👇 Жми сюда:\n" + link;
+            const text = "🤖 Добро пожаловать в BrosMemos!\n\n" +
+                         "Здесь тебя ждут мемы, юмор и отдых от повседневной суеты.\n" +
+                         "👥 Позови друга — пусть смеемся вместе с тобой!\n\n" +
+                         "👇 Жми сюда:\n" + link;
             const shareUrl = `https://t.me/share/url?url=&text=${encodeURIComponent(text)}`;
             if (tg.openTelegramLink) {
                 tg.openTelegramLink(shareUrl);
@@ -358,11 +456,13 @@
                         alert("🎉 Спасибо за репост! Вам начислено 25 Bramiki.");
                     }
                 }, 1000);
-            } else { alert("Ошибка: функция пересылки недоступна."); }
+            } else {
+                alert("Ошибка: функция пересылки недоступна.");
+            }
         }
 
         // ==========================================
-        // ИСПРАВЛЕННОЕ КОЛЕСО ФОРТУНЫ
+        // КОЛЕСО ФОРТУНЫ (исправленная математика)
         // ==========================================
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
@@ -397,13 +497,19 @@
 
         function drawWheel() {
             for (let i = 0; i < numSectors; i++) {
-                ctx.beginPath(); ctx.moveTo(centerX, centerY);
+                ctx.beginPath(); 
+                ctx.moveTo(centerX, centerY);
                 ctx.arc(centerX, centerY, radius, i * angleStep, (i + 1) * angleStep);
-                ctx.fillStyle = rarities[i].color; ctx.fill();
-                ctx.strokeStyle = "#222"; ctx.lineWidth = 1; ctx.stroke();
-                ctx.save(); ctx.translate(centerX, centerY);
+                ctx.fillStyle = rarities[i].color; 
+                ctx.fill();
+                ctx.strokeStyle = "#222"; 
+                ctx.lineWidth = 1; 
+                ctx.stroke();
+                ctx.save(); 
+                ctx.translate(centerX, centerY);
                 ctx.rotate(i * angleStep + angleStep / 2);
-                ctx.textAlign = "right"; ctx.fillStyle = "#000";
+                ctx.textAlign = "right"; 
+                ctx.fillStyle = "#000";
                 ctx.font = "bold 10px Arial";
                 ctx.fillText(rarities[i].name, radius - 10, 4);
                 ctx.restore();
@@ -412,7 +518,62 @@
         drawWheel();
 
         let isSpinning = false;
-        let currentRotation = 0; // Храним текущий угол, чтобы крутить от него
+        let currentRotation = 0; // Нормализованный текущий угол
+
+        // Нормализация угла в [0, 2π)
+        function normalizeAngle(angle) {
+            const twoPi = Math.PI * 2;
+            return ((angle % twoPi) + twoPi) % twoPi;
+        }
+
+        // Искры при выигрыше
+        function spawnSparks() {
+            const sparkCanvas = document.getElementById('sparkCanvas');
+            sparkCanvas.width = sparkCanvas.clientWidth;
+            sparkCanvas.height = sparkCanvas.clientHeight;
+            const sctx = sparkCanvas.getContext('2d');
+            const cx = sparkCanvas.width / 2;
+            const cy = sparkCanvas.height / 2;
+
+            const particles = [];
+            const colors = ['#ff9f0a', '#ffd700', '#fff', '#6c5ce7', '#4cd964'];
+
+            for (let i = 0; i < 40; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2 + Math.random() * 5;
+                particles.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: 2 + Math.random() * 3
+                });
+            }
+
+            function animate() {
+                sctx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+                let alive = false;
+                particles.forEach(p => {
+                    if (p.life <= 0) return;
+                    alive = true;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.05;
+                    p.life -= 0.02;
+                    sctx.globalAlpha = Math.max(p.life, 0);
+                    sctx.fillStyle = p.color;
+                    sctx.beginPath();
+                    sctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    sctx.fill();
+                });
+                sctx.globalAlpha = 1;
+                if (alive) requestAnimationFrame(animate);
+                else sctx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+            }
+            animate();
+        }
 
         function spinGacha() {
             if (isSpinning) return;
@@ -421,6 +582,9 @@
             isSpinning = true;
             updateBalance(balance - 5);
             document.getElementById('rarityLabel').innerText = "";
+            
+            const spinBtn = document.getElementById('spinBtn');
+            spinBtn.classList.add('spinning');
 
             // 1. Выбираем выигрышный сектор по шансам
             const randomNum = Math.random() * 100;
@@ -431,35 +595,42 @@
                 if (randomNum <= cumulativeChance) { selectedIndex = i; break; }
             }
 
-            // 2. Считаем угол для остановки
-            // Нам нужно, чтобы центр выбранного сектора оказался сверху (под стрелкой).
-            // В Canvas 0 градусов — это "3 часа", а стрелка у нас сверху (это -90 градусов или 270).
-            const targetPointerAngle = -Math.PI / 2; // Угол стрелки
-            
-            // Угол центра выбранного сектора
+            // 2. Угол центра выбранного сектора (в системе колеса)
             const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
-            
-            // Вычисляем нужный "доворот"
-            const offset = targetPointerAngle - sectorCenterAngle;
-            
-            // Добавляем 4 полных оборота (2 * PI * 4)
-            const extraSpins = 2 * Math.PI * 4;
-            
-            // Итоговый угол поворота: текущий + обороты + доворот
-            const targetRotation = currentRotation + extraSpins + offset;
-            
-            // Сохраняем новый угол
-            currentRotation = targetRotation;
-            
-            // Применяем CSS-трансформацию
-            canvas.style.transform = `rotate(${currentRotation}rad)`;
 
-            // 3. Ждем окончания анимации (5 секунд)
+            // 3. Стрелка сверху => её угол = -π/2
+            const pointerAngle = -Math.PI / 2;
+
+            // 4. Нужный "доворот" от текущего положения колеса
+            const targetAngleMod = normalizeAngle(pointerAngle - sectorCenterAngle);
+            const currentMod = normalizeAngle(currentRotation);
+            let delta = normalizeAngle(targetAngleMod - currentMod);
+
+            // Добавим 4 полных оборота
+            delta += Math.PI * 2 * 4;
+
+            const targetRotation = currentRotation + delta;
+            canvas.style.transform = `rotate(${targetRotation}rad)`;
+
+            // 5. После анимации
             setTimeout(() => {
+                currentRotation = normalizeAngle(targetRotation);
+                // Сбрасываем transform на нормализованный угол без анимации, чтобы не было "прыжка"
+                canvas.style.transition = 'none';
+                canvas.style.transform = `rotate(${currentRotation}rad)`;
+                setTimeout(() => {
+                    canvas.style.transition = 'transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+                }, 50);
+
                 isSpinning = false;
+                spinBtn.classList.remove('spinning');
                 const rarity = rarities[selectedIndex];
                 const label = document.getElementById('rarityLabel');
                 updateBalance(balance + rarity.reward);
+                
+                // Искры, если что-то выиграли
+                if (rarity.reward > 0) spawnSparks();
+                
                 label.innerHTML = `🎉 <span style="color:${rarity.color}">${rarity.name}</span> <br><span style="color:var(--gold)">+${rarity.reward} <img src="images/photo_2026-12-06_21-04-39.jpg" class="icon-img" style="width:14px;height:14px;"></span>`;
             }, 5000);
         }
