@@ -51,7 +51,7 @@
             display: flex; align-items: center; gap: 5px; transition: border-color 0.2s, color 0.2s;
         }
         
-        /* Убрали кнопку "Бонус" из шапки, оставили только баланс */
+        /* Убрали кнопку "Бонус" из шапки */
         .btn-daily { display: none; }
 
         /* --- НИЖНЕЕ МЕНЮ --- */
@@ -65,9 +65,6 @@
         .nav button { background: none; border: none; color: #8e8e93; font-size: 12px; font-weight: bold; padding: 8px; cursor: pointer; border-radius: 8px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1;}
         .nav button.active { color: white; background: var(--accent); }
         .nav button i { font-size: 20px; font-style: normal; }
-
-        /* Убрали скрытую кнопку профиля */
-        #navProfileBtn { display: none !important; }
 
         /* --- КОНТЕНТ --- */
         .content { 
@@ -196,7 +193,7 @@
             <div class="user-name" id="userName">Загрузка...</div>
         </div>
         <div class="header-right">
-            <!-- Кнопка Бонус убрана, оставлен только баланс -->
+            <!-- Бонус убран, только баланс -->
             <div class="balance">
                 <video class="video-icon" autoplay loop muted playsinline>
                     <source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4">
@@ -212,7 +209,6 @@
         <button onclick="showTab('shop', this)"><i>🛒</i>Магазин</button>
         <button onclick="showTab('referral', this)"><i>👥</i>Друзья</button>
         <button onclick="showTab('daily', this)"><i>📅</i>Бонус</button>
-        <!-- Скрытая кнопка профиля полностью удалена из HTML -->
     </div>
 
     <div id="gacha" class="content">
@@ -286,9 +282,13 @@
         <h3 style="margin:0;">Пригласи друга</h3>
         <p style="text-align:center; color:#aaa; font-size:14px; margin: 10px 0;">Отправь ссылку другу и получи <b>25 Bramiki</b>!</p>
         <div style="background: var(--card-bg); padding: 15px; border-radius: 10px; width: 100%; word-break: break-all; text-align: center; margin-bottom: 15px;">
-            <span id="refLink">https://t.me/ВашБот?start=ref_123</span>
+            <span id="refLink">https://t.me/Memacikis_bot</span>
         </div>
+        
+        <!-- Измененная зона пересылки -->
         <button class="btn-main" id="shareBtn" onclick="shareRef()">📤 Переслать другу</button>
+        <div id="bonusMessage" style="text-align: center; color: var(--success); font-weight: bold; margin-top: 15px; height: 20px; transition: opacity 0.3s; opacity: 0;"></div>
+        
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
@@ -299,7 +299,6 @@
         <button class="btn-main btn-back" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- ПРОФИЛЬ -->
     <div id="profile" class="content hidden">
         <div class="profile-card">
             <div class="profile-avatar-big" id="profileAvatar">😎</div>
@@ -340,7 +339,7 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // --- ПРОФИЛЬ (Улучшенная загрузка данных) ---
+        // --- ПРОФИЛЬ ---
         function initProfile() {
             const user = tg.initDataUnsafe?.user;
             if (user) {
@@ -353,14 +352,8 @@
                 if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
 
                 document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
-            } else {
-                // Если данных нет (например, зашли не через Mini App), ставим заглушку
-                document.getElementById('userName').innerText = "Гость";
-                document.getElementById('profileName').innerText = "Гость";
-                document.getElementById('profileId').innerText = "Неизвестно";
             }
         }
-        // Вызываем при загрузке и на всякий случай с задержкой (если Telegram тормозит)
         initProfile();
         setTimeout(initProfile, 1000); 
 
@@ -431,12 +424,12 @@
             modal.style.display = 'none';
         }
 
-        // --- ДРУЗЬЯ (Проверка) ---
+        // --- ДРУЗЬЯ (Улучшенная логика) ---
         let hasShared = false;
         let isWaitingForReturn = false;
 
         function shareRef() {
-            if (hasShared) return alert("Вы уже получили награду!");
+            if (hasShared) return; 
             
             const btn = document.getElementById('shareBtn');
             btn.disabled = true;
@@ -461,13 +454,17 @@
             if (isWaitingForReturn && !hasShared) {
                 isWaitingForReturn = false;
                 const btn = document.getElementById('shareBtn');
+                const msg = document.getElementById('bonusMessage');
                 
                 setTimeout(() => {
                     if (!hasShared) {
                         updateBalance(balance + 25);
                         hasShared = true;
-                        btn.innerText = "✅ Получено!";
-                        alert("🎉 Спасибо за репост! Вам начислено 25 Bramiki.");
+                        btn.innerText = "✅ Отправлено";
+                        msg.innerText = "🎉 Вам начислено 25 Bramiki!";
+                        msg.style.opacity = '1';
+                        // Плавно скрываем сообщение через 3 секунды, чтобы не мешало
+                        setTimeout(() => { msg.style.opacity = '0'; }, 3000);
                     }
                 }, 500);
             }
