@@ -35,7 +35,6 @@
         .user-name { font-weight: bold; font-size: 16px; }
         .header-right { display: flex; align-items: center; gap: 10px; }
         .balance { background: var(--card-bg); padding: 8px 15px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); display: flex; align-items: center; gap: 5px; transition: border-color 0.2s, color 0.2s; }
-        .btn-daily { display: none; }
 
         .nav { 
             position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; 
@@ -128,7 +127,6 @@
         #gacha .btn-main { animation: breathe 2.5s ease-in-out infinite; }
         #gacha .btn-main.spinning { animation: none; opacity: 0.7; }
 
-        /* --- Задания и Достижения --- */
         .tasks-section { width: 100%; max-width: 360px; }
         .task-card { background: var(--card-bg); padding: 15px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; }
         .task-card.done { border-color: var(--success); opacity: 0.7; }
@@ -146,7 +144,6 @@
         .ach-title { font-weight: bold; font-size: 14px; }
         .ach-desc { font-size: 12px; color: #888; }
 
-        /* --- Вкладки Бонуса --- */
         .bonus-tabs { display: flex; gap: 10px; margin-bottom: 15px; width: 100%; max-width: 350px; }
         .bonus-tab { flex: 1; padding: 10px; border-radius: 10px; background: var(--card-bg); border: 1px solid #333; color: #888; cursor: pointer; font-weight: bold; text-align: center; transition: 0.2s; }
         .bonus-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
@@ -271,11 +268,9 @@
         <button class="btn-main btn-back" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
-    <!-- ЗАДАНИЯ И ДОСТИЖЕНИЯ -->
     <div id="tasksMenu" class="content hidden">
         <h3 style="margin:0;">Ежедневные задания</h3>
         <div class="tasks-section" id="tasksList"></div>
-        
         <h3 style="margin:20px 0 0;">Достижения</h3>
         <div class="tasks-section" id="achievementsList"></div>
     </div>
@@ -285,19 +280,16 @@
         <div class="shop-grid" id="shopGrid"></div>
     </div>
 
-    <!-- БОНУС (с вкладками) -->
     <div id="daily" class="content hidden">
         <div class="bonus-tabs">
             <div class="bonus-tab active" id="tabDaily" onclick="switchBonusTab('daily')">📅 Ежедневный</div>
             <div class="bonus-tab" id="tabReferral" onclick="switchBonusTab('referral')">👥 Друзья</div>
         </div>
-
         <div id="dailySection">
             <h3 style="margin:0;">7 Дней входа</h3>
             <div class="daily-grid" id="dailyGrid"></div>
             <p style="font-size:14px; color:#888; text-align:center; margin-top:15px;" id="dailyStatus">Заходите каждый день, чтобы получить награду!</p>
         </div>
-
         <div id="referralSection" class="hidden">
             <h3 style="margin:0;">Пригласи друга</h3>
             <p style="text-align:center; color:#aaa; font-size:14px; margin: 10px 0;">Отправь ссылку другу и получи <b>25 Bramiki</b>!</p>
@@ -307,11 +299,9 @@
             <button class="btn-main" id="shareBtn" onclick="shareRef()">📤 Переслать другу</button>
             <div id="bonusMessage" style="text-align: center; color: var(--success); font-weight: bold; margin-top: 15px; height: 20px; transition: opacity 0.3s; opacity: 0;"></div>
         </div>
-
         <button class="btn-main btn-back" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
-    <!-- ПРОФИЛЬ -->
     <div id="profile" class="content hidden">
         <div class="profile-card">
             <div class="profile-avatar-big" id="profileAvatar">😎</div>
@@ -323,20 +313,10 @@
                 </video> 
                 <span id="profileBalance">0</span>
             </div>
-            
             <div class="profile-stats">
-                <div class="stat-box">
-                    <div class="stat-value" id="statGames">0</div>
-                    <div class="stat-label">Игр сыграно</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value" id="statTetris">0</div>
-                    <div class="stat-label">Рекорд Тетрис</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value" id="statFavorite">-</div>
-                    <div class="stat-label">Любимая игра</div>
-                </div>
+                <div class="stat-box"><div class="stat-value" id="statGames">0</div><div class="stat-label">Игр сыграно</div></div>
+                <div class="stat-box"><div class="stat-value" id="statTetris">0</div><div class="stat-label">Рекорд Тетрис</div></div>
+                <div class="stat-box"><div class="stat-value" id="statFavorite">-</div><div class="stat-label">Любимая игра</div></div>
             </div>
         </div>
     </div>
@@ -372,12 +352,13 @@
                 memoryWins: 0,
                 gachaSpins: 0
             },
-            achievements: [], // id разблокированных
-            claimedAchievements: [], // id забранных наград
+            achievements: [],
+            claimedAchievements: [],
             tasks: {}, // { taskId: { progress, claimed } }
+            todayTasksIds: [], // ID заданий на сегодня
             lastTaskUpdate: "",
-            ownedFrames: [], // id купленных рамок
-            activeFrame: "" // id надетой рамки
+            ownedFrames: [],
+            activeFrame: ""
         };
 
         let lastBalance = 100;
@@ -395,6 +376,7 @@
                         if (!playerData.achievements) playerData.achievements = [];
                         if (!playerData.claimedAchievements) playerData.claimedAchievements = [];
                         if (!playerData.tasks) playerData.tasks = {};
+                        if (!playerData.todayTasksIds) playerData.todayTasksIds = [];
                         if (!playerData.ownedFrames) playerData.ownedFrames = [];
                         if (!playerData.activeFrame) playerData.activeFrame = "";
                     } catch(e) { console.error("Ошибка парсинга данных", e); }
@@ -455,7 +437,7 @@
         }
 
         // ==========================================
-        // РАМКИ (Магазин и применение)
+        // РАМКИ
         // ==========================================
         const frames = [
             { id: "f1", price: 100, style: "box-shadow: 0 0 15px 5px #ff4500;", name: "Огонь 🔥" },
@@ -493,7 +475,6 @@
         function buyFrame(id, price) {
             const frameInfo = frames.find(f => f.id === id);
             if (playerData.ownedFrames.includes(id)) {
-                // Если уже куплена — просто надеваем
                 playerData.activeFrame = id;
                 savePlayerData();
                 applyActiveFrame();
@@ -519,7 +500,6 @@
             const profileAvatar = document.getElementById('profileAvatar');
             const activeFrame = frames.find(f => f.id === playerData.activeFrame);
             
-            // Убираем старые рамки
             avatar.style.boxShadow = 'none';
             avatar.style.borderColor = 'var(--accent)';
             profileAvatar.style.boxShadow = 'none';
@@ -528,7 +508,6 @@
             if (activeFrame) {
                 avatar.style.boxShadow = activeFrame.style.replace('box-shadow:', '').trim();
                 profileAvatar.style.boxShadow = activeFrame.style.replace('box-shadow:', '').trim();
-                // Убираем встроенную анимацию свечения, чтобы не конфликтовала
                 profileAvatar.style.animation = 'none';
             } else {
                 profileAvatar.style.animation = 'frameGlow 3s ease-in-out infinite';
@@ -536,14 +515,115 @@
         }
 
         // ==========================================
-        // ЗАДАНИЯ И ДОСТИЖЕНИЯ (с наградами)
+        // ЕЖЕДНЕВНЫЕ ЗАДАНИЯ (рандом из пула, усложненные)
         // ==========================================
-        const DAILY_TASKS = [
-            { id: "play_2_games", title: "Сыграй в 2 мини-игры", target: 2, reward: 15, type: "games" },
-            { id: "spin_gacha_3", title: "Покрути колесо 3 раза", target: 3, reward: 10, type: "gacha" },
-            { id: "tetris_500", title: "Набери 500 очков в Тетрисе", target: 500, reward: 20, type: "tetris_score" }
+        // Пул заданий (много разных)
+        const TASK_POOL = [
+            { id: "play_3_games", title: "Сыграй в 3 мини-игры", target: 3, reward: 25, type: "games" },
+            { id: "play_5_games", title: "Сыграй в 5 мини-игр", target: 5, reward: 40, type: "games" },
+            { id: "spin_gacha_5", title: "Покрути колесо 5 раз", target: 5, reward: 20, type: "gacha" },
+            { id: "spin_gacha_10", title: "Покрути колесо 10 раз", target: 10, reward: 45, type: "gacha" },
+            { id: "tetris_1000", title: "Набери 1000 очков в Тетрисе", target: 1000, reward: 35, type: "tetris_score" },
+            { id: "tetris_2000", title: "Набери 2000 очков в Тетрисе", target: 2000, reward: 60, type: "tetris_score" },
+            { id: "win_memory_1", title: "Пройди Мемори 1 раз", target: 1, reward: 30, type: "memory_win" },
+            { id: "win_slots_2", title: "Выиграй в Барабан 2 раза", target: 2, reward: 40, type: "slots_win" },
+            { id: "win_slots_5", title: "Выиграй в Барабан 5 раз", target: 5, reward: 100, type: "slots_win" },
+            { id: "spend_50", title: "Потрать 50 Bramiki (в играх/магазине)", target: 50, reward: 20, type: "spend" }
         ];
 
+        // Выбираем 3 случайных задания на сегодня
+        function pickDailyTasks() {
+            // Перемешиваем пул и берем первые 3
+            const shuffled = [...TASK_POOL].sort(() => 0.5 - Math.random());
+            const selected = shuffled.slice(0, 3);
+            return selected;
+        }
+
+        // Состояние заданий на сегодня
+        let todayTasks = []; // массив объектов {id, title, target, reward, type, progress, claimed}
+
+        function checkDailyTaskReset() {
+            const today = new Date().toDateString();
+            if (playerData.lastTaskUpdate !== today) {
+                playerData.lastTaskUpdate = today;
+                playerData.todayTasksIds = pickDailyTasks().map(t => t.id);
+                playerData.tasks = {}; // сбрасываем прогресс
+                savePlayerData();
+            }
+            // Загружаем задания на сегодня в todayTasks
+            todayTasks = playerData.todayTasksIds.map(id => {
+                const taskDef = TASK_POOL.find(t => t.id === id);
+                const saved = playerData.tasks[id] || { progress: 0, claimed: false };
+                return {
+                    ...taskDef,
+                    progress: saved.progress,
+                    claimed: saved.claimed
+                };
+            });
+        }
+
+        function progressTask(type, amount = 1) {
+            let updated = false;
+            todayTasks.forEach(task => {
+                if (task.type === type && !task.claimed && task.progress < task.target) {
+                    task.progress = Math.min(task.progress + amount, task.target);
+                    playerData.tasks[task.id] = { progress: task.progress, claimed: task.claimed };
+                    updated = true;
+                }
+            });
+            if (updated) {
+                savePlayerData();
+                renderTasks();
+            }
+        }
+
+        // Специальная функция для отслеживания трат
+        function trackSpend(amount) {
+            progressTask('spend', amount);
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('tasksList');
+            list.innerHTML = '';
+            if (todayTasks.length === 0) {
+                list.innerHTML = '<p style="color:#888; text-align:center;">Задания загружаются...</p>';
+                return;
+            }
+            todayTasks.forEach(task => {
+                const done = task.progress >= task.target;
+                const div = document.createElement('div');
+                div.className = `task-card ${done ? 'done' : ''}`;
+                div.innerHTML = `
+                    <div class="task-info">
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-progress">${task.progress} / ${task.target}</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="task-reward">+${task.reward}</div>
+                        <button class="btn-claim ${done && !task.claimed ? '' : 'disabled'}" 
+                            onclick="claimTask('${task.id}', ${task.reward})" 
+                            ${done && !task.claimed ? '' : 'disabled'}>
+                            ${task.claimed ? '✓' : 'Забрать'}
+                        </button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function claimTask(taskId, reward) {
+            const task = todayTasks.find(t => t.id === taskId);
+            if (!task || task.claimed || task.progress < task.target) return;
+            task.claimed = true;
+            playerData.tasks[task.id] = { progress: task.progress, claimed: true };
+            updateBalance(playerData.balance + reward);
+            savePlayerData();
+            renderTasks();
+        }
+
+        // ==========================================
+        // ДОСТИЖЕНИЯ
+        // ==========================================
         const ACHIEVEMENTS = [
             { id: "first_game", icon: "🎮", title: "Первая игра", desc: "Сыграйте в любую мини-игру", check: (s) => s.gamesPlayed >= 1, reward: 50 },
             { id: "tetris_500", icon: "🧩", title: "Тетрис-новичок", desc: "Наберите 500 очков в Тетрисе", check: (s) => s.tetrisRecord >= 500, reward: 100 },
@@ -554,70 +634,6 @@
             { id: "rich_1000", icon: "💰", title: "Богач", desc: "Накопите 1000 Bramiki", check: (s) => playerData.balance >= 1000, reward: 500 }
         ];
 
-        function checkDailyTaskReset() {
-            const today = new Date().toDateString();
-            if (playerData.lastTaskUpdate !== today) {
-                playerData.lastTaskUpdate = today;
-                playerData.tasks = {};
-                savePlayerData();
-            }
-        }
-
-        function progressTask(type, amount = 1) {
-            let updated = false;
-            DAILY_TASKS.forEach(task => {
-                if (task.type === type) {
-                    if (!playerData.tasks[task.id]) {
-                        playerData.tasks[task.id] = { progress: 0, claimed: false };
-                    }
-                    const t = playerData.tasks[task.id];
-                    if (!t.claimed && t.progress < task.target) {
-                        t.progress = Math.min(t.progress + amount, task.target);
-                        updated = true;
-                    }
-                }
-            });
-            if (updated) {
-                savePlayerData();
-                renderTasks();
-            }
-        }
-
-        function renderTasks() {
-            const list = document.getElementById('tasksList');
-            list.innerHTML = '';
-            DAILY_TASKS.forEach(task => {
-                const t = playerData.tasks[task.id] || { progress: 0, claimed: false };
-                const done = t.progress >= task.target;
-                const div = document.createElement('div');
-                div.className = `task-card ${done ? 'done' : ''}`;
-                div.innerHTML = `
-                    <div class="task-info">
-                        <div class="task-title">${task.title}</div>
-                        <div class="task-progress">${t.progress} / ${task.target}</div>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <div class="task-reward">+${task.reward}</div>
-                        <button class="btn-claim ${done && !t.claimed ? '' : 'disabled'}" 
-                            onclick="claimTask('${task.id}', ${task.reward})" 
-                            ${done && !t.claimed ? '' : 'disabled'}>
-                            ${t.claimed ? '✓' : 'Забрать'}
-                        </button>
-                    </div>
-                `;
-                list.appendChild(div);
-            });
-        }
-
-        function claimTask(taskId, reward) {
-            const t = playerData.tasks[taskId];
-            if (!t || t.claimed || t.progress < DAILY_TASKS.find(t => t.id === taskId).target) return;
-            t.claimed = true;
-            updateBalance(playerData.balance + reward);
-            savePlayerData();
-            renderTasks();
-        }
-
         function renderAchievements() {
             const list = document.getElementById('achievementsList');
             list.innerHTML = '';
@@ -625,7 +641,6 @@
                 const unlocked = playerData.achievements.includes(ach.id);
                 const claimed = playerData.claimedAchievements.includes(ach.id);
                 
-                // Автопроверка
                 if (!unlocked && ach.check(playerData.stats)) {
                     playerData.achievements.push(ach.id);
                     savePlayerData();
@@ -717,7 +732,6 @@
             document.getElementById('referralSection').classList.toggle('hidden', tab !== 'referral');
         }
 
-        // Пересылка (из старого кода)
         let hasShared = false;
         let isWaitingForReturn = false;
 
@@ -870,6 +884,7 @@
             
             isSpinning = true;
             updateBalance(playerData.balance - 5);
+            trackSpend(5); // Задание "потрать 50"
             document.getElementById('rarityLabel').innerText = "";
             
             playerData.stats.gachaSpins++;
@@ -1090,6 +1105,7 @@
                     playerData.stats.gamesPlayed++;
                     playerData.stats.memoryWins++;
                     progressTask('games');
+                    progressTask('memory_win');
                     savePlayerData();
                     updateProfileStats();
                     renderAchievements();
@@ -1147,6 +1163,7 @@
 
             isSlotsSpinning = true;
             updateBalance(playerData.balance - bet);
+            trackSpend(bet); // Задание "потрать 50"
             document.getElementById('spinSlotsBtn').disabled = true;
             document.getElementById('slotsResult').innerText = "";
 
@@ -1172,6 +1189,7 @@
                         
                         playerData.stats.slotsWins++;
                         progressTask('games');
+                        progressTask('slots_win');
                         savePlayerData();
                         updateProfileStats();
                         renderAchievements();
@@ -1200,7 +1218,7 @@
         }
 
         // ==========================================
-        // БОНУС (7 ДНЕЙ)
+        // ЕЖЕДНЕВНЫЙ БОНУС (7 дней)
         // ==========================================
         const dailyRewards = [
             { day: 1, reward: "10", type: "bramiki" },
@@ -1260,7 +1278,6 @@
                 alert(`Вы получили ${amount} Bramiki!`);
             } else {
                 alert("Вы получили эксклюзивную рамку!");
-                // Можно добавить логику выдачи рамки
             }
             dailyData.streak += 1;
             if (dailyData.streak > 7) dailyData.streak = 1;
