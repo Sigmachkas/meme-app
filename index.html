@@ -22,8 +22,6 @@
             background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; 
             margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; padding-bottom: var(--nav-height);
         }
-        .icon-img { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; vertical-align: middle; }
-        .icon-img-lg { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; vertical-align: middle; }
         .video-icon { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; vertical-align: middle; }
         .video-icon-lg { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; vertical-align: middle; }
 
@@ -41,7 +39,7 @@
             background: var(--card-bg); padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.05); 
             z-index: 1000; height: var(--nav-height); box-sizing: border-box;
         }
-        .nav button { background: none; border: none; color: #8e8e93; font-size: 11px; font-weight: bold; padding: 8px; cursor: pointer; border-radius: 8px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1;}
+        .nav button { background: none; border: none; color: #8e8e93; font-size: 10px; font-weight: bold; padding: 8px; cursor: pointer; border-radius: 8px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1;}
         .nav button.active { color: white; background: var(--accent); }
         .nav button i { font-size: 20px; font-style: normal; }
 
@@ -74,6 +72,9 @@
         .stat-box { background: rgba(255,255,255,0.05); padding: 10px 15px; border-radius: 12px; text-align: center; min-width: 80px; flex: 1; }
         .stat-value { font-size: 18px; font-weight: bold; color: var(--gold); }
         .stat-label { font-size: 11px; color: #888; }
+        .history-list { margin-top: 15px; text-align: left; background: rgba(0,0,0,0.2); border-radius: 10px; padding: 10px; max-height: 150px; overflow-y: auto; }
+        .history-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #333; font-size: 12px; }
+        .history-item:last-child { border: none; }
 
         .wheel-container { position: relative; width: 280px; height: 280px; margin: 15px 0; border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(108, 92, 231, 0.4); }
         .wheel { width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--gold); position: relative; overflow: hidden; transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
@@ -105,7 +106,7 @@
         .slots-result { height: 30px; font-size: 20px; font-weight: bold; color: var(--gold); margin-bottom: 15px; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .bet-controls { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
         .bet-input { background: var(--card-bg); color: white; border: 1px solid #444; padding: 12px; border-radius: 10px; width: 90px; text-align: center; box-shadow: inset 0 3px 6px rgba(0,0,0,0.5); font-size: 16px; }
-        
+
         .shop-grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 15px; width: 100%; max-width: 350px; }
         .shop-card { 
             background: var(--card-bg); padding: 15px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; width: 100px; border: 1px solid #333; box-shadow: 0 8px 15px rgba(0,0,0,0.5); 
@@ -119,7 +120,7 @@
 
         .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(5px); }
         .modal-content { background: var(--card-bg); padding: 25px; border-radius: 20px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); position: relative; }
-        
+
         .btn-main { padding: 15px; border-radius: 12px; background: linear-gradient(135deg, #6c5ce7, #5a4bcf); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.2s; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); }
         .btn-main:active { transform: scale(0.96); box-shadow: inset 0 5px 15px rgba(0,0,0,0.6); }
         .btn-back { background: #333; margin-top: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
@@ -155,6 +156,8 @@
         .daily-day .day-num { font-size: 12px; color: #888; }
         .daily-day .reward { font-size: 16px; font-weight: bold; margin-top: 5px; }
         .daily-day.special { background: linear-gradient(135deg, #6c5ce7, #a29bfe); border: 1px solid #fff; }
+
+        .input-field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #444; background: var(--card-bg); color: white; margin-bottom: 10px; box-sizing: border-box; }
 
         @keyframes balancePulse {
             0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255,159,10,0.7); }
@@ -202,8 +205,8 @@
         <button class="active" onclick="showTab('gacha', this)"><i>🎰</i>Гача</button>
         <button onclick="showTab('gamesMenu', this)"><i>🎮</i>Игры</button>
         <button onclick="showTab('tasksMenu', this)"><i>📋</i>Задания</button>
+        <button onclick="showTab('tournamentsMenu', this)"><i>🏆</i>Турниры</button>
         <button onclick="showTab('shop', this)"><i>🛒</i>Магазин</button>
-        <button onclick="showTab('daily', this)"><i>📅</i>Бонус</button>
     </div>
 
     <div id="gacha" class="content">
@@ -228,6 +231,16 @@
             <div class="game-btn" onclick="startMemory()">🧠 Мемори</div>
             <div class="game-btn" onclick="startSlots()">🎰 Барабан</div>
         </div>
+    </div>
+
+    <div id="tournamentsMenu" class="content hidden">
+        <h3 style="margin:0;">Турниры и Рейтинг</h3>
+        <p style="font-size:14px; color:#aaa; margin-top:0;">Лучшие игроки по Тетрису</p>
+        <div class="tasks-section" id="leaderboardList">
+            <!-- Сюда рендерится таблица лидеров -->
+        </div>
+        <button class="btn-main" onclick="startDuel()">⚔️ Начать дуэль (Мемори)</button>
+        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
     <div id="tetrisGame" class="content hidden">
@@ -276,7 +289,18 @@
     </div>
 
     <div id="shop" class="content hidden">
-        <h3 style="margin:0;">Магазин рамок</h3>
+        <h3 style="margin:0;">Магазин</h3>
+        <div style="margin-top: 15px; width: 100%; max-width: 350px;">
+            <h4 style="margin-bottom: 10px;">🎟 Промокод</h4>
+            <input type="text" id="promoInput" class="input-field" placeholder="Введите промокод...">
+            <button class="btn-main" onclick="activatePromo()" style="margin-top:0;">Активировать</button>
+            
+            <h4 style="margin: 20px 0 10px;">🛠 Крафт рамки</h4>
+            <p style="font-size:12px; color:#888; margin-bottom:10px;">3 обычные рамки = 1 случайная редкая (стоимость 300 💎)</p>
+            <button class="btn-main" onclick="craftFrame()">Крафтить (300 💎)</button>
+        </div>
+        
+        <h4 style="margin: 20px 0 10px;">🛒 Купить рамки</h4>
         <div class="shop-grid" id="shopGrid"></div>
     </div>
 
@@ -318,6 +342,8 @@
                 <div class="stat-box"><div class="stat-value" id="statTetris">0</div><div class="stat-label">Рекорд Тетрис</div></div>
                 <div class="stat-box"><div class="stat-value" id="statFavorite">-</div><div class="stat-label">Любимая игра</div></div>
             </div>
+            <h4 style="margin-top: 20px; text-align: left;">📜 Архив рекордов</h4>
+            <div class="history-list" id="historyList"></div>
         </div>
     </div>
 
@@ -354,11 +380,12 @@
             },
             achievements: [],
             claimedAchievements: [],
-            tasks: {}, // { taskId: { progress, claimed } }
-            todayTasksIds: [], // ID заданий на сегодня
+            tasks: {},
+            todayTasksIds: [],
             lastTaskUpdate: "",
             ownedFrames: [],
-            activeFrame: ""
+            activeFrame: "",
+            gameHistory: []
         };
 
         let lastBalance = 100;
@@ -379,6 +406,7 @@
                         if (!playerData.todayTasksIds) playerData.todayTasksIds = [];
                         if (!playerData.ownedFrames) playerData.ownedFrames = [];
                         if (!playerData.activeFrame) playerData.activeFrame = "";
+                        if (!playerData.gameHistory) playerData.gameHistory = [];
                     } catch(e) { console.error("Ошибка парсинга данных", e); }
                 }
                 lastBalance = playerData.balance;
@@ -389,6 +417,7 @@
                 renderAchievements();
                 renderShop();
                 applyActiveFrame();
+                renderLeaderboard();
             });
         }
 
@@ -434,10 +463,23 @@
             else if (max === playerData.stats.slotsWins) fav = "🎰 Барабан";
             else fav = "🧠 Мемори";
             document.getElementById('statFavorite').innerText = fav;
+
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = '';
+            if (playerData.gameHistory.length === 0) {
+                historyList.innerHTML = '<p style="text-align:center; color:#888;">Пока нет игр</p>';
+            } else {
+                playerData.gameHistory.slice(-5).reverse().forEach(h => {
+                    const div = document.createElement('div');
+                    div.className = 'history-item';
+                    div.innerHTML = `<span>${h.game}</span> <span>${h.score} очков</span>`;
+                    historyList.appendChild(div);
+                });
+            }
         }
 
         // ==========================================
-        // РАМКИ
+        // РАМКИ И КРАФТ
         // ==========================================
         const frames = [
             { id: "f1", price: 100, style: "box-shadow: 0 0 15px 5px #ff4500;", name: "Огонь 🔥" },
@@ -489,7 +531,6 @@
                 savePlayerData();
                 applyActiveFrame();
                 renderShop();
-                alert(`Куплена и надета рамка "${frameInfo.name}"!`);
             } else {
                 alert("Мало Bramiki!");
             }
@@ -514,10 +555,24 @@
             }
         }
 
+        function craftFrame() {
+            if (playerData.balance < 300) return alert("Нужно 300 Bramiki!");
+            const available = frames.filter(f => !playerData.ownedFrames.includes(f.id));
+            if (available.length === 0) return alert("Вы уже собрали все рамки!");
+            
+            updateBalance(playerData.balance - 300);
+            const randomFrame = available[Math.floor(Math.random() * available.length)];
+            playerData.ownedFrames.push(randomFrame.id);
+            playerData.activeFrame = randomFrame.id;
+            savePlayerData();
+            applyActiveFrame();
+            renderShop();
+            alert(`Вы скрафтили рамку "${randomFrame.name}"!`);
+        }
+
         // ==========================================
-        // ЕЖЕДНЕВНЫЕ ЗАДАНИЯ (рандом из пула, усложненные)
+        // ЗАДАНИЯ
         // ==========================================
-        // Пул заданий (много разных)
         const TASK_POOL = [
             { id: "play_3_games", title: "Сыграй в 3 мини-игры", target: 3, reward: 25, type: "games" },
             { id: "play_5_games", title: "Сыграй в 5 мини-игр", target: 5, reward: 40, type: "games" },
@@ -527,38 +582,24 @@
             { id: "tetris_2000", title: "Набери 2000 очков в Тетрисе", target: 2000, reward: 60, type: "tetris_score" },
             { id: "win_memory_1", title: "Пройди Мемори 1 раз", target: 1, reward: 30, type: "memory_win" },
             { id: "win_slots_2", title: "Выиграй в Барабан 2 раза", target: 2, reward: 40, type: "slots_win" },
-            { id: "win_slots_5", title: "Выиграй в Барабан 5 раз", target: 5, reward: 100, type: "slots_win" },
-            { id: "spend_50", title: "Потрать 50 Bramiki (в играх/магазине)", target: 50, reward: 20, type: "spend" }
+            { id: "spend_50", title: "Потрать 50 Bramiki", target: 50, reward: 20, type: "spend" }
         ];
 
-        // Выбираем 3 случайных задания на сегодня
-        function pickDailyTasks() {
-            // Перемешиваем пул и берем первые 3
-            const shuffled = [...TASK_POOL].sort(() => 0.5 - Math.random());
-            const selected = shuffled.slice(0, 3);
-            return selected;
-        }
-
-        // Состояние заданий на сегодня
-        let todayTasks = []; // массив объектов {id, title, target, reward, type, progress, claimed}
+        let todayTasks = [];
 
         function checkDailyTaskReset() {
             const today = new Date().toDateString();
             if (playerData.lastTaskUpdate !== today) {
                 playerData.lastTaskUpdate = today;
-                playerData.todayTasksIds = pickDailyTasks().map(t => t.id);
-                playerData.tasks = {}; // сбрасываем прогресс
+                const shuffled = [...TASK_POOL].sort(() => 0.5 - Math.random());
+                playerData.todayTasksIds = shuffled.slice(0, 3).map(t => t.id);
+                playerData.tasks = {};
                 savePlayerData();
             }
-            // Загружаем задания на сегодня в todayTasks
             todayTasks = playerData.todayTasksIds.map(id => {
                 const taskDef = TASK_POOL.find(t => t.id === id);
                 const saved = playerData.tasks[id] || { progress: 0, claimed: false };
-                return {
-                    ...taskDef,
-                    progress: saved.progress,
-                    claimed: saved.claimed
-                };
+                return { ...taskDef, progress: saved.progress, claimed: saved.claimed };
             });
         }
 
@@ -577,18 +618,12 @@
             }
         }
 
-        // Специальная функция для отслеживания трат
-        function trackSpend(amount) {
-            progressTask('spend', amount);
-        }
+        function trackSpend(amount) { progressTask('spend', amount); }
 
         function renderTasks() {
             const list = document.getElementById('tasksList');
             list.innerHTML = '';
-            if (todayTasks.length === 0) {
-                list.innerHTML = '<p style="color:#888; text-align:center;">Задания загружаются...</p>';
-                return;
-            }
+            if (todayTasks.length === 0) { list.innerHTML = '<p style="color:#888; text-align:center;">Задания загружаются...</p>'; return; }
             todayTasks.forEach(task => {
                 const done = task.progress >= task.target;
                 const div = document.createElement('div');
@@ -629,7 +664,7 @@
             { id: "tetris_500", icon: "🧩", title: "Тетрис-новичок", desc: "Наберите 500 очков в Тетрисе", check: (s) => s.tetrisRecord >= 500, reward: 100 },
             { id: "tetris_2000", icon: "🏆", title: "Тетрис-мастер", desc: "Наберите 2000 очков в Тетрисе", check: (s) => s.tetrisRecord >= 2000, reward: 300 },
             { id: "gacha_10", icon: "🎰", title: "Азартный", desc: "Покрутите колесо 10 раз", check: (s) => s.gachaSpins >= 10, reward: 100 },
-            { id: "memory_all", icon: "🧠", title: "Мнемоник", desc: "Пройдите Мемори (найдите все пары)", check: (s) => s.memoryWins >= 1, reward: 150 },
+            { id: "memory_all", icon: "🧠", title: "Мнемоник", desc: "Пройдите Мемори", check: (s) => s.memoryWins >= 1, reward: 150 },
             { id: "slots_win", icon: "💎", title: "Джекпот", desc: "Выиграйте в Барабан", check: (s) => s.slotsWins >= 1, reward: 100 },
             { id: "rich_1000", icon: "💰", title: "Богач", desc: "Накопите 1000 Bramiki", check: (s) => playerData.balance >= 1000, reward: 500 }
         ];
@@ -674,108 +709,73 @@
         }
 
         // ==========================================
-        // ПРОФИЛЬ, НАВИГАЦИЯ
+        // ЛИДЕРБОРД И ДУЭЛИ
         // ==========================================
-        function initProfile() {
-            const user = tg.initDataUnsafe?.user;
-            if (user) {
-                document.getElementById('userName').innerText = user.first_name || "Пользователь";
-                if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
-                else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
-                
-                document.getElementById('profileName').innerText = (user.first_name || "") + " " + (user.last_name || "");
-                document.getElementById('profileId').innerText = user.id;
-                if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+        let globalLeaderboard = [
+            { name: "MemeLord", score: 15000 },
+            { name: "BramikiKing", score: 12000 },
+            { name: "TrollMaster", score: 9500 },
+            { name: "Обычный Игрок", score: 3000 }
+        ];
 
-                document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
-            }
-        }
+        function renderLeaderboard() {
+            const list = document.getElementById('leaderboardList');
+            list.innerHTML = '';
+            
+            let myName = tg.initDataUnsafe?.user?.first_name || "Вы";
+            let myRecord = playerData.stats.tetrisRecord || 0;
+            
+            let fullList = [...globalLeaderboard, { name: myName, score: myRecord, isMe: true }];
+            fullList.sort((a, b) => b.score - a.score);
 
-        function showTab(id, btn) {
-            document.querySelectorAll('.content').forEach(el => {
-                el.classList.add('hidden');
-                el.classList.remove('visible');
+            fullList.slice(0, 10).forEach((player, index) => {
+                const div = document.createElement('div');
+                div.className = `task-card ${player.isMe ? 'done' : ''}`;
+                div.style.padding = '10px';
+                div.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-weight: bold; font-size: 18px; color: ${index < 3 ? 'var(--gold)' : '#888'}; width: 20px;">#${index + 1}</span>
+                        <span style="font-weight: bold; ${player.isMe ? 'color: var(--accent)' : ''}">${player.name} ${player.isMe ? '(Вы)' : ''}</span>
+                    </div>
+                    <div style="font-weight: bold; color: var(--gold);">${player.score} очков</div>
+                `;
+                list.appendChild(div);
             });
-            const target = document.getElementById(id);
-            target.classList.remove('hidden');
-            void target.offsetWidth;
-            target.classList.add('visible');
-            
-            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-            if(btn) btn.classList.add('active');
-
-            if (id === 'profile') updateProfileStats();
         }
 
-        function showModal(title, score, reward) {
-            document.getElementById('modalTitle').innerText = title;
-            document.getElementById('modalScore').innerText = `Ваш счет: ${score}`;
-            document.getElementById('modalRewardText').innerText = reward;
-            const modal = document.getElementById('gameOverModal');
-            modal.classList.remove('hidden');
-            modal.style.display = 'flex';
-        }
-
-        function closeModal() { 
-            const modal = document.getElementById('gameOverModal');
-            modal.classList.add('hidden');
-            modal.style.display = 'none';
+        function startDuel() {
+            showTab('quizGame', document.querySelectorAll('.nav button')[1]);
+            startMemory();
+            alert("⚔️ ДУЭЛЬ НАЧАЛАСЬ!\nПротивник: Бот\nСобери пары быстрее, чтобы победить!");
         }
 
         // ==========================================
-        // БОНУС: ВКЛАДКИ
+        // ПРОМОКОДЫ
         // ==========================================
-        function switchBonusTab(tab) {
-            document.getElementById('tabDaily').classList.toggle('active', tab === 'daily');
-            document.getElementById('tabReferral').classList.toggle('active', tab === 'referral');
-            document.getElementById('dailySection').classList.toggle('hidden', tab !== 'daily');
-            document.getElementById('referralSection').classList.toggle('hidden', tab !== 'referral');
-        }
-
-        let hasShared = false;
-        let isWaitingForReturn = false;
-
-        function shareRef() {
-            if (hasShared) return; 
-            const btn = document.getElementById('shareBtn');
-            btn.disabled = true;
-            btn.innerText = "⏳ Ожидание...";
-            isWaitingForReturn = true;
-
-            const link = document.getElementById('refLink').innerText;
-            const text = "🤖 Добро пожаловать в BrosMemos!\n\nЗдесь тебя ждут мемы, юмор и отдых от повседневной суеты.\n👥 Позови друга — пусть смеемся вместе с тобой!\n\n👇 Жми сюда:\n" + link;
-            const shareUrl = `https://t.me/share/url?url=&text=${encodeURIComponent(text)}`;
+        function activatePromo() {
+            const code = document.getElementById('promoInput').value.trim().toUpperCase();
+            if (!code) return;
             
-            if (tg.openTelegramLink) {
-                tg.openTelegramLink(shareUrl);
+            if (code === 'WELCOME') {
+                if (playerData.achievements.includes('promo_welcome')) return alert("Вы уже активировали этот промокод!");
+                updateBalance(playerData.balance + 100);
+                playerData.achievements.push('promo_welcome');
+                savePlayerData();
+                alert("🎉 Промокод WELCOME активирован! +100 Bramiki.");
+            } else if (code === 'MEMES') {
+                if (playerData.achievements.includes('promo_memes')) return alert("Вы уже активировали этот промокод!");
+                updateBalance(playerData.balance + 50);
+                playerData.achievements.push('promo_memes');
+                savePlayerData();
+                alert("🎉 Промокод MEMES активирован! +50 Bramiki.");
             } else {
-                alert("Ошибка: функция пересылки недоступна.");
-                btn.disabled = false;
-                btn.innerText = "📤 Переслать другу";
-                isWaitingForReturn = false;
+                alert("❌ Неверный промокод или он уже активирован!");
             }
+            document.getElementById('promoInput').value = '';
         }
 
-        window.addEventListener('focus', () => {
-            if (isWaitingForReturn && !hasShared) {
-                isWaitingForReturn = false;
-                const btn = document.getElementById('shareBtn');
-                const msg = document.getElementById('bonusMessage');
-                setTimeout(() => {
-                    if (!hasShared) {
-                        updateBalance(playerData.balance + 25);
-                        hasShared = true;
-                        btn.innerText = "✅ Отправлено";
-                        msg.innerText = "🎉 Вам начислено 25 Bramiki!";
-                        msg.style.opacity = '1';
-                        setTimeout(() => { msg.style.opacity = '0'; }, 3000);
-                    }
-                }, 500);
-            }
-        });
-
         // ==========================================
-        // КОЛЕСО
+        // ИГРЫ (КОЛЕСО, ТЕТРИС, МЕМОРИ, БАРАБАН)
         // ==========================================
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 0 },
@@ -884,7 +884,7 @@
             
             isSpinning = true;
             updateBalance(playerData.balance - 5);
-            trackSpend(5); // Задание "потрать 50"
+            trackSpend(5);
             document.getElementById('rarityLabel').innerText = "";
             
             playerData.stats.gachaSpins++;
@@ -934,9 +934,7 @@
             }, 5000);
         }
 
-        // ==========================================
         // ТЕТРИС
-        // ==========================================
         const COLS = 10;
         const ROWS = 20;
         let board = [];
@@ -981,9 +979,14 @@
                 if (score > playerData.stats.tetrisRecord) playerData.stats.tetrisRecord = score;
                 progressTask('games');
                 progressTask('tetris_score', score);
+                
+                playerData.gameHistory.push({ game: "Тетрис", score: score });
+                if (playerData.gameHistory.length > 20) playerData.gameHistory.shift();
+
                 savePlayerData();
                 updateProfileStats();
                 renderAchievements();
+                renderLeaderboard();
 
                 showModal("Игра окончена!", score, reward);
             }
@@ -1053,9 +1056,7 @@
         function rotateTetris() { if (!currentPiece || !tetrisActive) return; const old = currentPiece.shape; currentPiece.shape = old[0].map((_, i) => old.map(row => row[i]).reverse()); if (collision()) currentPiece.shape = old; drawBoard(); gameLoop(); }
         function dropTetris() { if (!currentPiece || !tetrisActive) return; while (!collision()) currentPiece.y++; currentPiece.y--; gameLoop(); }
 
-        // ==========================================
         // МЕМОРИ
-        // ==========================================
         const emojis = ["🐶", "🐱", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🐔", "🐧", "🐦"];
         let memoryCards = [];
         let firstCard = null;
@@ -1106,6 +1107,10 @@
                     playerData.stats.memoryWins++;
                     progressTask('games');
                     progressTask('memory_win');
+                    
+                    playerData.gameHistory.push({ game: "Мемори", score: "Победа" });
+                    if (playerData.gameHistory.length > 20) playerData.gameHistory.shift();
+
                     savePlayerData();
                     updateProfileStats();
                     renderAchievements();
@@ -1123,9 +1128,7 @@
         }
         function resetBoard() { [firstCard, secondCard, lockBoard] = [null, null, false]; }
 
-        // ==========================================
         // БАРАБАН
-        // ==========================================
         const slotSymbols = [
             { icon: "🍒", multiplier: 0.25, chance: 40 },
             { icon: "🍋", multiplier: 0.5, chance: 30 },
@@ -1163,7 +1166,7 @@
 
             isSlotsSpinning = true;
             updateBalance(playerData.balance - bet);
-            trackSpend(bet); // Задание "потрать 50"
+            trackSpend(bet);
             document.getElementById('spinSlotsBtn').disabled = true;
             document.getElementById('slotsResult').innerText = "";
 
@@ -1190,6 +1193,10 @@
                         playerData.stats.slotsWins++;
                         progressTask('games');
                         progressTask('slots_win');
+                        
+                        playerData.gameHistory.push({ game: "Барабан", score: win });
+                        if (playerData.gameHistory.length > 20) playerData.gameHistory.shift();
+
                         savePlayerData();
                         updateProfileStats();
                         renderAchievements();
@@ -1218,7 +1225,7 @@
         }
 
         // ==========================================
-        // ЕЖЕДНЕВНЫЙ БОНУС (7 дней)
+        // БОНУС (7 ДНЕЙ)
         // ==========================================
         const dailyRewards = [
             { day: 1, reward: "10", type: "bramiki" },
@@ -1289,6 +1296,102 @@
         // ==========================================
         // ИНИЦИАЛИЗАЦИЯ
         // ==========================================
+        function initProfile() {
+            const user = tg.initDataUnsafe?.user;
+            if (user) {
+                document.getElementById('userName').innerText = user.first_name || "Пользователь";
+                if (user.photo_url) document.getElementById('avatarBox').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+                else document.getElementById('avatarBox').innerText = user.first_name ? user.first_name[0].toUpperCase() : "😎";
+                
+                document.getElementById('profileName').innerText = (user.first_name || "") + " " + (user.last_name || "");
+                document.getElementById('profileId').innerText = user.id;
+                if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
+
+                document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
+            }
+        }
+
+        function showTab(id, btn) {
+            document.querySelectorAll('.content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('visible');
+            });
+            const target = document.getElementById(id);
+            target.classList.remove('hidden');
+            void target.offsetWidth;
+            target.classList.add('visible');
+            
+            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+
+            if (id === 'profile') updateProfileStats();
+            if (id === 'tournamentsMenu') renderLeaderboard();
+        }
+
+        function showModal(title, score, reward) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalScore').innerText = `Ваш счет: ${score}`;
+            document.getElementById('modalRewardText').innerText = reward;
+            const modal = document.getElementById('gameOverModal');
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() { 
+            const modal = document.getElementById('gameOverModal');
+            modal.classList.add('hidden');
+            modal.style.display = 'none';
+        }
+
+        function switchBonusTab(tab) {
+            document.getElementById('tabDaily').classList.toggle('active', tab === 'daily');
+            document.getElementById('tabReferral').classList.toggle('active', tab === 'referral');
+            document.getElementById('dailySection').classList.toggle('hidden', tab !== 'daily');
+            document.getElementById('referralSection').classList.toggle('hidden', tab !== 'referral');
+        }
+
+        let hasShared = false;
+        let isWaitingForReturn = false;
+
+        function shareRef() {
+            if (hasShared) return; 
+            const btn = document.getElementById('shareBtn');
+            btn.disabled = true;
+            btn.innerText = "⏳ Ожидание...";
+            isWaitingForReturn = true;
+
+            const link = document.getElementById('refLink').innerText;
+            const text = "🤖 Добро пожаловать в BrosMemos!\n\nЗдесь тебя ждут мемы, юмор и отдых от повседневной суеты.\n👥 Позови друга — пусть смеемся вместе с тобой!\n\n👇 Жми сюда:\n" + link;
+            const shareUrl = `https://t.me/share/url?url=&text=${encodeURIComponent(text)}`;
+            
+            if (tg.openTelegramLink) {
+                tg.openTelegramLink(shareUrl);
+            } else {
+                alert("Ошибка: функция пересылки недоступна.");
+                btn.disabled = false;
+                btn.innerText = "📤 Переслать другу";
+                isWaitingForReturn = false;
+            }
+        }
+
+        window.addEventListener('focus', () => {
+            if (isWaitingForReturn && !hasShared) {
+                isWaitingForReturn = false;
+                const btn = document.getElementById('shareBtn');
+                const msg = document.getElementById('bonusMessage');
+                setTimeout(() => {
+                    if (!hasShared) {
+                        updateBalance(playerData.balance + 25);
+                        hasShared = true;
+                        btn.innerText = "✅ Отправлено";
+                        msg.innerText = "🎉 Вам начислено 25 Bramiki!";
+                        msg.style.opacity = '1';
+                        setTimeout(() => { msg.style.opacity = '0'; }, 3000);
+                    }
+                }, 500);
+            }
+        });
+
         initProfile();
         setTimeout(initProfile, 1000);
         loadPlayerData();
