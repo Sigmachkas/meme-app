@@ -43,9 +43,12 @@
         .nav button.active { color: white; background: var(--accent); }
         .nav button i { font-size: 20px; font-style: normal; }
 
+        /* Контент с прокруткой (исправлено) */
         .content { 
             flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; 
-            padding: 15px; overflow-y: auto; transition: opacity 0.35s ease, transform 0.35s ease;
+            padding: 15px; overflow-y: auto; 
+            padding-bottom: 30px; /* Добавлен отступ, чтобы последние элементы не прилипали к меню */
+            transition: opacity 0.35s ease, transform 0.35s ease;
             opacity: 1; transform: translateY(0);
         }
         .content.hidden { display: none !important; }
@@ -159,6 +162,28 @@
 
         .input-field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #444; background: var(--card-bg); color: white; margin-bottom: 10px; box-sizing: border-box; }
 
+        /* Стили для 2048 и Сапёра */
+        .game2048-board { display: grid; grid-template-columns: repeat(4, 70px); grid-template-rows: repeat(4, 70px); gap: 5px; background: #333; padding: 5px; border-radius: 8px; }
+        .cell2048 { display: flex; align-items: center; justify-content: center; background: #555; border-radius: 5px; font-weight: bold; font-size: 20px; color: #fff; }
+        .cell2048[data-val="2"] { background: #eee4da; color: #776e65; }
+        .cell2048[data-val="4"] { background: #ede0c8; color: #776e65; }
+        .cell2048[data-val="8"] { background: #f2b179; color: #fff; }
+        .cell2048[data-val="16"] { background: #f59563; color: #fff; }
+        .cell2048[data-val="32"] { background: #f67c5f; color: #fff; }
+        .cell2048[data-val="64"] { background: #f65e3b; color: #fff; }
+        .cell2048[data-val="128"] { background: #edcf72; color: #fff; font-size: 18px; }
+        .cell2048[data-val="256"] { background: #edcc61; color: #fff; font-size: 18px; }
+        .cell2048[data-val="512"] { background: #edc850; color: #fff; font-size: 18px; }
+        .cell2048[data-val="1024"] { background: #edc53f; color: #fff; font-size: 16px; }
+        .cell2048[data-val="2048"] { background: #edc22e; color: #fff; font-size: 16px; }
+
+        .minesweeper-board { display: grid; grid-template-columns: repeat(8, 35px); grid-template-rows: repeat(8, 35px); gap: 2px; background: #333; padding: 5px; border-radius: 8px; }
+        .ms-cell { display: flex; align-items: center; justify-content: center; background: #555; border-radius: 3px; font-weight: bold; font-size: 16px; color: #fff; cursor: pointer; user-select: none; }
+        .ms-cell.revealed { background: #222; }
+        .ms-cell.mine { background: #ff3b30; }
+        .ms-cell.flag { background: #ff9f0a; }
+
+        /* Анимации */
         @keyframes balancePulse {
             0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255,159,10,0.7); }
             50%  { transform: scale(1.12); box-shadow: 0 0 20px 8px rgba(255,159,10,0.5); }
@@ -209,6 +234,7 @@
         <button onclick="showTab('shop', this)"><i>🛒</i>Магазин</button>
     </div>
 
+    <!-- ГАЧА -->
     <div id="gacha" class="content">
         <h3 style="margin:0; text-shadow: 0 2px 5px rgba(0,0,0,0.5);">Колесо Фортуны</h3>
         <div class="wheel-container">
@@ -224,25 +250,41 @@
         </button>
     </div>
 
+    <!-- ИГРЫ -->
     <div id="gamesMenu" class="content hidden">
         <h3 style="margin:0;">Мини-игры</h3>
         <div class="games-menu">
             <div class="game-btn" onclick="startTetris()">🧩 Тетрис</div>
             <div class="game-btn" onclick="startMemory()">🧠 Мемори</div>
             <div class="game-btn" onclick="startSlots()">🎰 Барабан</div>
+            <div class="game-btn" onclick="start2048()">🔢 2048</div>
+            <div class="game-btn" onclick="startMinesweeper()">💣 Сапёр</div>
         </div>
     </div>
 
-    <div id="tournamentsMenu" class="content hidden">
-        <h3 style="margin:0;">Турниры и Рейтинг</h3>
-        <p style="font-size:14px; color:#aaa; margin-top:0;">Лучшие игроки по Тетрису</p>
-        <div class="tasks-section" id="leaderboardList">
-            <!-- Сюда рендерится таблица лидеров -->
+    <!-- 2048 -->
+    <div id="game2048" class="content hidden">
+        <h3 style="margin:0;">2048</h3>
+        <div class="tetris-header">Счет: <span id="score2048">0</span></div>
+        <div class="game2048-board" id="board2048"></div>
+        <div class="controls">
+            <button class="control-btn" onclick="move2048('left')">◀</button>
+            <button class="control-btn" onclick="move2048('up')">▲</button>
+            <button class="control-btn" onclick="move2048('down')">▼</button>
+            <button class="control-btn" onclick="move2048('right')">▶</button>
         </div>
-        <button class="btn-main" onclick="startDuel()">⚔️ Начать дуэль (Мемори)</button>
-        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
+        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
+    <!-- САПЁР -->
+    <div id="minesweeperGame" class="content hidden">
+        <h3 style="margin:0;">Сапёр</h3>
+        <div class="tetris-header">Мин: <span id="minesLeft">10</span></div>
+        <div class="minesweeper-board" id="minesweeperBoard"></div>
+        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
+    </div>
+
+    <!-- ТЕТРИС -->
     <div id="tetrisGame" class="content hidden">
         <div class="tetris-wrapper">
             <div class="tetris-header">Счет: <span id="tetrisScore">0</span></div>
@@ -257,6 +299,7 @@
         </div>
     </div>
 
+    <!-- МЕМОРИ -->
     <div id="quizGame" class="content hidden">
         <h3 style="margin-top:0;">Найди пару</h3>
         <div class="memory-stats">Попытки: <span id="memoryAttempts">25</span></div>
@@ -264,6 +307,7 @@
         <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
+    <!-- БАРАБАН -->
     <div id="slotsGame" class="content hidden">
         <h3 style="margin-top:0;">Барабан</h3>
         <p style="font-size:14px; color:#aaa; margin-top:0;">Собери 3 одинаковых!</p>
@@ -281,6 +325,7 @@
         <button class="btn-main btn-back" onclick="showTab('gamesMenu', document.querySelectorAll('.nav button')[1])">Назад</button>
     </div>
 
+    <!-- ЗАДАНИЯ -->
     <div id="tasksMenu" class="content hidden">
         <h3 style="margin:0;">Ежедневные задания</h3>
         <div class="tasks-section" id="tasksList"></div>
@@ -288,6 +333,16 @@
         <div class="tasks-section" id="achievementsList"></div>
     </div>
 
+    <!-- ТУРНИРЫ -->
+    <div id="tournamentsMenu" class="content hidden">
+        <h3 style="margin:0;">Турниры и Рейтинг</h3>
+        <p style="font-size:14px; color:#aaa; margin-top:0;">Лучшие игроки по Тетрису</p>
+        <div class="tasks-section" id="leaderboardList"></div>
+        <button class="btn-main" onclick="startDuel()">⚔️ Начать дуэль (Мемори)</button>
+        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
+    </div>
+
+    <!-- МАГАЗИН -->
     <div id="shop" class="content hidden">
         <h3 style="margin:0;">Магазин</h3>
         <div style="margin-top: 15px; width: 100%; max-width: 350px;">
@@ -304,6 +359,7 @@
         <div class="shop-grid" id="shopGrid"></div>
     </div>
 
+    <!-- БОНУС -->
     <div id="daily" class="content hidden">
         <div class="bonus-tabs">
             <div class="bonus-tab active" id="tabDaily" onclick="switchBonusTab('daily')">📅 Ежедневный</div>
@@ -326,6 +382,7 @@
         <button class="btn-main btn-back" onclick="showTab('gacha', document.querySelectorAll('.nav button')[0])">Назад</button>
     </div>
 
+    <!-- ПРОФИЛЬ -->
     <div id="profile" class="content hidden">
         <div class="profile-card">
             <div class="profile-avatar-big" id="profileAvatar">😎</div>
@@ -1225,6 +1282,210 @@
         }
 
         // ==========================================
+        // НОВАЯ ИГРА: 2048
+        // ==========================================
+        let board2048 = [];
+        let score2048 = 0;
+
+        function start2048() {
+            board2048 = Array(4).fill().map(() => Array(4).fill(0));
+            score2048 = 0;
+            document.getElementById('score2048').innerText = score2048;
+            addRandomTile2048();
+            addRandomTile2048();
+            render2048();
+            showTab('game2048', document.querySelectorAll('.nav button')[1]);
+        }
+
+        function addRandomTile2048() {
+            let empty = [];
+            for(let r=0; r<4; r++) for(let c=0; c<4; c++) if(board2048[r][c]===0) empty.push({r,c});
+            if(empty.length === 0) return;
+            let cell = empty[Math.floor(Math.random()*empty.length)];
+            board2048[cell.r][cell.c] = Math.random() < 0.9 ? 2 : 4;
+        }
+
+        function render2048() {
+            let boardEl = document.getElementById('board2048');
+            boardEl.innerHTML = '';
+            for(let r=0; r<4; r++) {
+                for(let c=0; c<4; c++) {
+                    let cell = document.createElement('div');
+                    cell.className = 'cell2048';
+                    let val = board2048[r][c];
+                    cell.dataset.val = val;
+                    cell.innerText = val === 0 ? '' : val;
+                    boardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function move2048(dir) {
+            let oldBoard = JSON.stringify(board2048);
+            let moved = false;
+            
+            if(dir === 'left' || dir === 'right') {
+                for(let r=0; r<4; r++) {
+                    let row = board2048[r].filter(v => v !== 0);
+                    if(dir === 'right') row.reverse();
+                    for(let i=0; i<row.length-1; i++) {
+                        if(row[i] === row[i+1]) {
+                            row[i] *= 2;
+                            score2048 += row[i];
+                            row.splice(i+1, 1);
+                            moved = true;
+                        }
+                    }
+                    while(row.length < 4) row.push(0);
+                    if(dir === 'right') row.reverse();
+                    board2048[r] = row;
+                }
+            } else if(dir === 'up' || dir === 'down') {
+                for(let c=0; c<4; c++) {
+                    let col = [];
+                    for(let r=0; r<4; r++) col.push(board2048[r][c]);
+                    col = col.filter(v => v !== 0);
+                    if(dir === 'down') col.reverse();
+                    for(let i=0; i<col.length-1; i++) {
+                        if(col[i] === col[i+1]) {
+                            col[i] *= 2;
+                            score2048 += col[i];
+                            col.splice(i+1, 1);
+                            moved = true;
+                        }
+                    }
+                    while(col.length < 4) col.push(0);
+                    if(dir === 'down') col.reverse();
+                    for(let r=0; r<4; r++) board2048[r][c] = col[r];
+                }
+            }
+            if(JSON.stringify(board2048) !== oldBoard) moved = true;
+            
+            if(moved) {
+                addRandomTile2048();
+                document.getElementById('score2048').innerText = score2048;
+                render2048();
+                check2048Win();
+            }
+        }
+
+        function check2048Win() {
+            let has2048 = false;
+            for(let r=0; r<4; r++) for(let c=0; c<4; c++) if(board2048[r][c] === 2048) has2048 = true;
+            if(has2048) {
+                alert("Вы победили! +20 Bramiki");
+                updateBalance(playerData.balance + 20);
+                playerData.stats.gamesPlayed++;
+                playerData.gameHistory.push({ game: "2048", score: score2048 });
+                savePlayerData();
+                updateProfileStats();
+                start2048();
+            }
+        }
+
+        // ==========================================
+        // НОВАЯ ИГРА: САПЁР
+        // ==========================================
+        let minesweeperBoard = [];
+        let minesweeperRevealed = [];
+        let minesCount = 10;
+        let minesLeft = 10;
+
+        function startMinesweeper() {
+            minesweeperBoard = Array(8).fill().map(() => Array(8).fill(0));
+            minesweeperRevealed = Array(8).fill().map(() => Array(8).fill(false));
+            minesLeft = minesCount;
+            document.getElementById('minesLeft').innerText = minesLeft;
+            
+            // Расстановка мин
+            let placed = 0;
+            while(placed < minesCount) {
+                let r = Math.floor(Math.random()*8);
+                let c = Math.floor(Math.random()*8);
+                if(minesweeperBoard[r][c] !== -1) {
+                    minesweeperBoard[r][c] = -1;
+                    placed++;
+                }
+            }
+            
+            // Подсчет чисел
+            for(let r=0; r<8; r++) {
+                for(let c=0; c<8; c++) {
+                    if(minesweeperBoard[r][c] === -1) continue;
+                    let count = 0;
+                    for(let dr=-1; dr<=1; dr++) for(let dc=-1; dc<=1; dc++) {
+                        let nr = r+dr, nc = c+dc;
+                        if(nr>=0 && nr<8 && nc>=0 && nc<8 && minesweeperBoard[nr][nc] === -1) count++;
+                    }
+                    minesweeperBoard[r][c] = count;
+                }
+            }
+            renderMinesweeper();
+            showTab('minesweeperGame', document.querySelectorAll('.nav button')[1]);
+        }
+
+        function renderMinesweeper() {
+            let boardEl = document.getElementById('minesweeperBoard');
+            boardEl.innerHTML = '';
+            for(let r=0; r<8; r++) {
+                for(let c=0; c<8; c++) {
+                    let cell = document.createElement('div');
+                    cell.className = 'ms-cell';
+                    if(minesweeperRevealed[r][c]) {
+                        cell.classList.add('revealed');
+                        if(minesweeperBoard[r][c] === -1) {
+                            cell.classList.add('mine');
+                            cell.innerText = '💣';
+                        } else {
+                            cell.innerText = minesweeperBoard[r][c] || '';
+                        }
+                    }
+                    cell.onclick = () => revealCell(r, c);
+                    boardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function revealCell(r, c) {
+            if(minesweeperRevealed[r][c]) return;
+            minesweeperRevealed[r][c] = true;
+            
+            if(minesweeperBoard[r][c] === -1) {
+                renderMinesweeper();
+                setTimeout(() => {
+                    alert("💥 БУМ! Вы проиграли.");
+                    startMinesweeper();
+                }, 100);
+                return;
+            }
+            
+            if(minesweeperBoard[r][c] === 0) {
+                for(let dr=-1; dr<=1; dr++) for(let dc=-1; dc<=1; dc++) {
+                    let nr = r+dr, nc = c+dc;
+                    if(nr>=0 && nr<8 && nc>=0 && nc<8 && !minesweeperRevealed[nr][nc]) {
+                        revealCell(nr, nc);
+                    }
+                }
+            }
+            renderMinesweeper();
+            checkMinesweeperWin();
+        }
+
+        function checkMinesweeperWin() {
+            let revealedCount = 0;
+            for(let r=0; r<8; r++) for(let c=0; c<8; c++) if(minesweeperRevealed[r][c]) revealedCount++;
+            if(revealedCount === 64 - minesCount) {
+                alert("🎉 Вы победили! +15 Bramiki");
+                updateBalance(playerData.balance + 15);
+                playerData.stats.gamesPlayed++;
+                playerData.gameHistory.push({ game: "Сапёр", score: "Победа" });
+                savePlayerData();
+                updateProfileStats();
+                startMinesweeper();
+            }
+        }
+
+        // ==========================================
         // БОНУС (7 ДНЕЙ)
         // ==========================================
         const dailyRewards = [
@@ -1392,6 +1653,7 @@
             }
         });
 
+        // Инициализация
         initProfile();
         setTimeout(initProfile, 1000);
         loadPlayerData();
