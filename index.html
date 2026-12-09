@@ -20,7 +20,8 @@
         }
         body { 
             background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; 
-            margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; padding-bottom: var(--nav-height);
+            margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; 
+            padding-bottom: var(--nav-height);
         }
         .video-icon { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; vertical-align: middle; }
         .video-icon-lg { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; vertical-align: middle; }
@@ -43,17 +44,18 @@
         .nav button.active { color: white; background: var(--accent); }
         .nav button i { font-size: 20px; font-style: normal; }
 
-        /* Контент с прокруткой (исправлено) */
+        /* КОНТЕНТ с прокруткой (исправлено!) */
         .content { 
             flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; 
             padding: 15px; overflow-y: auto; 
-            padding-bottom: 30px; /* Добавлен отступ, чтобы последние элементы не прилипали к меню */
+            padding-bottom: 80px; /* Добавлен большой отступ снизу, чтобы ничего не перекрывалось */
             transition: opacity 0.35s ease, transform 0.35s ease;
             opacity: 1; transform: translateY(0);
         }
         .content.hidden { display: none !important; }
         .content.visible { opacity: 1; transform: translateY(0); }
 
+        /* Профиль */
         .profile-card {
             background: linear-gradient(180deg, #2b2b36 0%, #1c1c24 100%);
             border-radius: 20px; padding: 30px 20px; width: 100%; max-width: 350px; text-align: center;
@@ -79,37 +81,83 @@
         .history-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #333; font-size: 12px; }
         .history-item:last-child { border: none; }
 
+        /* Колесо */
         .wheel-container { position: relative; width: 280px; height: 280px; margin: 15px 0; border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(108, 92, 231, 0.4); }
         .wheel { width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--gold); position: relative; overflow: hidden; transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
         .pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 30px solid var(--gold); z-index: 10; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); }
         #rarityLabel { margin-top: 15px; font-size: 18px; font-weight: bold; text-align: center; height: 50px; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
         #sparkCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; border-radius: 50%; z-index: 15; }
 
+        /* Игры */
         .games-menu { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 300px; margin-top: 20px; }
         .game-btn { background: linear-gradient(135deg, #2b2b36, #1c1c24); padding: 20px; border-radius: 18px; border: 1px solid #444; font-size: 18px; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
         .game-btn:active { transform: scale(0.95); border-color: var(--accent); box-shadow: inset 0 5px 15px rgba(0,0,0,0.8); }
 
+        /* --- ТЕТРИС (НОВЫЙ ДИЗАЙН) --- */
         .tetris-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; }
         .tetris-header { font-size: 20px; font-weight: bold; margin-bottom: 15px; color: var(--gold); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-        .tetris-board { display: grid; grid-template-columns: repeat(10, 22px); grid-template-rows: repeat(20, 22px); gap: 1px; background: #000; border: 2px solid #444; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
-        .tetris-cell { width: 22px; height: 22px; background: #111; border-radius: 2px; }
+        .tetris-board { display: grid; grid-template-columns: repeat(10, 22px); grid-template-rows: repeat(20, 22px); gap: 1px; background: #1a1a24; border: 2px solid #444; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .tetris-cell { width: 22px; height: 22px; background: #2a2a35; border-radius: 2px; transition: background 0.3s; }
         .tetris-cell.active { box-shadow: inset 0 0 8px rgba(255,255,255,0.8), 0 0 5px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.3); }
+
         .controls { display: flex; gap: 10px; margin-top: 20px; }
         .control-btn { background: var(--card-bg); color: white; border: 1px solid #444; padding: 15px 25px; border-radius: 12px; font-size: 20px; cursor: pointer; transition: 0.1s; box-shadow: 0 5px 10px rgba(0,0,0,0.5); }
         .control-btn:active { background: var(--accent); box-shadow: inset 0 5px 10px rgba(0,0,0,0.8); }
 
+        /* Мемори */
         .memory-stats { font-size: 18px; margin-bottom: 15px; font-weight: bold; }
         .memory-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; max-width: 340px; margin: 0 auto; }
         .memory-card { background: linear-gradient(135deg, #2b2b36, #1c1c24); border-radius: 10px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; border: 2px solid #333; transition: transform 0.4s, background 0.4s; box-shadow: 0 5px 10px rgba(0,0,0,0.5); transform-style: preserve-3d; }
         .memory-card.flipped { background: var(--accent); transform: rotateY(180deg); box-shadow: inset 0 5px 10px rgba(0,0,0,0.5); }
         .memory-card.matched { background: var(--success); opacity: 0.6; pointer-events: none; }
 
+        /* Барабан */
         .slots-container { display: flex; gap: 15px; margin: 20px 0; perspective: 1000px; }
         .slot-reel { width: 80px; height: 110px; background: linear-gradient(180deg, #2b2b36 0%, #0f0f13 100%); border: 3px solid var(--gold); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 50px; position: relative; overflow: hidden; box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 20px rgba(0,0,0,0.6), 0 0 10px rgba(255,159,10,0.3); transform-style: preserve-3d; }
         .slots-result { height: 30px; font-size: 20px; font-weight: bold; color: var(--gold); margin-bottom: 15px; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .bet-controls { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
         .bet-input { background: var(--card-bg); color: white; border: 1px solid #444; padding: 12px; border-radius: 10px; width: 90px; text-align: center; box-shadow: inset 0 3px 6px rgba(0,0,0,0.5); font-size: 16px; }
 
+        /* --- 2048 (НОВЫЙ ДИЗАЙН) --- */
+        .game2048-board { display: grid; grid-template-columns: repeat(4, 70px); grid-template-rows: repeat(4, 70px); gap: 8px; background: #2b2b36; padding: 8px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .cell2048 { display: flex; align-items: center; justify-content: center; background: #1c1c24; border-radius: 8px; font-weight: bold; font-size: 24px; color: #fff; transition: all 0.2s ease; animation: popIn 0.2s ease-out; }
+        .cell2048[data-val="2"] { background: #eee4da; color: #776e65; }
+        .cell2048[data-val="4"] { background: #ede0c8; color: #776e65; }
+        .cell2048[data-val="8"] { background: #f2b179; color: #fff; }
+        .cell2048[data-val="16"] { background: #f59563; color: #fff; }
+        .cell2048[data-val="32"] { background: #f67c5f; color: #fff; }
+        .cell2048[data-val="64"] { background: #f65e3b; color: #fff; }
+        .cell2048[data-val="128"] { background: #edcf72; color: #fff; font-size: 20px; }
+        .cell2048[data-val="256"] { background: #edcc61; color: #fff; font-size: 20px; }
+        .cell2048[data-val="512"] { background: #edc850; color: #fff; font-size: 20px; }
+        .cell2048[data-val="1024"] { background: #edc53f; color: #fff; font-size: 18px; }
+        .cell2048[data-val="2048"] { background: #edc22e; color: #fff; font-size: 18px; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- САПЁР (НОВЫЙ ДИЗАЙН) --- */
+        .minesweeper-board { display: grid; grid-template-columns: repeat(8, 35px); grid-template-rows: repeat(8, 35px); gap: 4px; background: #2b2b36; padding: 8px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .ms-cell { display: flex; align-items: center; justify-content: center; background: #3a3a4a; border-radius: 6px; font-weight: bold; font-size: 18px; color: #fff; cursor: pointer; user-select: none; transition: all 0.2s ease; animation: fadeIn 0.3s ease-out; }
+        .ms-cell:hover { background: #4a4a5a; }
+        .ms-cell.revealed { background: #1c1c24; cursor: default; }
+        .ms-cell.mine { background: #ff3b30; animation: shake 0.3s ease-in-out; }
+        .ms-cell.flag { background: #ff9f0a; }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Магазин */
         .shop-grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 15px; width: 100%; max-width: 350px; }
         .shop-card { 
             background: var(--card-bg); padding: 15px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; width: 100px; border: 1px solid #333; box-shadow: 0 8px 15px rgba(0,0,0,0.5); 
@@ -161,27 +209,6 @@
         .daily-day.special { background: linear-gradient(135deg, #6c5ce7, #a29bfe); border: 1px solid #fff; }
 
         .input-field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #444; background: var(--card-bg); color: white; margin-bottom: 10px; box-sizing: border-box; }
-
-        /* Стили для 2048 и Сапёра */
-        .game2048-board { display: grid; grid-template-columns: repeat(4, 70px); grid-template-rows: repeat(4, 70px); gap: 5px; background: #333; padding: 5px; border-radius: 8px; }
-        .cell2048 { display: flex; align-items: center; justify-content: center; background: #555; border-radius: 5px; font-weight: bold; font-size: 20px; color: #fff; }
-        .cell2048[data-val="2"] { background: #eee4da; color: #776e65; }
-        .cell2048[data-val="4"] { background: #ede0c8; color: #776e65; }
-        .cell2048[data-val="8"] { background: #f2b179; color: #fff; }
-        .cell2048[data-val="16"] { background: #f59563; color: #fff; }
-        .cell2048[data-val="32"] { background: #f67c5f; color: #fff; }
-        .cell2048[data-val="64"] { background: #f65e3b; color: #fff; }
-        .cell2048[data-val="128"] { background: #edcf72; color: #fff; font-size: 18px; }
-        .cell2048[data-val="256"] { background: #edcc61; color: #fff; font-size: 18px; }
-        .cell2048[data-val="512"] { background: #edc850; color: #fff; font-size: 18px; }
-        .cell2048[data-val="1024"] { background: #edc53f; color: #fff; font-size: 16px; }
-        .cell2048[data-val="2048"] { background: #edc22e; color: #fff; font-size: 16px; }
-
-        .minesweeper-board { display: grid; grid-template-columns: repeat(8, 35px); grid-template-rows: repeat(8, 35px); gap: 2px; background: #333; padding: 5px; border-radius: 8px; }
-        .ms-cell { display: flex; align-items: center; justify-content: center; background: #555; border-radius: 3px; font-weight: bold; font-size: 16px; color: #fff; cursor: pointer; user-select: none; }
-        .ms-cell.revealed { background: #222; }
-        .ms-cell.mine { background: #ff3b30; }
-        .ms-cell.flag { background: #ff9f0a; }
 
         /* Анимации */
         @keyframes balancePulse {
@@ -991,7 +1018,7 @@
             }, 5000);
         }
 
-        // ТЕТРИС
+        // ТЕТРИС (плавное передвижение)
         const COLS = 10;
         const ROWS = 20;
         let board = [];
@@ -1017,8 +1044,13 @@
             for (let r = 0; r < ROWS; r++) {
                 for (let c = 0; c < COLS; c++) {
                     const cell = document.getElementById(`cell-${r}-${c}`);
-                    if (board[r][c] !== 0) { cell.style.background = board[r][c]; cell.classList.add('active'); }
-                    else { cell.style.background = '#111'; cell.classList.remove('active'); }
+                    if (board[r][c] !== 0) { 
+                        cell.style.background = board[r][c]; 
+                        cell.classList.add('active'); 
+                    } else { 
+                        cell.style.background = '#2a2a35'; 
+                        cell.classList.remove('active'); 
+                    }
                 }
             }
         }
@@ -1092,6 +1124,7 @@
                             if (boardY >= 0 && boardY < ROWS && boardX >= 0 && boardX < COLS) {
                                 const cell = document.getElementById(`cell-${boardY}-${boardX}`);
                                 cell.style.background = currentPiece.color;
+                                cell.style.transition = 'background 0.1s'; // Плавное появление
                             }
                         }
                     }
@@ -1282,7 +1315,7 @@
         }
 
         // ==========================================
-        // НОВАЯ ИГРА: 2048
+        // НОВАЯ ИГРА: 2048 (Плавное появление)
         // ==========================================
         let board2048 = [];
         let score2048 = 0;
@@ -1384,7 +1417,7 @@
         }
 
         // ==========================================
-        // НОВАЯ ИГРА: САПЁР
+        // НОВАЯ ИГРА: САПЁР (Плавное появление)
         // ==========================================
         let minesweeperBoard = [];
         let minesweeperRevealed = [];
@@ -1397,7 +1430,6 @@
             minesLeft = minesCount;
             document.getElementById('minesLeft').innerText = minesLeft;
             
-            // Расстановка мин
             let placed = 0;
             while(placed < minesCount) {
                 let r = Math.floor(Math.random()*8);
@@ -1408,7 +1440,6 @@
                 }
             }
             
-            // Подсчет чисел
             for(let r=0; r<8; r++) {
                 for(let c=0; c<8; c++) {
                     if(minesweeperBoard[r][c] === -1) continue;
@@ -1653,7 +1684,6 @@
             }
         });
 
-        // Инициализация
         initProfile();
         setTimeout(initProfile, 1000);
         loadPlayerData();
