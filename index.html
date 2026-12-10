@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -24,7 +24,7 @@
         .header-right { display: flex; align-items: center; gap: 10px; }
         .balance { background: var(--card-bg); padding: 8px 12px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); display: flex; align-items: center; gap: 5px; transition: border-color 0.2s, color 0.2s; font-size: 14px; }
 
-        /* Меню (6 кнопок) */
+        /* Меню (7 кнопок) */
         .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; background: var(--card-bg); padding: 8px 5px; border-top: 1px solid rgba(255,255,255,0.05); z-index: 1000; height: var(--nav-height); box-sizing: border-box; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
         .nav::-webkit-scrollbar { display: none; }
         .nav button { background: none; border: none; color: #8e8e93; font-size: 10px; font-weight: bold; padding: 8px 5px; cursor: pointer; border-radius: 12px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 0 auto; min-width: 60px; }
@@ -41,7 +41,7 @@
         .btn-back { background: #333; margin-top: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
         .input-field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #444; background: var(--card-bg); color: white; margin-bottom: 10px; box-sizing: border-box; font-size: 16px; }
 
-        /* Кликер (квадратный) */
+        /* Кликер */
         .clicker-btn { width: 120px; height: 120px; border-radius: 20px; background: radial-gradient(circle, #ffd700, #ff8c00); border: 4px solid #fff; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 0 20px rgba(255,215,0,0.5); transition: 0.1s; display: flex; align-items: center; justify-content: center; margin: 10px auto; }
         .clicker-btn:active { transform: scale(0.95); }
         .upgrade-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; font-size: 12px; }
@@ -83,52 +83,19 @@
         .btn-buy { background: var(--accent); color: white; border: none; padding: 6px; border-radius: 6px; font-size: 11px; cursor: pointer; width: 100%; margin-top: 4px; font-weight: bold; }
         .btn-buy.owned { background: var(--success); cursor: default; }
 
-        /* Игры */
-        .games-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; max-width: 400px; margin-top: 10px; }
-        .game-btn { background: linear-gradient(135deg, #2b2b36, #1c1c24); padding: 15px 8px; border-radius: 14px; border: 1px solid #444; font-size: 14px; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .game-btn:active { transform: scale(0.95); border-color: var(--accent); }
+        /* Крафт */
+        .craft-container { display: flex; flex-direction: column; align-items: center; gap: 15px; width: 100%; max-width: 400px; margin-top: 15px; }
+        .craft-slots { display: flex; gap: 10px; justify-content: center; }
+        .craft-slot { width: 60px; height: 60px; border-radius: 50%; border: 2px dashed #666; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #666; }
+        .craft-slot.filled { border-style: solid; border-color: var(--gold); color: var(--gold); }
+        .craft-btn { background: var(--accent); color: white; border: none; padding: 12px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; }
+        .craft-btn:disabled { background: #444; cursor: default; }
 
-        /* 2048 */
-        .game2048-board { display: grid; grid-template-columns: repeat(4, 60px); grid-template-rows: repeat(4, 60px); gap: 5px; background: #2b2b36; padding: 5px; border-radius: 10px; }
-        .cell2048 { display: flex; align-items: center; justify-content: center; background: #1c1c24; border-radius: 8px; font-weight: bold; font-size: 20px; color: #fff; transition: all 0.2s ease; }
-        .cell2048[data-val="2"] { background: #eee4da; color: #776e65; }
-        .cell2048[data-val="4"] { background: #ede0c8; color: #776e65; }
-        .cell2048[data-val="8"] { background: #f2b179; color: #fff; }
-        .cell2048[data-val="16"] { background: #f59563; color: #fff; }
-        .cell2048[data-val="32"] { background: #f67c5f; color: #fff; }
-        .cell2048[data-val="64"] { background: #f65e3b; color: #fff; }
-        .cell2048[data-val="128"] { background: #edcf72; color: #fff; font-size: 16px; }
-        .cell2048[data-val="256"] { background: #edcc61; color: #fff; font-size: 16px; }
-        .cell2048[data-val="512"] { background: #edc850; color: #fff; font-size: 16px; }
-        .cell2048[data-val="1024"] { background: #edc53f; color: #fff; font-size: 14px; }
-        .cell2048[data-val="2048"] { background: #edc22e; color: #fff; font-size: 14px; }
-
-        /* Сапёр */
-        .minesweeper-board { display: grid; grid-template-columns: repeat(8, 30px); grid-template-rows: repeat(8, 30px); gap: 2px; background: #2b2b36; padding: 5px; border-radius: 10px; }
-        .ms-cell { display: flex; align-items: center; justify-content: center; background: #3a3a4a; border-radius: 4px; font-weight: bold; font-size: 14px; color: #fff; cursor: pointer; }
-        .ms-cell.revealed { background: #1c1c24; cursor: default; }
-        .ms-cell.mine { background: #ff3b30; }
-        .ms-cell.flag { background: #ff9f0a; }
-
-        /* Тетрис */
-        .tetris-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; }
-        .tetris-header { font-size: 16px; font-weight: bold; margin-bottom: 8px; color: var(--gold); }
-        .tetris-board { display: grid; grid-template-columns: repeat(10, 20px); grid-template-rows: repeat(20, 20px); gap: 1px; background: #1a1a24; border: 2px solid #444; border-radius: 6px; }
-        .tetris-cell { width: 20px; height: 20px; background: #2a2a35; border-radius: 2px; }
-        .tetris-cell.active { box-shadow: inset 0 0 5px rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.2); }
-
-        /* Мемори */
-        .memory-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; width: 100%; max-width: 320px; margin: 0 auto; }
-        .memory-card { background: linear-gradient(135deg, #2b2b36, #1c1c24); border-radius: 8px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; border: 1px solid #333; transition: transform 0.3s, background 0.3s; }
-        .memory-card.flipped { background: var(--accent); transform: rotateY(180deg); }
-        .memory-card.matched { background: var(--success); opacity: 0.6; pointer-events: none; }
-
-        /* Барабан */
-        .slots-container { display: flex; gap: 10px; margin: 10px 0; }
-        .slot-reel { width: 65px; height: 90px; background: linear-gradient(180deg, #2b2b36 0%, #0f0f13 100%); border: 2px solid var(--gold); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
-        .slots-result { height: 25px; font-size: 16px; font-weight: bold; color: var(--gold); margin-bottom: 8px; text-align: center; }
-        .bet-controls { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
-        .bet-input { background: var(--card-bg); color: white; border: 1px solid #444; padding: 8px; border-radius: 8px; width: 70px; text-align: center; font-size: 14px; }
+        /* Гача */
+        .info-btn { position: absolute; top: 10px; right: 10px; background: var(--card-bg); border: 1px solid #444; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; font-weight: bold; font-size: 16px; }
+        .info-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+        .info-content { background: var(--card-bg); padding: 20px; border-radius: 16px; max-width: 90%; max-height: 80%; overflow-y: auto; color: #fff; }
+        .info-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #333; font-size: 12px; }
 
         /* Колесо */
         .wheel-container { position: relative; width: 260px; height: 260px; margin: 10px 0; border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
@@ -144,8 +111,6 @@
         @keyframes balancePulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
         .balance.pulse { animation: balancePulse 0.5s ease-out; }
         @keyframes frameGlow { 0% { box-shadow: 0 0 15px rgba(108, 92, 231, 0.5); } 50% { box-shadow: 0 0 25px rgba(255, 159, 10, 0.7); } 100% { box-shadow: 0 0 15px rgba(108, 92, 231, 0.5); } }
-        #gacha .btn-main { animation: breathe 2s ease-in-out infinite; }
-        @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
 
         /* Профиль */
         .profile-card { background: linear-gradient(180deg, #2b2b36 0%, #1c1c24 100%); border-radius: 18px; padding: 20px; width: 100%; max-width: 400px; text-align: center; box-shadow: var(--shadow); margin-top: 12px; border: 1px solid rgba(255,255,255,0.05); }
@@ -180,18 +145,22 @@
         </div>
     </div>
 
-    <!-- МЕНЮ (6 кнопок) -->
+    <!-- МЕНЮ (7 кнопок) -->
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)"><i>🎰</i>Гача</button>
         <button onclick="showTab('gamesMenu', this)"><i>🎮</i>Игры</button>
         <button onclick="showTab('tasksMenu', this)"><i>📋</i>Задания</button>
         <button onclick="showTab('petTab', this)"><i>🐾</i>Питомец</button>
+        <button onclick="showTab('craftTab', this)"><i>🛠</i>Крафт</button>
         <button onclick="showTab('tournamentsMenu', this)"><i>🏆</i>Рейтинг</button>
         <button onclick="showTab('shop', this)"><i>🛒</i>Магазин</button>
     </div>
 
     <!-- ГАЧА -->
     <div id="gacha" class="content">
+        <div style="position: relative; width: 100%; max-width: 400px;">
+            <button class="info-btn" onclick="showInfoModal()">i</button>
+        </div>
         <h3 style="margin:0;">Колесо Фортуны</h3>
         <div class="wheel-container">
             <div class="pointer"></div>
@@ -199,9 +168,7 @@
             <canvas id="sparkCanvas"></canvas>
         </div>
         <div id="rarityLabel"></div>
-        <button class="btn-main" id="spinBtn" onclick="spinGacha()">Крутить за 5 
-            <video class="video-icon" autoplay loop muted playsinline style="width:16px;height:16px;"><source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4"></video>
-        </button>
+        <button class="btn-main" id="spinBtn" onclick="spinGacha()">🎁 Бесплатный спин</button>
     </div>
 
     <!-- ИГРЫ -->
@@ -250,6 +217,24 @@
         <button class="btn-main btn-small" onclick="evolvePet()" style="background:var(--accent);">Эволюция (200 💎)</button>
     </div>
 
+    <!-- КРАФТ -->
+    <div id="craftTab" class="content hidden">
+        <h3 style="margin:0;">Крафт</h3>
+        <p style="font-size:14px; color:#aaa;">Создай эксклюзивную рамку из 3 обычных!</p>
+        <div class="craft-container">
+            <div class="craft-slots" id="craftSlots">
+                <div class="craft-slot" id="slot1">+</div>
+                <div class="craft-slot" id="slot2">+</div>
+                <div class="craft-slot" id="slot3">+</div>
+            </div>
+            <p style="font-size:12px; color:#888;">Выбрано: <span id="selectedCount">0</span>/3 | Стоимость: 300 💎</p>
+            <button class="btn-main" id="craftBtn" onclick="craftSelected()" disabled>Скрафтить</button>
+            <button class="btn-main btn-small" onclick="resetCraft()" style="background:#333; margin-top:10px;">Сбросить выбор</button>
+        </div>
+        <h4 style="margin-top:20px;">Доступные рамки для крафта</h4>
+        <div class="shop-grid" id="craftFramesGrid"></div>
+    </div>
+
     <!-- РЕЙТИНГ -->
     <div id="tournamentsMenu" class="content hidden">
         <h3 style="margin:0;">Рейтинг</h3>
@@ -268,10 +253,6 @@
             <input type="text" id="promoInput" class="input-field" placeholder="Введите промокод...">
             <button class="btn-main" onclick="activatePromo()" style="margin-top:0;">Активировать</button>
             
-            <h4 style="margin: 15px 0 5px;">🛠 Крафт рамки</h4>
-            <p style="font-size:11px; color:#888; margin-bottom:6px;">Случайная рамка за 300 💎</p>
-            <button class="btn-main" onclick="craftFrame()">Крафтить (300 💎)</button>
-
             <h4 style="margin: 15px 0 5px;">💎 VIP-статус</h4>
             <p style="font-size:11px; color:#888; margin-bottom:6px;">+50% к наградам (100 000 💎)</p>
             <button class="btn-main" onclick="buyVIP()" style="background:var(--gold); color:black;">Купить VIP</button>
@@ -311,6 +292,7 @@
         </div>
     </div>
 
+    <!-- МОДАЛКА -->
     <div id="gameOverModal" class="modal hidden" style="display: none;">
         <div class="modal-content">
             <div style="position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 20px; color: #888;" onclick="closeModal()">✕</div>
@@ -324,12 +306,23 @@
         </div>
     </div>
 
+    <!-- ИНФО-МОДАЛКА -->
+    <div id="infoModal" class="info-modal hidden" style="display: none;">
+        <div class="info-content">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0;">Шансы в Гаче</h3>
+                <span style="cursor:pointer; font-size:20px;" onclick="closeInfoModal()">✕</span>
+            </div>
+            <div id="infoList"></div>
+        </div>
+    </div>
+
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
 
         // ==========================================
-        // ДАННЫЕ ИГРОКА
+        // ДАННЫЕ
         // ==========================================
         let playerData = {
             balance: 100,
@@ -360,11 +353,13 @@
             playerName: "",
             dailyStreak: 0,
             lastDailyVisit: "",
-            winStreak: 0
+            winStreak: 0,
+            craftedFrames: []
         };
 
         let lastBalance = 100;
         let lastFreeSpinTime = 0;
+        let craftSelection = [];
 
         // ==========================================
         // ЗАГРУЗКА/СОХРАНЕНИЕ
@@ -383,6 +378,7 @@
                         if (!playerData.ownedFrames) playerData.ownedFrames = [];
                         if (!playerData.gameHistory) playerData.gameHistory = [];
                         if (!playerData.ownedUpgrades) playerData.ownedUpgrades = [];
+                        if (!playerData.craftedFrames) playerData.craftedFrames = [];
                         lastFreeSpinTime = playerData.freeSpinLastTime || 0;
                     } catch(e) { console.error(e); }
                 }
@@ -402,6 +398,8 @@
                 updatePetUI();
                 renderHistory();
                 updateFreeSpinUI();
+                renderCraftFrames();
+                updateCraftUI();
             });
         }
 
@@ -496,6 +494,14 @@
             { id: "f8", price: 10000, style: "box-shadow: 0 0 30px 15px #9400d3;", name: "Космос 🌌" }
         ];
 
+        // Эксклюзивные рамки для крафта
+        const craftFrames = [
+            { id: "c1", style: "box-shadow: 0 0 15px 5px #ffd700, 0 0 30px 15px #ff4500;", name: "Корона 👑" },
+            { id: "c2", style: "box-shadow: 0 0 15px 5px #ff0000, 0 0 30px 15px #ff4500;", name: "Дракон 🐉" },
+            { id: "c3", style: "box-shadow: 0 0 15px 5px #00ffff, 0 0 30px 15px #0000ff;", name: "Радуга 🌈" },
+            { id: "c4", style: "box-shadow: 0 0 15px 5px #9400d3, 0 0 30px 15px #4b0082;", name: "Плазма ⚡" }
+        ];
+
         function renderShop() {
             const grid = document.getElementById('shopGrid');
             if (!grid) return;
@@ -535,7 +541,7 @@
         function applyActiveFrame() {
             const avatar = document.getElementById('avatarBox');
             const profileAvatar = document.getElementById('profileAvatar');
-            const activeFrame = frames.find(f => f.id === playerData.activeFrame);
+            let activeFrame = frames.find(f => f.id === playerData.activeFrame) || craftFrames.find(f => f.id === playerData.activeFrame);
             avatar.style.boxShadow = 'none';
             avatar.style.borderColor = 'var(--accent)';
             profileAvatar.style.boxShadow = 'none';
@@ -552,21 +558,108 @@
             }
         }
 
-        function craftFrame() {
-            const price = Math.floor(300 * (1 - playerData.discount / 100));
-            if (playerData.balance < price) return alert(`Нужно ${price} Bramiki!`);
-            const available = frames.filter(f => !playerData.ownedFrames.includes(f.id));
-            if (available.length === 0) return alert("Все рамки собраны!");
-            updateBalance(playerData.balance - price);
-            const randomFrame = available[Math.floor(Math.random() * available.length)];
-            playerData.ownedFrames.push(randomFrame.id);
-            playerData.activeFrame = randomFrame.id;
-            savePlayerData(); applyActiveFrame(); renderShop();
-            alert(`Скрафчена рамка "${randomFrame.name}"!`);
+        // ==========================================
+        // КРАФТ
+        // ==========================================
+        function renderCraftFrames() {
+            const grid = document.getElementById('craftFramesGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            playerData.ownedFrames.forEach((frameId, index) => {
+                const f = frames.find(fr => fr.id === frameId);
+                if (!f) return;
+                const selected = craftSelection.includes(index);
+                const div = document.createElement('div');
+                div.className = 'shop-card';
+                div.style.opacity = selected ? '0.5' : '1';
+                div.innerHTML = `
+                    <div class="frame-preview" style="${f.style}">👤</div>
+                    <div style="font-size:11px; font-weight: bold; margin-top: 4px;">${f.name}</div>
+                    <button class="btn-buy ${selected ? 'owned' : ''}" onclick="toggleCraft(${index})">
+                        ${selected ? 'Выбрано' : 'Выбрать'}
+                    </button>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        function toggleCraft(index) {
+            if (craftSelection.includes(index)) {
+                craftSelection = craftSelection.filter(i => i !== index);
+            } else {
+                if (craftSelection.length >= 3) return alert("Можно выбрать только 3 рамки!");
+                craftSelection.push(index);
+            }
+            updateCraftUI();
+            renderCraftFrames();
+        }
+
+        function updateCraftUI() {
+            for (let i = 1; i <= 3; i++) {
+                const slot = document.getElementById(`slot${i}`);
+                if (!slot) continue;
+                if (craftSelection.length >= i) {
+                    const index = craftSelection[i - 1];
+                    const frameId = playerData.ownedFrames[index];
+                    const f = frames.find(fr => fr.id === frameId);
+                    if (f) {
+                        slot.classList.add('filled');
+                        slot.innerText = '👤';
+                        slot.style.boxShadow = f.style.replace('box-shadow:', '').trim();
+                    }
+                } else {
+                    slot.classList.remove('filled');
+                    slot.innerText = '+';
+                    slot.style.boxShadow = 'none';
+                }
+            }
+            document.getElementById('selectedCount').innerText = craftSelection.length;
+            const btn = document.getElementById('craftBtn');
+            btn.disabled = craftSelection.length !== 3;
+            if (craftSelection.length === 3) {
+                btn.style.opacity = '1';
+            } else {
+                btn.style.opacity = '0.5';
+            }
+        }
+
+        function craftSelected() {
+            if (craftSelection.length !== 3) return alert("Выберите 3 рамки!");
+            if (playerData.balance < 300) return alert("Нужно 300 Bramiki!");
+            
+            updateBalance(playerData.balance - 300);
+            
+            // Удаляем выбранные рамки
+            const indicesToRemove = [...craftSelection].sort((a, b) => b - a);
+            indicesToRemove.forEach(i => {
+                playerData.ownedFrames.splice(i, 1);
+            });
+            
+            // Выдаём случайную эксклюзивную рамку
+            const randomCraft = craftFrames[Math.floor(Math.random() * craftFrames.length)];
+            if (!playerData.craftedFrames) playerData.craftedFrames = [];
+            playerData.craftedFrames.push(randomCraft.id);
+            playerData.activeFrame = randomCraft.id;
+            
+            craftSelection = [];
+            savePlayerData();
+            applyActiveFrame();
+            renderCraftFrames();
+            updateCraftUI();
+            renderShop();
+            renderFrameSelector();
+            
+            alert(`🎉 Вы скрафтили эксклюзивную рамку "${randomCraft.name}"!`);
+        }
+
+        function resetCraft() {
+            craftSelection = [];
+            renderCraftFrames();
+            updateCraftUI();
         }
 
         // ==========================================
-        // ЗАДАНИЯ (20 ШТ, 3 СЛУЧАЙНЫХ В ДЕНЬ)
+        // ЗАДАНИЯ
         // ==========================================
         const TASK_POOL = [
             { id: "play_3_games", title: "Сыграй в 3 мини-игры", target: 3, reward: 25, type: "games" },
@@ -735,7 +828,7 @@
         }
 
         // ==========================================
-        // СЕРИИ (ЕЖЕДНЕВНЫЙ ВХОД + ВИНСТРИК)
+        // СЕРИИ
         // ==========================================
         function checkDailyVisit() {
             const today = new Date().toDateString();
@@ -751,7 +844,6 @@
             if (!list) return;
             list.innerHTML = '';
             
-            // Серия входов
             const dailyStreakDiv = document.createElement('div');
             dailyStreakDiv.className = 'streak-card';
             dailyStreakDiv.innerHTML = `
@@ -760,7 +852,6 @@
             `;
             list.appendChild(dailyStreakDiv);
             
-            // Винстрик в играх
             const winStreakDiv = document.createElement('div');
             winStreakDiv.className = 'streak-card';
             winStreakDiv.innerHTML = `
@@ -784,7 +875,7 @@
         }
 
         // ==========================================
-        // КЛИКЕР (КВАДРАТНЫЙ, БЕЗ СТАКА)
+        // КЛИКЕР
         // ==========================================
         const UPGRADES = [
             { id: "click_2x", title: "Уровень клика x2", price: 2000, value: 2, effect: () => { playerData.clickLevel = 2; playerData.clickValue = 0.001 * 2; }, desc: "x2 к клику" },
@@ -856,7 +947,7 @@
         }
 
         // ==========================================
-        // ПИТОМЕЦ (ДО 30 УРОВНЕЙ)
+        // ПИТОМЕЦ
         // ==========================================
         function updatePetUI() {
             const container = document.getElementById('petContainer');
@@ -899,7 +990,7 @@
         }
 
         // ==========================================
-        // РЕЙТИНГ (РЕАЛЬНЫЕ ИГРОКИ)
+        // РЕЙТИНГ
         // ==========================================
         let globalLeaderboard = [
             { name: "MemeLord", score: 15000 },
@@ -966,24 +1057,25 @@
         }
 
         // ==========================================
-        // ДОНАТЫ
+        // ДОНАТЫ (ввод суммы)
         // ==========================================
         function donate() {
-            const amount = parseFloat(document.getElementById('donateAmount').value);
+            const input = document.getElementById('donateAmount');
+            const amount = parseFloat(input.value);
             if (isNaN(amount) || amount <= 0) return alert("Введите корректную сумму!");
             updateBalance(playerData.balance + amount);
             alert(`🎉 Спасибо за поддержку! +${amount} Bramiki.`);
-            document.getElementById('donateAmount').value = '';
+            input.value = '';
         }
 
         // ==========================================
-        // ГАЧА (БЕСПЛАТНЫЙ СПИН НА ОДНОЙ КНОПКЕ)
+        // ГАЧА
         // ==========================================
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 1 },
             { name: "Скучный", color: "#a9a9a9", chance: 15.00, reward: 2 },
             { name: "Среднячок", color: "#b0c4de", chance: 8.00, reward: 5 },
-            { name: "Смешной", color: "#add8e6", chance: 5.00, reward: 5 },
+            { name: "Смешной", color: "#add8e6", chance: 3.00, reward: 5 },
             { name: "Забавный", color: "#90ee90", chance: 3.00, reward: 10 },
             { name: "Убойный", color: "#ffb6c1", chance: 1.50, reward: 15 },
             { name: "Хайповый", color: "#ffa07a", chance: 1.00, reward: 20 },
@@ -1064,14 +1156,13 @@
             if (isSpinning) return;
             
             const now = Date.now();
-            const cooldown = 3 * 60 * 60 * 1000;
+            const cooldown = 24 * 60 * 60 * 1000; // 1 день
             const freeSpinAvailable = !playerData.freeSpinUsed && (now - lastFreeSpinTime >= cooldown);
             
             if (freeSpinAvailable) {
                 playerData.freeSpinUsed = true;
                 lastFreeSpinTime = now;
                 playerData.freeSpinLastTime = now;
-                updateFreeSpinUI();
             } else {
                 if (playerData.balance < 5) return alert("Мало Bramiki!");
                 updateBalance(playerData.balance - 5);
@@ -1127,7 +1218,7 @@
             const btn = document.getElementById('spinBtn');
             if (!btn) return;
             const now = Date.now();
-            const cooldown = 3 * 60 * 60 * 1000;
+            const cooldown = 24 * 60 * 60 * 1000;
             const freeSpinAvailable = !playerData.freeSpinUsed && (now - lastFreeSpinTime >= cooldown);
             
             if (freeSpinAvailable) {
@@ -1139,8 +1230,27 @@
             }
         }
 
+        function showInfoModal() {
+            const modal = document.getElementById('infoModal');
+            const list = document.getElementById('infoList');
+            list.innerHTML = rarities.map(r => `
+                <div class="info-row">
+                    <span style="color:${r.color}">${r.name}</span>
+                    <span>${r.chance}% (+${r.reward})</span>
+                </div>
+            `).join('');
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex';
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('hidden');
+            modal.style.display = 'none';
+        }
+
         // ==========================================
-        // ИГРЫ (ПОЛНЫЙ КОД)
+        // ИГРЫ
         // ==========================================
         // ТЕТРИС
         const COLS = 10, ROWS = 20;
@@ -1450,7 +1560,7 @@
         }
 
         // ==========================================
-        // ПРОФИЛЬ И НАВИГАЦИЯ
+        // НАВИГАЦИЯ
         // ==========================================
         function initProfile() {
             const user = tg.initDataUnsafe?.user;
@@ -1485,6 +1595,7 @@
             if (id === 'questsMenu') { renderQuests(); renderStreaks(); }
             if (id === 'clickerGame') initClickerUI();
             if (id === 'petTab') updatePetUI();
+            if (id === 'craftTab') { renderCraftFrames(); updateCraftUI(); }
         }
 
         function showModal(title, score, reward) {
