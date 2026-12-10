@@ -155,6 +155,9 @@
         .frame-selector { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
         .frame-option { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: 0.2s; }
         .frame-option.active { border-color: var(--gold); box-shadow: 0 0 10px var(--gold); }
+        
+        .rating-tab { padding: 8px 16px; border-radius: 10px; background: var(--card-bg); border: 1px solid #333; color: #888; cursor: pointer; font-weight: bold; display: inline-block; margin: 4px; }
+        .rating-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
     </style>
 </head>
 <body>
@@ -245,7 +248,11 @@
     <!-- РЕЙТИНГ -->
     <div id="tournamentsMenu" class="content hidden">
         <h3 style="margin:0;">Рейтинг</h3>
-        <p style="font-size:14px; color:#aaa; margin-top:0;">Лучшие игроки по Тетрису</p>
+        <div style="width: 100%; max-width: 400px; text-align: center; margin-bottom: 10px;">
+            <span class="rating-tab active" onclick="switchRating('tetris')" id="rtTetris">🧩 Тетрис</span>
+            <span class="rating-tab" onclick="switchRating('memory')" id="rtMemory">🧠 Мемори</span>
+            <span class="rating-tab" onclick="switchRating('slots')" id="rtSlots">🎰 Барабан</span>
+        </div>
         <div class="tasks-section" id="leaderboardList"></div>
         <button class="btn-main" onclick="startDuel()">⚔️ Начать дуэль (Мемори)</button>
         <h3 style="margin:20px 0 0;">📜 Архив рекордов</h3>
@@ -261,7 +268,7 @@
             <button class="btn-main" onclick="activatePromo()" style="margin-top:0;">Активировать</button>
             
             <h4 style="margin: 15px 0 5px;">💎 VIP-статус</h4>
-            <p style="font-size:11px; color:#888; margin-bottom:6px;">+50% к наградам (100 000 💎)</p>
+            <p style="font-size:11px; color:#888; margin-bottom:6px;">+50% к наградам, ежедневный бонус и скидка 10% (100 000 💎)</p>
             <button class="btn-main" onclick="buyVIP()" style="background:var(--gold); color:black;">Купить VIP</button>
             
             <h4 style="margin: 15px 0 5px;">🛠 Крафт</h4>
@@ -292,13 +299,17 @@
             
             <h4 style="margin-top: 15px; text-align: left;">🎟 Пригласить друга</h4>
             <div style="background: var(--card-bg); padding: 10px; border-radius: 10px; width: 100%; word-break: break-all; text-align: center; margin-bottom: 10px; font-size: 12px;">
-                <span id="refLink">https://t.me/...</span>
+                <span id="refLink">https://t.me/Memacikis_bot</span>
             </div>
             <button class="btn-main btn-small" onclick="shareRef()" style="background:var(--success); width:100%;">📤 Переслать другу</button>
             
             <h4 style="margin-top: 15px; text-align: left;">💰 Поддержать проект</h4>
             <input type="number" id="donateAmount" class="input-field" placeholder="Сумма в Bramiki" value="100">
             <button class="btn-main" onclick="donate()" style="margin-top:0; background:var(--gold); color:black;">Донат</button>
+            
+            <div id="vipBonusBox" style="margin-top:15px; display:none;">
+                <button class="btn-main" onclick="claimVIPBonus()" style="background:var(--gold); color:black;">🎁 Забрать VIP-бонус (+100)</button>
+            </div>
         </div>
     </div>
 
@@ -331,9 +342,9 @@
             <p style="font-size:12px; color:#888;">Выберите 3 обычные рамки</p>
             <div class="craft-container" style="gap:10px;">
                 <div class="craft-slots" id="craftSlots" style="gap:8px;">
-                    <div class="craft-slot" id="slot1" style="width:50px;height:50px;">+</div>
-                    <div class="craft-slot" id="slot2" style="width:50px;height:50px;">+</div>
-                    <div class="craft-slot" id="slot3" style="width:50px;height:50px;">+</div>
+                    <div class="craft-slot" id="slot1" style="width:50px;height:50px;border:2px dashed #666;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#666;">+</div>
+                    <div class="craft-slot" id="slot2" style="width:50px;height:50px;border:2px dashed #666;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#666;">+</div>
+                    <div class="craft-slot" id="slot3" style="width:50px;height:50px;border:2px dashed #666;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#666;">+</div>
                 </div>
                 <p style="font-size:12px; color:#888;">Выбрано: <span id="selectedCount">0</span>/3 | Стоимость: 300 💎</p>
                 <button class="btn-main" id="craftBtn" onclick="craftSelected()" disabled>Скрафтить</button>
@@ -381,15 +392,17 @@
             dailyStreak: 0,
             lastDailyVisit: "",
             winStreak: 0,
-            craftedFrames: []
+            craftedFrames: [],
+            lastVIPBonus: 0
         };
 
         let lastBalance = 100;
         let lastFreeSpinTime = 0;
         let craftSelection = [];
+        let currentRatingGame = 'tetris';
 
         // ==========================================
-        // КАСТОМНАЯ МОДАЛКА (вместо alert)
+        // КАСТОМНАЯ МОДАЛКА
         // ==========================================
         function showModalMessage(title, text) {
             const modal = document.getElementById('customModal');
@@ -444,6 +457,7 @@
                 updateFreeSpinUI();
                 renderCraftFrames();
                 updateCraftUI();
+                updateVIPBonusUI();
             });
         }
 
@@ -680,11 +694,13 @@
                         slot.classList.add('filled');
                         slot.innerText = '👤';
                         slot.style.boxShadow = f.style.replace('box-shadow:', '').trim();
+                        slot.style.border = '2px solid var(--gold)';
                     }
                 } else {
                     slot.classList.remove('filled');
                     slot.innerText = '+';
                     slot.style.boxShadow = 'none';
+                    slot.style.border = '2px dashed #666';
                 }
             }
             document.getElementById('selectedCount').innerText = craftSelection.length;
@@ -1068,7 +1084,7 @@
         }
 
         // ==========================================
-        // РЕЙТИНГ (ВСЕ ИГРЫ, РЕАЛЬНЫЕ ИМЕНА)
+        // РЕЙТИНГ (МЕНЮ С ВЫБОРОМ ИГРЫ)
         // ==========================================
         let globalLeaderboard = {
             tetris: [
@@ -1084,21 +1100,35 @@
             ]
         };
 
+        function switchRating(game) {
+            currentRatingGame = game;
+            document.querySelectorAll('.rating-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(`rt${game.charAt(0).toUpperCase() + game.slice(1)}`).classList.add('active');
+            renderLeaderboard();
+        }
+
         function renderLeaderboard() {
             const list = document.getElementById('leaderboardList');
             if (!list) return;
             list.innerHTML = '';
             
             let myName = playerData.playerName || tg.initDataUnsafe?.user?.first_name || "Вы";
-            let myTetris = playerData.stats.tetrisRecord || 0;
-            let myMemory = playerData.stats.memoryWins || 0;
-            let mySlots = playerData.stats.slotsWins || 0;
+            let data = [];
+            let scoreLabel = "очков";
             
-            // Тетрис
-            list.innerHTML += `<h4 style="margin:10px 0 5px;">🧩 Тетрис</h4>`;
-            let tetrisList = [...globalLeaderboard.tetris, { name: myName, score: myTetris, isMe: true }];
-            tetrisList.sort((a, b) => b.score - a.score);
-            tetrisList.slice(0, 5).forEach((player, index) => {
+            if (currentRatingGame === 'tetris') {
+                data = [...globalLeaderboard.tetris, { name: myName, score: playerData.stats.tetrisRecord || 0, isMe: true }];
+                scoreLabel = "очков";
+            } else if (currentRatingGame === 'memory') {
+                data = [...globalLeaderboard.memory, { name: myName, score: playerData.stats.memoryWins || 0, isMe: true }];
+                scoreLabel = "побед";
+            } else if (currentRatingGame === 'slots') {
+                data = [...globalLeaderboard.slots, { name: myName, score: playerData.stats.slotsWins || 0, isMe: true }];
+                scoreLabel = "побед";
+            }
+            
+            data.sort((a, b) => b.score - a.score);
+            data.slice(0, 10).forEach((player, index) => {
                 const div = document.createElement('div');
                 div.className = `task-card ${player.isMe ? 'done' : ''}`;
                 div.innerHTML = `
@@ -1106,41 +1136,7 @@
                         <span style="font-weight: bold; font-size: 14px; color: ${index < 3 ? 'var(--gold)' : '#888'}; width: 20px;">#${index + 1}</span>
                         <span style="font-weight: bold; ${player.isMe ? 'color: var(--accent)' : ''}">${player.name}</span>
                     </div>
-                    <div style="font-weight: bold; color: var(--gold);">${player.score} очков</div>
-                `;
-                list.appendChild(div);
-            });
-            
-            // Мемори
-            list.innerHTML += `<h4 style="margin:15px 0 5px;">🧠 Мемори</h4>`;
-            let memoryList = [...globalLeaderboard.memory, { name: myName, score: myMemory, isMe: true }];
-            memoryList.sort((a, b) => b.score - a.score);
-            memoryList.slice(0, 5).forEach((player, index) => {
-                const div = document.createElement('div');
-                div.className = `task-card ${player.isMe ? 'done' : ''}`;
-                div.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="font-weight: bold; font-size: 14px; color: ${index < 3 ? 'var(--gold)' : '#888'}; width: 20px;">#${index + 1}</span>
-                        <span style="font-weight: bold; ${player.isMe ? 'color: var(--accent)' : ''}">${player.name}</span>
-                    </div>
-                    <div style="font-weight: bold; color: var(--gold);">${player.score} побед</div>
-                `;
-                list.appendChild(div);
-            });
-            
-            // Барабан
-            list.innerHTML += `<h4 style="margin:15px 0 5px;">🎰 Барабан</h4>`;
-            let slotsList = [...globalLeaderboard.slots, { name: myName, score: mySlots, isMe: true }];
-            slotsList.sort((a, b) => b.score - a.score);
-            slotsList.slice(0, 5).forEach((player, index) => {
-                const div = document.createElement('div');
-                div.className = `task-card ${player.isMe ? 'done' : ''}`;
-                div.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="font-weight: bold; font-size: 14px; color: ${index < 3 ? 'var(--gold)' : '#888'}; width: 20px;">#${index + 1}</span>
-                        <span style="font-weight: bold; ${player.isMe ? 'color: var(--accent)' : ''}">${player.name}</span>
-                    </div>
-                    <div style="font-weight: bold; color: var(--gold);">${player.score} побед</div>
+                    <div style="font-weight: bold; color: var(--gold);">${player.score} ${scoreLabel}</div>
                 `;
                 list.appendChild(div);
             });
@@ -1186,7 +1182,27 @@
             if (!playerData.ownedFrames.includes('vip')) playerData.ownedFrames.push('vip');
             playerData.activeFrame = 'vip';
             applyActiveFrame(); savePlayerData(); renderShop(); renderFrameSelector();
-            showModalMessage("🎉 VIP активирован!", "Теперь у вас есть VIP-рамка и +50% к наградам!");
+            updateVIPBonusUI();
+            showModalMessage("🎉 VIP активирован!", "Теперь у вас есть VIP-рамка, +50% к наградам, ежедневный бонус и скидка 10%!");
+        }
+
+        function updateVIPBonusUI() {
+            const box = document.getElementById('vipBonusBox');
+            if (!box) return;
+            if (playerData.isVIP) {
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+
+        function claimVIPBonus() {
+            const today = new Date().toDateString();
+            if (playerData.lastVIPBonus === today) return showModalMessage("VIP", "Вы уже получили бонус сегодня!");
+            playerData.lastVIPBonus = today;
+            updateBalance(playerData.balance + 100);
+            savePlayerData();
+            showModalMessage("🎁 VIP-бонус!", "+100 Bramiki начислено!");
         }
 
         // ==========================================
@@ -1707,7 +1723,9 @@
                 document.getElementById('profileId').innerText = user.id;
                 if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
                 if (!playerData.playerName) playerData.playerName = user.first_name || "Игрок";
-                document.getElementById('refLink').innerText = `https://t.me/${tg.initDataUnsafe.bot_username}?start=ref_${user.id}`;
+                document.getElementById('refLink').innerText = `https://t.me/Memacikis_bot?start=ref_${user.id}`;
+            } else {
+                document.getElementById('refLink').innerText = `https://t.me/Memacikis_bot?start=ref_123`;
             }
         }
 
