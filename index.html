@@ -24,7 +24,6 @@
         .header-right { display: flex; align-items: center; gap: 10px; }
         .balance { background: var(--card-bg); padding: 8px 12px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); display: flex; align-items: center; gap: 5px; transition: border-color 0.2s, color 0.2s; font-size: 14px; }
 
-        /* Меню (7 кнопок) */
         .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; background: var(--card-bg); padding: 8px 5px; border-top: 1px solid rgba(255,255,255,0.05); z-index: 1000; height: var(--nav-height); box-sizing: border-box; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
         .nav::-webkit-scrollbar { display: none; }
         .nav button { background: none; border: none; color: #8e8e93; font-size: 10px; font-weight: bold; padding: 8px 5px; cursor: pointer; border-radius: 12px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 0 auto; min-width: 60px; }
@@ -41,7 +40,6 @@
         .btn-back { background: #333; margin-top: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
         .input-field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #444; background: var(--card-bg); color: white; margin-bottom: 10px; box-sizing: border-box; font-size: 16px; }
 
-        /* Кликер */
         .clicker-btn { width: 120px; height: 120px; border-radius: 20px; background: radial-gradient(circle, #ffd700, #ff8c00); border: 4px solid #fff; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 0 20px rgba(255,215,0,0.5); transition: 0.1s; display: flex; align-items: center; justify-content: center; margin: 10px auto; }
         .clicker-btn:active { transform: scale(0.95); }
         .upgrade-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; font-size: 12px; }
@@ -49,12 +47,10 @@
         .upgrade-btn { background: var(--accent); color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: bold; }
         .upgrade-btn:disabled { background: #444; cursor: default; }
 
-        /* Питомец */
         .pet-container { font-size: 60px; margin: 10px 0; transition: 0.3s; }
         .progress-bar { width: 100%; height: 12px; background: #333; border-radius: 6px; margin: 10px 0; overflow: hidden; }
         .progress-fill { height: 100%; background: var(--success); transition: width 0.3s; }
 
-        /* Задания */
         .tasks-section { width: 100%; max-width: 400px; }
         .task-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; }
         .task-card.done { border-color: var(--success); opacity: 0.7; }
@@ -76,43 +72,73 @@
         .quest-done { border-color: var(--success); opacity: 0.7; }
         .streak-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; border: 1px solid #333; }
 
-        /* Магазин */
         .shop-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; width: 100%; max-width: 400px; }
         .shop-card { background: var(--card-bg); padding: 10px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; width: 90px; border: 1px solid #333; }
         .frame-preview { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 6px; border: 2px solid #fff; }
         .btn-buy { background: var(--accent); color: white; border: none; padding: 6px; border-radius: 6px; font-size: 11px; cursor: pointer; width: 100%; margin-top: 4px; font-weight: bold; }
         .btn-buy.owned { background: var(--success); cursor: default; }
 
-        /* Крафт */
-        .craft-container { display: flex; flex-direction: column; align-items: center; gap: 15px; width: 100%; max-width: 400px; margin-top: 15px; }
-        .craft-slots { display: flex; gap: 10px; justify-content: center; }
-        .craft-slot { width: 60px; height: 60px; border-radius: 50%; border: 2px dashed #666; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #666; }
-        .craft-slot.filled { border-style: solid; border-color: var(--gold); color: var(--gold); }
-        .craft-btn { background: var(--accent); color: white; border: none; padding: 12px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; }
-        .craft-btn:disabled { background: #444; cursor: default; }
+        .games-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; max-width: 400px; margin-top: 10px; }
+        .game-btn { background: linear-gradient(135deg, #2b2b36, #1c1c24); padding: 15px 8px; border-radius: 14px; border: 1px solid #444; font-size: 14px; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .game-btn:active { transform: scale(0.95); border-color: var(--accent); }
 
-        /* Гача */
-        .info-btn { position: absolute; top: 10px; right: 10px; background: var(--card-bg); border: 1px solid #444; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; font-weight: bold; font-size: 16px; }
-        .info-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 2000; }
-        .info-content { background: var(--card-bg); padding: 20px; border-radius: 16px; max-width: 90%; max-height: 80%; overflow-y: auto; color: #fff; }
-        .info-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #333; font-size: 12px; }
+        .game2048-board { display: grid; grid-template-columns: repeat(4, 60px); grid-template-rows: repeat(4, 60px); gap: 5px; background: #2b2b36; padding: 5px; border-radius: 10px; }
+        .cell2048 { display: flex; align-items: center; justify-content: center; background: #1c1c24; border-radius: 8px; font-weight: bold; font-size: 20px; color: #fff; transition: all 0.2s ease; }
+        .cell2048[data-val="2"] { background: #eee4da; color: #776e65; }
+        .cell2048[data-val="4"] { background: #ede0c8; color: #776e65; }
+        .cell2048[data-val="8"] { background: #f2b179; color: #fff; }
+        .cell2048[data-val="16"] { background: #f59563; color: #fff; }
+        .cell2048[data-val="32"] { background: #f67c5f; color: #fff; }
+        .cell2048[data-val="64"] { background: #f65e3b; color: #fff; }
+        .cell2048[data-val="128"] { background: #edcf72; color: #fff; font-size: 16px; }
+        .cell2048[data-val="256"] { background: #edcc61; color: #fff; font-size: 16px; }
+        .cell2048[data-val="512"] { background: #edc850; color: #fff; font-size: 16px; }
+        .cell2048[data-val="1024"] { background: #edc53f; color: #fff; font-size: 14px; }
+        .cell2048[data-val="2048"] { background: #edc22e; color: #fff; font-size: 14px; }
 
-        /* Колесо */
+        .minesweeper-board { display: grid; grid-template-columns: repeat(8, 30px); grid-template-rows: repeat(8, 30px); gap: 2px; background: #2b2b36; padding: 5px; border-radius: 10px; }
+        .ms-cell { display: flex; align-items: center; justify-content: center; background: #3a3a4a; border-radius: 4px; font-weight: bold; font-size: 14px; color: #fff; cursor: pointer; }
+        .ms-cell.revealed { background: #1c1c24; cursor: default; }
+        .ms-cell.mine { background: #ff3b30; }
+        .ms-cell.flag { background: #ff9f0a; }
+
+        .tetris-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .tetris-header { font-size: 16px; font-weight: bold; margin-bottom: 8px; color: var(--gold); }
+        .tetris-board { display: grid; grid-template-columns: repeat(10, 20px); grid-template-rows: repeat(20, 20px); gap: 1px; background: #1a1a24; border: 2px solid #444; border-radius: 6px; }
+        .tetris-cell { width: 20px; height: 20px; background: #2a2a35; border-radius: 2px; }
+        .tetris-cell.active { box-shadow: inset 0 0 5px rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.2); }
+
+        .memory-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; width: 100%; max-width: 320px; margin: 0 auto; }
+        .memory-card { background: linear-gradient(135deg, #2b2b36, #1c1c24); border-radius: 8px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; border: 1px solid #333; transition: transform 0.3s, background 0.3s; }
+        .memory-card.flipped { background: var(--accent); transform: rotateY(180deg); }
+        .memory-card.matched { background: var(--success); opacity: 0.6; pointer-events: none; }
+
+        .slots-container { display: flex; gap: 10px; margin: 10px 0; }
+        .slot-reel { width: 65px; height: 90px; background: linear-gradient(180deg, #2b2b36 0%, #0f0f13 100%); border: 2px solid var(--gold); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+        .slots-result { height: 25px; font-size: 16px; font-weight: bold; color: var(--gold); margin-bottom: 8px; text-align: center; }
+        .bet-controls { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .bet-input { background: var(--card-bg); color: white; border: 1px solid #444; padding: 8px; border-radius: 8px; width: 70px; text-align: center; font-size: 14px; }
+
         .wheel-container { position: relative; width: 260px; height: 260px; margin: 10px 0; border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
         .wheel { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--gold); position: relative; overflow: hidden; transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
         .pointer { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 26px solid var(--gold); z-index: 10; }
         #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; height: 40px; }
 
-        /* Модалка */
-        .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(5px); }
-        .modal-content { background: var(--card-bg); padding: 20px; border-radius: 16px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; position: relative; }
+        /* Кастомная модалка */
+        .custom-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(5px); }
+        .custom-modal-content { background: var(--card-bg); padding: 20px; border-radius: 16px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; position: relative; }
+        .custom-modal-close { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 20px; color: #888; }
 
-        /* Анимации */
+        /* Инфо-модалка */
+        .info-btn { position: absolute; top: 10px; right: 10px; background: var(--card-bg); border: 1px solid #444; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; font-weight: bold; font-size: 16px; }
+        .info-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+        .info-content { background: var(--card-bg); padding: 20px; border-radius: 16px; max-width: 90%; max-height: 80%; overflow-y: auto; color: #fff; }
+        .info-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #333; font-size: 12px; }
+
         @keyframes balancePulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
         .balance.pulse { animation: balancePulse 0.5s ease-out; }
         @keyframes frameGlow { 0% { box-shadow: 0 0 15px rgba(108, 92, 231, 0.5); } 50% { box-shadow: 0 0 25px rgba(255, 159, 10, 0.7); } 100% { box-shadow: 0 0 15px rgba(108, 92, 231, 0.5); } }
 
-        /* Профиль */
         .profile-card { background: linear-gradient(180deg, #2b2b36 0%, #1c1c24 100%); border-radius: 18px; padding: 20px; width: 100%; max-width: 400px; text-align: center; box-shadow: var(--shadow); margin-top: 12px; border: 1px solid rgba(255,255,255,0.05); }
         .profile-avatar-big { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 10px; border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 40px; overflow: hidden; background: #333; animation: frameGlow 3s ease-in-out infinite; }
         .profile-avatar-big img { width: 100%; height: 100%; object-fit: cover; }
@@ -145,13 +171,12 @@
         </div>
     </div>
 
-    <!-- МЕНЮ (7 кнопок) -->
+    <!-- МЕНЮ -->
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)"><i>🎰</i>Гача</button>
         <button onclick="showTab('gamesMenu', this)"><i>🎮</i>Игры</button>
         <button onclick="showTab('tasksMenu', this)"><i>📋</i>Задания</button>
         <button onclick="showTab('petTab', this)"><i>🐾</i>Питомец</button>
-        <button onclick="showTab('craftTab', this)"><i>🛠</i>Крафт</button>
         <button onclick="showTab('tournamentsMenu', this)"><i>🏆</i>Рейтинг</button>
         <button onclick="showTab('shop', this)"><i>🛒</i>Магазин</button>
     </div>
@@ -217,24 +242,6 @@
         <button class="btn-main btn-small" onclick="evolvePet()" style="background:var(--accent);">Эволюция (200 💎)</button>
     </div>
 
-    <!-- КРАФТ -->
-    <div id="craftTab" class="content hidden">
-        <h3 style="margin:0;">Крафт</h3>
-        <p style="font-size:14px; color:#aaa;">Создай эксклюзивную рамку из 3 обычных!</p>
-        <div class="craft-container">
-            <div class="craft-slots" id="craftSlots">
-                <div class="craft-slot" id="slot1">+</div>
-                <div class="craft-slot" id="slot2">+</div>
-                <div class="craft-slot" id="slot3">+</div>
-            </div>
-            <p style="font-size:12px; color:#888;">Выбрано: <span id="selectedCount">0</span>/3 | Стоимость: 300 💎</p>
-            <button class="btn-main" id="craftBtn" onclick="craftSelected()" disabled>Скрафтить</button>
-            <button class="btn-main btn-small" onclick="resetCraft()" style="background:#333; margin-top:10px;">Сбросить выбор</button>
-        </div>
-        <h4 style="margin-top:20px;">Доступные рамки для крафта</h4>
-        <div class="shop-grid" id="craftFramesGrid"></div>
-    </div>
-
     <!-- РЕЙТИНГ -->
     <div id="tournamentsMenu" class="content hidden">
         <h3 style="margin:0;">Рейтинг</h3>
@@ -256,6 +263,9 @@
             <h4 style="margin: 15px 0 5px;">💎 VIP-статус</h4>
             <p style="font-size:11px; color:#888; margin-bottom:6px;">+50% к наградам (100 000 💎)</p>
             <button class="btn-main" onclick="buyVIP()" style="background:var(--gold); color:black;">Купить VIP</button>
+            
+            <h4 style="margin: 15px 0 5px;">🛠 Крафт</h4>
+            <button class="btn-main" onclick="openCraftModal()">Открыть крафт</button>
         </div>
         <h4 style="margin: 15px 0 5px;">🛒 Купить рамки</h4>
         <div class="shop-grid" id="shopGrid"></div>
@@ -292,17 +302,13 @@
         </div>
     </div>
 
-    <!-- МОДАЛКА -->
-    <div id="gameOverModal" class="modal hidden" style="display: none;">
-        <div class="modal-content">
-            <div style="position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 20px; color: #888;" onclick="closeModal()">✕</div>
-            <h2 id="modalTitle" style="color: var(--gold);">Результат</h2>
-            <p id="modalScore" style="font-size: 18px;">Ваш счет: 0</p>
-            <p id="modalReward" style="color: var(--success); font-weight: bold; font-size: 24px; display: flex; justify-content: center; align-items: center; gap: 5px;">
-                Выигрыш: <span id="modalRewardText">0</span> 
-                <video class="video-icon-lg" autoplay loop muted playsinline><source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4"></video>
-            </p>
-            <button class="btn-main" onclick="closeModal()">ОК</button>
+    <!-- КАСТОМНАЯ МОДАЛКА -->
+    <div id="customModal" class="custom-modal hidden" style="display:none;">
+        <div class="custom-modal-content">
+            <span class="custom-modal-close" onclick="closeCustomModal()">✕</span>
+            <h2 id="customModalTitle" style="color: var(--gold);">Уведомление</h2>
+            <p id="customModalText" style="font-size: 16px;"></p>
+            <button class="btn-main" onclick="closeCustomModal()">ОК</button>
         </div>
     </div>
 
@@ -314,6 +320,27 @@
                 <span style="cursor:pointer; font-size:20px;" onclick="closeInfoModal()">✕</span>
             </div>
             <div id="infoList"></div>
+        </div>
+    </div>
+
+    <!-- КРАФТ МОДАЛКА -->
+    <div id="craftModal" class="custom-modal hidden" style="display:none;">
+        <div class="custom-modal-content" style="max-width: 90%;">
+            <span class="custom-modal-close" onclick="closeCraftModal()">✕</span>
+            <h3 style="margin:0; color:var(--gold);">Крафт рамки</h3>
+            <p style="font-size:12px; color:#888;">Выберите 3 обычные рамки</p>
+            <div class="craft-container" style="gap:10px;">
+                <div class="craft-slots" id="craftSlots" style="gap:8px;">
+                    <div class="craft-slot" id="slot1" style="width:50px;height:50px;">+</div>
+                    <div class="craft-slot" id="slot2" style="width:50px;height:50px;">+</div>
+                    <div class="craft-slot" id="slot3" style="width:50px;height:50px;">+</div>
+                </div>
+                <p style="font-size:12px; color:#888;">Выбрано: <span id="selectedCount">0</span>/3 | Стоимость: 300 💎</p>
+                <button class="btn-main" id="craftBtn" onclick="craftSelected()" disabled>Скрафтить</button>
+                <button class="btn-main btn-small" onclick="resetCraft()" style="background:#333;">Сбросить</button>
+            </div>
+            <h4 style="margin-top:15px;">Ваши рамки</h4>
+            <div class="shop-grid" id="craftFramesGrid" style="max-height:200px; overflow-y:auto;"></div>
         </div>
     </div>
 
@@ -360,6 +387,23 @@
         let lastBalance = 100;
         let lastFreeSpinTime = 0;
         let craftSelection = [];
+
+        // ==========================================
+        // КАСТОМНАЯ МОДАЛКА (вместо alert)
+        // ==========================================
+        function showModalMessage(title, text) {
+            const modal = document.getElementById('customModal');
+            document.getElementById('customModalTitle').innerText = title;
+            document.getElementById('customModalText').innerText = text;
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex';
+        }
+
+        function closeCustomModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+            modal.style.display = 'none';
+        }
 
         // ==========================================
         // ЗАГРУЗКА/СОХРАНЕНИЕ
@@ -468,8 +512,9 @@
             const container = document.getElementById('frameSelector');
             if (!container) return;
             container.innerHTML = '';
-            frames.forEach(f => {
-                const isOwned = playerData.ownedFrames.includes(f.id);
+            const allFrames = [...frames, ...craftFrames];
+            allFrames.forEach(f => {
+                const isOwned = playerData.ownedFrames.includes(f.id) || playerData.craftedFrames.includes(f.id);
                 if (!isOwned) return;
                 const div = document.createElement('div');
                 div.className = `frame-option ${playerData.activeFrame === f.id ? 'active' : ''}`;
@@ -491,10 +536,10 @@
             { id: "f5", price: 1200, style: "box-shadow: 0 0 20px 8px #00ff00;", name: "Матрица 🟢" },
             { id: "f6", price: 1800, style: "box-shadow: 0 0 20px 8px #ff0000;", name: "Демон 👹" },
             { id: "f7", price: 3000, style: "box-shadow: 0 0 25px 10px #ffffff;", name: "Ангел 😇" },
-            { id: "f8", price: 10000, style: "box-shadow: 0 0 30px 15px #9400d3;", name: "Космос 🌌" }
+            { id: "f8", price: 10000, style: "box-shadow: 0 0 30px 15px #9400d3;", name: "Космос 🌌" },
+            { id: "vip", price: 0, style: "box-shadow: 0 0 20px 8px #ffd700, 0 0 40px 15px #ff9f0a;", name: "VIP Gold ⭐" }
         ];
 
-        // Эксклюзивные рамки для крафта
         const craftFrames = [
             { id: "c1", style: "box-shadow: 0 0 15px 5px #ffd700, 0 0 30px 15px #ff4500;", name: "Корона 👑" },
             { id: "c2", style: "box-shadow: 0 0 15px 5px #ff0000, 0 0 30px 15px #ff4500;", name: "Дракон 🐉" },
@@ -507,7 +552,7 @@
             if (!grid) return;
             grid.innerHTML = '';
             frames.forEach(f => {
-                const isOwned = playerData.ownedFrames.includes(f.id);
+                const isOwned = playerData.ownedFrames.includes(f.id) || playerData.craftedFrames.includes(f.id);
                 const isActive = playerData.activeFrame === f.id;
                 const discountedPrice = Math.floor(f.price * (1 - playerData.discount / 100));
                 const div = document.createElement('div');
@@ -516,7 +561,7 @@
                     <div class="frame-preview" style="${f.style}">👤</div>
                     <div style="font-size:11px; font-weight: bold; margin-top: 4px;">${f.name}</div>
                     <button class="btn-buy ${isOwned ? 'owned' : ''}" onclick="buyFrame('${f.id}', ${discountedPrice})">
-                        ${isOwned ? (isActive ? 'Надето' : 'Надеть') : `Купить ${discountedPrice}`}
+                        ${isOwned ? (isActive ? 'Надето' : 'Надеть') : (f.id === 'vip' ? 'VIP' : `Купить ${discountedPrice}`)}
                     </button>
                 `;
                 grid.appendChild(div);
@@ -525,6 +570,15 @@
         }
 
         function buyFrame(id, price) {
+            if (id === 'vip') {
+                if (playerData.isVIP) {
+                    if (playerData.activeFrame === 'vip') return showModalMessage("VIP", "Рамка уже надета!");
+                    playerData.activeFrame = 'vip';
+                    savePlayerData(); applyActiveFrame(); renderShop();
+                    return;
+                }
+                return showModalMessage("VIP", "Сначала купите VIP-статус!");
+            }
             if (playerData.ownedFrames.includes(id)) {
                 playerData.activeFrame = id;
                 savePlayerData(); applyActiveFrame(); renderShop();
@@ -535,20 +589,24 @@
                 playerData.ownedFrames.push(id);
                 playerData.activeFrame = id;
                 savePlayerData(); applyActiveFrame(); renderShop();
-            } else { alert("Мало Bramiki!"); }
+            } else { showModalMessage("Мало Bramiki", "Недостаточно средств для покупки!"); }
         }
 
         function applyActiveFrame() {
             const avatar = document.getElementById('avatarBox');
             const profileAvatar = document.getElementById('profileAvatar');
-            let activeFrame = frames.find(f => f.id === playerData.activeFrame) || craftFrames.find(f => f.id === playerData.activeFrame);
+            const allFrames = [...frames, ...craftFrames];
+            const activeFrame = allFrames.find(f => f.id === playerData.activeFrame);
+            
             avatar.style.boxShadow = 'none';
             avatar.style.borderColor = 'var(--accent)';
             profileAvatar.style.boxShadow = 'none';
             profileAvatar.style.borderColor = 'var(--accent)';
-            if (playerData.isVIP) {
-                avatar.style.boxShadow = '0 0 20px 8px #ffd700';
-                profileAvatar.style.boxShadow = '0 0 30px 12px #ffd700';
+            
+            if (playerData.isVIP && !activeFrame) {
+                const vipFrame = frames.find(f => f.id === 'vip');
+                avatar.style.boxShadow = vipFrame.style.replace('box-shadow:', '').trim();
+                profileAvatar.style.boxShadow = vipFrame.style.replace('box-shadow:', '').trim();
             } else if (activeFrame) {
                 avatar.style.boxShadow = activeFrame.style.replace('box-shadow:', '').trim();
                 profileAvatar.style.boxShadow = activeFrame.style.replace('box-shadow:', '').trim();
@@ -561,10 +619,26 @@
         // ==========================================
         // КРАФТ
         // ==========================================
+        function openCraftModal() {
+            document.getElementById('craftModal').classList.remove('hidden');
+            document.getElementById('craftModal').style.display = 'flex';
+            renderCraftFrames();
+            updateCraftUI();
+        }
+
+        function closeCraftModal() {
+            document.getElementById('craftModal').classList.add('hidden');
+            document.getElementById('craftModal').style.display = 'none';
+        }
+
         function renderCraftFrames() {
             const grid = document.getElementById('craftFramesGrid');
             if (!grid) return;
             grid.innerHTML = '';
+            if (playerData.ownedFrames.length < 3) {
+                grid.innerHTML = '<p style="text-align:center; color:#888;">Нужно хотя бы 3 рамки</p>';
+                return;
+            }
             playerData.ownedFrames.forEach((frameId, index) => {
                 const f = frames.find(fr => fr.id === frameId);
                 if (!f) return;
@@ -587,7 +661,7 @@
             if (craftSelection.includes(index)) {
                 craftSelection = craftSelection.filter(i => i !== index);
             } else {
-                if (craftSelection.length >= 3) return alert("Можно выбрать только 3 рамки!");
+                if (craftSelection.length >= 3) return showModalMessage("Ошибка", "Можно выбрать только 3 рамки!");
                 craftSelection.push(index);
             }
             updateCraftUI();
@@ -624,18 +698,16 @@
         }
 
         function craftSelected() {
-            if (craftSelection.length !== 3) return alert("Выберите 3 рамки!");
-            if (playerData.balance < 300) return alert("Нужно 300 Bramiki!");
+            if (craftSelection.length !== 3) return showModalMessage("Ошибка", "Выберите 3 рамки!");
+            if (playerData.balance < 300) return showModalMessage("Мало Bramiki", "Нужно 300 Bramiki!");
             
             updateBalance(playerData.balance - 300);
             
-            // Удаляем выбранные рамки
             const indicesToRemove = [...craftSelection].sort((a, b) => b - a);
             indicesToRemove.forEach(i => {
                 playerData.ownedFrames.splice(i, 1);
             });
             
-            // Выдаём случайную эксклюзивную рамку
             const randomCraft = craftFrames[Math.floor(Math.random() * craftFrames.length)];
             if (!playerData.craftedFrames) playerData.craftedFrames = [];
             playerData.craftedFrames.push(randomCraft.id);
@@ -648,8 +720,8 @@
             updateCraftUI();
             renderShop();
             renderFrameSelector();
-            
-            alert(`🎉 Вы скрафтили эксклюзивную рамку "${randomCraft.name}"!`);
+            closeCraftModal();
+            showModalMessage("🎉 Успех!", `Вы скрафтили эксклюзивную рамку "${randomCraft.name}"!`);
         }
 
         function resetCraft() {
@@ -745,6 +817,7 @@
             playerData.tasks[task.id] = { progress: task.progress, claimed: true };
             updateBalance(playerData.balance + reward);
             savePlayerData(); renderTasks();
+            showModalMessage("🎉 Награда!", `+${reward} Bramiki`);
         }
 
         // ==========================================
@@ -795,6 +868,7 @@
             playerData.claimedAchievements.push(id);
             updateBalance(playerData.balance + reward);
             savePlayerData(); renderAchievements();
+            showModalMessage("🏆 Достижение!", `+${reward} Bramiki`);
         }
 
         // ==========================================
@@ -824,7 +898,8 @@
 
         function claimQuest(id, reward) {
             updateBalance(playerData.balance + reward);
-            alert("Квест выполнен! +" + reward);
+            showModalMessage("📜 Квест выполнен!", `+${reward} Bramiki`);
+            renderQuests();
         }
 
         // ==========================================
@@ -864,14 +939,16 @@
         function claimDailyStreak() {
             const reward = (playerData.dailyStreak || 0) * 10;
             updateBalance(playerData.balance + reward);
-            alert(`🎉 +${reward} Bramiki за серию входов!`);
+            showModalMessage("📅 Серия входов!", `+${reward} Bramiki`);
+            renderStreaks();
         }
 
         function claimWinStreak() {
-            if ((playerData.winStreak || 0) < 3) return alert("Нужно 3 победы подряд!");
+            if ((playerData.winStreak || 0) < 3) return showModalMessage("Ошибка", "Нужно 3 победы подряд!");
             const reward = (playerData.winStreak || 0) * 20;
             updateBalance(playerData.balance + reward);
-            alert(`🎉 +${reward} Bramiki за винстрик!`);
+            showModalMessage("🏆 Винстрик!", `+${reward} Bramiki`);
+            renderStreaks();
         }
 
         // ==========================================
@@ -936,7 +1013,7 @@
         }
 
         function buyUpgrade(id, price) {
-            if (playerData.balance < price) return alert("Мало Bramiki!");
+            if (playerData.balance < price) return showModalMessage("Мало Bramiki", "Недостаточно средств!");
             updateBalance(playerData.balance - price);
             const up = UPGRADES.find(u => u.id === id);
             if (up) up.effect();
@@ -972,8 +1049,8 @@
         }
 
         function feedPet() {
-            if (playerData.balance < 20) return alert("Нужно 20 Bramiki!");
-            if (playerData.petLevel >= 30) return alert("Максимальный уровень!");
+            if (playerData.balance < 20) return showModalMessage("Мало Bramiki", "Нужно 20 Bramiki!");
+            if (playerData.petLevel >= 30) return showModalMessage("Питомец", "Максимальный уровень!");
             updateBalance(playerData.balance - 20);
             playerData.petMood = Math.min(100, playerData.petMood + 20);
             playerData.petProgress = Math.min(100, (playerData.petProgress || 0) + 10);
@@ -981,41 +1058,89 @@
         }
 
         function evolvePet() {
-            if (playerData.balance < 200) return alert("Нужно 200 Bramiki!");
-            if (playerData.petLevel >= 30) return alert("Максимум!");
-            if ((playerData.petProgress || 0) < 100) return alert("Питомец не готов к эволюции! Прогресс: " + (playerData.petProgress || 0) + "/100");
+            if (playerData.balance < 200) return showModalMessage("Мало Bramiki", "Нужно 200 Bramiki!");
+            if (playerData.petLevel >= 30) return showModalMessage("Питомец", "Максимум!");
+            if ((playerData.petProgress || 0) < 100) return showModalMessage("Питомец", "Питомец не готов к эволюции! Прогресс: " + (playerData.petProgress || 0) + "/100");
             updateBalance(playerData.balance - 200);
             playerData.petLevel++; playerData.petMood = 100; playerData.petProgress = 0;
             updatePetUI(); savePlayerData();
+            showModalMessage("🎉 Эволюция!", `Питомец достиг ${playerData.petLevel} уровня!`);
         }
 
         // ==========================================
-        // РЕЙТИНГ
+        // РЕЙТИНГ (ВСЕ ИГРЫ, РЕАЛЬНЫЕ ИМЕНА)
         // ==========================================
-        let globalLeaderboard = [
-            { name: "MemeLord", score: 15000 },
-            { name: "BramikiKing", score: 12000 },
-            { name: "TrollMaster", score: 9500 },
-            { name: "Обычный Игрок", score: 3000 }
-        ];
+        let globalLeaderboard = {
+            tetris: [
+                { name: "MemeLord", score: 15000 }, { name: "BramikiKing", score: 12000 },
+                { name: "TrollMaster", score: 9500 }, { name: "Обычный Игрок", score: 3000 }
+            ],
+            memory: [
+                { name: "MemoryKing", score: 100 }, { name: "Brainiac", score: 90 },
+                { name: "FastFingers", score: 80 }
+            ],
+            slots: [
+                { name: "LuckyBoy", score: 500 }, { name: "JackpotHunter", score: 400 }
+            ]
+        };
 
         function renderLeaderboard() {
             const list = document.getElementById('leaderboardList');
             if (!list) return;
             list.innerHTML = '';
+            
             let myName = playerData.playerName || tg.initDataUnsafe?.user?.first_name || "Вы";
-            let myRecord = playerData.stats.tetrisRecord || 0;
-            let fullList = [...globalLeaderboard, { name: myName, score: myRecord, isMe: true }];
-            fullList.sort((a, b) => b.score - a.score);
-            fullList.slice(0, 10).forEach((player, index) => {
+            let myTetris = playerData.stats.tetrisRecord || 0;
+            let myMemory = playerData.stats.memoryWins || 0;
+            let mySlots = playerData.stats.slotsWins || 0;
+            
+            // Тетрис
+            list.innerHTML += `<h4 style="margin:10px 0 5px;">🧩 Тетрис</h4>`;
+            let tetrisList = [...globalLeaderboard.tetris, { name: myName, score: myTetris, isMe: true }];
+            tetrisList.sort((a, b) => b.score - a.score);
+            tetrisList.slice(0, 5).forEach((player, index) => {
                 const div = document.createElement('div');
                 div.className = `task-card ${player.isMe ? 'done' : ''}`;
                 div.innerHTML = `
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="font-weight: bold; font-size: 16px; color: ${index < 3 ? 'var(--gold)' : '#888'}; width: 20px;">#${index + 1}</span>
+                        <span style="font-weight: bold; font-size: 14px; color: ${index < 3 ? 'var(--gold)' : '#888'}; width: 20px;">#${index + 1}</span>
                         <span style="font-weight: bold; ${player.isMe ? 'color: var(--accent)' : ''}">${player.name}</span>
                     </div>
                     <div style="font-weight: bold; color: var(--gold);">${player.score} очков</div>
+                `;
+                list.appendChild(div);
+            });
+            
+            // Мемори
+            list.innerHTML += `<h4 style="margin:15px 0 5px;">🧠 Мемори</h4>`;
+            let memoryList = [...globalLeaderboard.memory, { name: myName, score: myMemory, isMe: true }];
+            memoryList.sort((a, b) => b.score - a.score);
+            memoryList.slice(0, 5).forEach((player, index) => {
+                const div = document.createElement('div');
+                div.className = `task-card ${player.isMe ? 'done' : ''}`;
+                div.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-weight: bold; font-size: 14px; color: ${index < 3 ? 'var(--gold)' : '#888'}; width: 20px;">#${index + 1}</span>
+                        <span style="font-weight: bold; ${player.isMe ? 'color: var(--accent)' : ''}">${player.name}</span>
+                    </div>
+                    <div style="font-weight: bold; color: var(--gold);">${player.score} побед</div>
+                `;
+                list.appendChild(div);
+            });
+            
+            // Барабан
+            list.innerHTML += `<h4 style="margin:15px 0 5px;">🎰 Барабан</h4>`;
+            let slotsList = [...globalLeaderboard.slots, { name: myName, score: mySlots, isMe: true }];
+            slotsList.sort((a, b) => b.score - a.score);
+            slotsList.slice(0, 5).forEach((player, index) => {
+                const div = document.createElement('div');
+                div.className = `task-card ${player.isMe ? 'done' : ''}`;
+                div.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-weight: bold; font-size: 14px; color: ${index < 3 ? 'var(--gold)' : '#888'}; width: 20px;">#${index + 1}</span>
+                        <span style="font-weight: bold; ${player.isMe ? 'color: var(--accent)' : ''}">${player.name}</span>
+                    </div>
+                    <div style="font-weight: bold; color: var(--gold);">${player.score} побед</div>
                 `;
                 list.appendChild(div);
             });
@@ -1024,47 +1149,55 @@
         function startDuel() {
             showTab('quizGame', document.querySelectorAll('.nav button')[1]);
             startMemory();
-            alert("⚔️ ДУЭЛЬ НАЧАЛАСЬ!\nПротивник: Бот\nСобери пары быстрее!");
+            showModalMessage("⚔️ Дуэль", "Противник: Бот\nСобери пары быстрее!");
         }
 
         // ==========================================
         // ПРОМОКОДЫ
         // ==========================================
         function activatePromo() {
-            const code = document.getElementById('promoInput').value.trim().toUpperCase();
-            if (!code) return;
+            const input = document.getElementById('promoInput');
+            const code = input.value.trim().toUpperCase();
+            if (!code) return showModalMessage("Ошибка", "Введите промокод!");
+            
             if (code === 'WELCOME') {
-                if (playerData.achievements.includes('promo_welcome')) return alert("Уже активирован!");
+                if (playerData.achievements.includes('promo_welcome')) return showModalMessage("Ошибка", "Промокод уже активирован!");
                 updateBalance(playerData.balance + 100);
                 playerData.achievements.push('promo_welcome');
-                savePlayerData(); alert("🎉 +100 Bramiki!");
+                savePlayerData();
+                showModalMessage("🎉 Успех!", "Промокод WELCOME активирован! +100 Bramiki");
             } else if (code === 'MEMES') {
-                if (playerData.achievements.includes('promo_memes')) return alert("Уже активирован!");
+                if (playerData.achievements.includes('promo_memes')) return showModalMessage("Ошибка", "Промокод уже активирован!");
                 updateBalance(playerData.balance + 50);
                 playerData.achievements.push('promo_memes');
-                savePlayerData(); alert("🎉 +50 Bramiki!");
-            } else { alert("❌ Неверный промокод!"); }
-            document.getElementById('promoInput').value = '';
+                savePlayerData();
+                showModalMessage("🎉 Успех!", "Промокод MEMES активирован! +50 Bramiki");
+            } else {
+                showModalMessage("Ошибка", "Неверный промокод!");
+            }
+            input.value = '';
         }
 
         function buyVIP() {
-            if (playerData.isVIP) return alert("У вас уже есть VIP!");
-            if (playerData.balance < 100000) return alert("Нужно 100 000 Bramiki!");
+            if (playerData.isVIP) return showModalMessage("VIP", "У вас уже есть VIP!");
+            if (playerData.balance < 100000) return showModalMessage("Мало Bramiki", "Нужно 100 000 Bramiki!");
             updateBalance(playerData.balance - 100000);
             playerData.isVIP = true;
-            applyActiveFrame(); savePlayerData();
-            alert("🎉 VIP активирован! +50% к наградам и золотая рамка.");
+            if (!playerData.ownedFrames.includes('vip')) playerData.ownedFrames.push('vip');
+            playerData.activeFrame = 'vip';
+            applyActiveFrame(); savePlayerData(); renderShop(); renderFrameSelector();
+            showModalMessage("🎉 VIP активирован!", "Теперь у вас есть VIP-рамка и +50% к наградам!");
         }
 
         // ==========================================
-        // ДОНАТЫ (ввод суммы)
+        // ДОНАТЫ
         // ==========================================
         function donate() {
             const input = document.getElementById('donateAmount');
             const amount = parseFloat(input.value);
-            if (isNaN(amount) || amount <= 0) return alert("Введите корректную сумму!");
+            if (isNaN(amount) || amount <= 0) return showModalMessage("Ошибка", "Введите корректную сумму!");
             updateBalance(playerData.balance + amount);
-            alert(`🎉 Спасибо за поддержку! +${amount} Bramiki.`);
+            showModalMessage("🎉 Спасибо!", `Вы поддержали проект на ${amount} Bramiki!`);
             input.value = '';
         }
 
@@ -1156,7 +1289,7 @@
             if (isSpinning) return;
             
             const now = Date.now();
-            const cooldown = 24 * 60 * 60 * 1000; // 1 день
+            const cooldown = 24 * 60 * 60 * 1000;
             const freeSpinAvailable = !playerData.freeSpinUsed && (now - lastFreeSpinTime >= cooldown);
             
             if (freeSpinAvailable) {
@@ -1164,7 +1297,7 @@
                 lastFreeSpinTime = now;
                 playerData.freeSpinLastTime = now;
             } else {
-                if (playerData.balance < 5) return alert("Мало Bramiki!");
+                if (playerData.balance < 5) return showModalMessage("Мало Bramiki", "Недостаточно средств для спина!");
                 updateBalance(playerData.balance - 5);
                 trackSpend(5);
             }
@@ -1284,7 +1417,7 @@
                 playerData.gameHistory.push({ game: "Тетрис", score: score });
                 if (playerData.gameHistory.length > 20) playerData.gameHistory.shift();
                 savePlayerData(); updateProfileStats(); renderAchievements(); renderLeaderboard(); renderHistory();
-                showModal("Игра окончена!", score, reward);
+                showModalMessage("Игра окончена!", `Ваш счет: ${score} очков. Выигрыш: +${reward} Bramiki`);
             }
         }
         function collision() {
@@ -1352,7 +1485,7 @@
         }
         function flipCard(card) {
             if (lockBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
-            if (memoryAttempts <= 0) return alert("Попытки закончились!");
+            if (memoryAttempts <= 0) return showModalMessage("Мемори", "Попытки закончились!");
             card.classList.add('flipped'); card.innerText = card.dataset.emoji;
             if (!firstCard) { firstCard = card; return; }
             secondCard = card; lockBoard = true;
@@ -1360,13 +1493,13 @@
                 firstCard.classList.add('matched'); secondCard.classList.add('matched');
                 matchedPairs++; resetBoard();
                 if (matchedPairs === 15) {
-                    alert("🎉 Вы нашли все пары! +5 Bramiki");
                     updateBalance(playerData.balance + 5);
                     playerData.stats.gamesPlayed++; playerData.stats.memoryWins++;
                     playerData.winStreak = (playerData.winStreak || 0) + 1;
                     progressTask('games'); progressTask('memory_win');
                     playerData.gameHistory.push({ game: "Мемори", score: "Победа" });
                     savePlayerData(); updateProfileStats(); renderAchievements(); renderHistory();
+                    showModalMessage("🎉 Победа!", "+5 Bramiki за прохождение Мемори!");
                 }
             } else {
                 memoryAttempts--; document.getElementById('memoryAttempts').innerText = memoryAttempts;
@@ -1398,8 +1531,8 @@
         function spinSlots() {
             if (isSlotsSpinning) return;
             let bet = parseInt(document.getElementById('betAmount').value);
-            if (isNaN(bet) || bet <= 0) return alert("Введите ставку!");
-            if (playerData.balance < bet) return alert("Мало Bramiki!");
+            if (isNaN(bet) || bet <= 0) return showModalMessage("Ошибка", "Введите ставку!");
+            if (playerData.balance < bet) return showModalMessage("Мало Bramiki", "Недостаточно средств!");
             isSlotsSpinning = true; updateBalance(playerData.balance - bet); trackSpend(bet);
             document.getElementById('spinSlotsBtn').disabled = true; document.getElementById('slotsResult').innerText = "";
             const reels = [document.getElementById('reel0'), document.getElementById('reel1'), document.getElementById('reel2')];
@@ -1490,10 +1623,11 @@
             let has2048 = false;
             for(let r=0; r<4; r++) for(let c=0; c<4; c++) if(board2048[r][c] === 2048) has2048 = true;
             if(has2048) {
-                alert("Вы победили! +20 Bramiki");
                 updateBalance(playerData.balance + 20); playerData.stats.gamesPlayed++;
                 playerData.gameHistory.push({ game: "2048", score: score2048 });
-                savePlayerData(); updateProfileStats(); renderHistory(); start2048();
+                savePlayerData(); updateProfileStats(); renderHistory();
+                showModalMessage("🎉 Победа!", "+20 Bramiki за 2048!");
+                start2048();
             }
         }
 
@@ -1536,7 +1670,7 @@
             minesweeperRevealed[r][c] = true;
             if(minesweeperBoard[r][c] === -1) {
                 renderMinesweeper();
-                setTimeout(() => { alert("💥 БУМ! Вы проиграли."); startMinesweeper(); }, 100);
+                setTimeout(() => { showModalMessage("💥 БУМ!", "Вы проиграли."); startMinesweeper(); }, 100);
                 return;
             }
             if(minesweeperBoard[r][c] === 0) {
@@ -1551,11 +1685,12 @@
             let revealedCount = 0;
             for(let r=0; r<8; r++) for(let c=0; c<8; c++) if(minesweeperRevealed[r][c]) revealedCount++;
             if(revealedCount === 64 - minesCount) {
-                alert("🎉 Вы победили! +15 Bramiki");
                 updateBalance(playerData.balance + 15); playerData.stats.gamesPlayed++;
                 playerData.winStreak = (playerData.winStreak || 0) + 1;
                 playerData.gameHistory.push({ game: "Сапёр", score: "Победа" });
-                savePlayerData(); updateProfileStats(); renderHistory(); startMinesweeper();
+                savePlayerData(); updateProfileStats(); renderHistory();
+                showModalMessage("🎉 Победа!", "+15 Bramiki за Сапёр!");
+                startMinesweeper();
             }
         }
 
@@ -1581,7 +1716,7 @@
             const text = "🤖 Добро пожаловать в BrosMemos!\n\n👥 Позови друга — пусть смеемся вместе с тобой!\n\n👇 Жми сюда:\n" + link;
             const shareUrl = `https://t.me/share/url?url=&text=${encodeURIComponent(text)}`;
             if (tg.openTelegramLink) tg.openTelegramLink(shareUrl);
-            else alert("Ошибка пересылки");
+            else showModalMessage("Ошибка", "Пересылка недоступна");
         }
 
         function showTab(id, btn) {
@@ -1596,19 +1731,6 @@
             if (id === 'clickerGame') initClickerUI();
             if (id === 'petTab') updatePetUI();
             if (id === 'craftTab') { renderCraftFrames(); updateCraftUI(); }
-        }
-
-        function showModal(title, score, reward) {
-            document.getElementById('modalTitle').innerText = title;
-            document.getElementById('modalScore').innerText = `Ваш счет: ${score}`;
-            document.getElementById('modalRewardText').innerText = reward;
-            const modal = document.getElementById('gameOverModal');
-            modal.classList.remove('hidden'); modal.style.display = 'flex';
-        }
-
-        function closeModal() { 
-            const modal = document.getElementById('gameOverModal');
-            modal.classList.add('hidden'); modal.style.display = 'none';
         }
 
         // Автоклик и магнит
