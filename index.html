@@ -124,12 +124,10 @@
         .pointer { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 26px solid var(--gold); z-index: 10; }
         #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; height: 40px; }
 
-        /* Кастомная модалка */
         .custom-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(5px); }
         .custom-modal-content { background: var(--card-bg); padding: 20px; border-radius: 16px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; position: relative; }
         .custom-modal-close { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 20px; color: #888; }
 
-        /* Инфо-модалка */
         .info-btn { position: absolute; top: 10px; right: 10px; background: var(--card-bg); border: 1px solid #444; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; font-weight: bold; font-size: 16px; }
         .info-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 2000; }
         .info-content { background: var(--card-bg); padding: 20px; border-radius: 16px; max-width: 90%; max-height: 80%; overflow-y: auto; color: #fff; }
@@ -210,6 +208,69 @@
             <div class="game-btn" onclick="startMinesweeper()">💣 Сапёр</div>
             <div class="game-btn" onclick="showTab('clickerGame', this)">👆 Кликер</div>
         </div>
+    </div>
+
+    <!-- ТЕТРИС -->
+    <div id="tetrisGame" class="content hidden">
+        <div class="tetris-wrapper">
+            <div class="tetris-header">Счет: <span id="tetrisScore">0</span></div>
+            <div class="tetris-board" id="tetrisBoard"></div>
+            <div class="controls">
+                <button class="control-btn" onclick="moveTetris(-1)">◀</button>
+                <button class="control-btn" onclick="rotateTetris()">🔄</button>
+                <button class="control-btn" onclick="moveTetris(1)">▶</button>
+                <button class="control-btn" onclick="dropTetris()">▼</button>
+            </div>
+            <button class="btn-main btn-back" onclick="stopTetris(); showTab('gamesMenu', this)">Назад</button>
+        </div>
+    </div>
+
+    <!-- МЕМОРИ -->
+    <div id="quizGame" class="content hidden">
+        <h3 style="margin-top:0;">Найди пару</h3>
+        <div class="memory-stats">Попытки: <span id="memoryAttempts">25</span></div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', this)">Назад</button>
+    </div>
+
+    <!-- БАРАБАН -->
+    <div id="slotsGame" class="content hidden">
+        <h3 style="margin-top:0;">Барабан</h3>
+        <p style="font-size:14px; color:#aaa; margin-top:0;">Собери 3 одинаковых!</p>
+        <div class="slots-container">
+            <div class="slot-reel" id="reel0">❓</div>
+            <div class="slot-reel" id="reel1">❓</div>
+            <div class="slot-reel" id="reel2">❓</div>
+        </div>
+        <div class="slots-result" id="slotsResult"></div>
+        <div class="bet-controls">
+            <span>Ставка:</span>
+            <input type="number" id="betAmount" class="bet-input" value="10" min="1" step="1">
+        </div>
+        <button class="btn-main" onclick="spinSlots()" id="spinSlotsBtn">Крутить</button>
+        <button class="btn-main btn-back" onclick="showTab('gamesMenu', this)">Назад</button>
+    </div>
+
+    <!-- 2048 -->
+    <div id="game2048" class="content hidden">
+        <h3 style="margin:0;">2048</h3>
+        <div class="tetris-header">Счет: <span id="score2048">0</span></div>
+        <div class="game2048-board" id="board2048"></div>
+        <div class="controls">
+            <button class="control-btn" onclick="move2048('left')">◀</button>
+            <button class="control-btn" onclick="move2048('up')">▲</button>
+            <button class="control-btn" onclick="move2048('down')">▼</button>
+            <button class="control-btn" onclick="move2048('right')">▶</button>
+        </div>
+        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', this)">Назад</button>
+    </div>
+
+    <!-- САПЁР -->
+    <div id="minesweeperGame" class="content hidden">
+        <h3 style="margin:0;">Сапёр</h3>
+        <div class="tetris-header">Мин: <span id="minesLeft">10</span></div>
+        <div class="minesweeper-board" id="minesweeperBoard"></div>
+        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', this)">Назад</button>
     </div>
 
     <!-- КЛИКЕР -->
@@ -1084,7 +1145,7 @@
         }
 
         // ==========================================
-        // РЕЙТИНГ (МЕНЮ С ВЫБОРОМ ИГРЫ)
+        // РЕЙТИНГ
         // ==========================================
         let globalLeaderboard = {
             tetris: [
