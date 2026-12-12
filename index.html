@@ -172,7 +172,6 @@
         </div>
     </div>
 
-    <!-- МЕНЮ -->
     <div class="nav">
         <button class="active" onclick="showTab('gacha', this)"><i>🎰</i>Гача</button>
         <button onclick="showTab('gamesMenu', this)"><i>🎮</i>Игры</button>
@@ -420,9 +419,6 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // ==========================================
-        // ДАННЫЕ
-        // ==========================================
         let playerData = {
             balance: 100,
             stats: { gamesPlayed: 0, tetrisRecord: 0, slotsWins: 0, memoryWins: 0, gachaSpins: 0 },
@@ -462,9 +458,6 @@
         let craftSelection = [];
         let currentRatingGame = 'tetris';
 
-        // ==========================================
-        // КАСТОМНАЯ МОДАЛКА
-        // ==========================================
         function showModalMessage(title, text) {
             const modal = document.getElementById('customModal');
             document.getElementById('customModalTitle').innerText = title;
@@ -479,9 +472,6 @@
             modal.style.display = 'none';
         }
 
-        // ==========================================
-        // ЗАГРУЗКА/СОХРАНЕНИЕ
-        // ==========================================
         function loadPlayerData() {
             if (!tg.CloudStorage) { updateBalanceUI(); return; }
             tg.CloudStorage.getItem('player_data', (err, dataStr) => {
@@ -526,9 +516,6 @@
             if (tg.CloudStorage) tg.CloudStorage.setItem('player_data', JSON.stringify(playerData));
         }
 
-        // ==========================================
-        // БАЛАНС
-        // ==========================================
         function updateBalanceUI() { 
             const display = document.getElementById('balanceDisplay');
             const profile = document.getElementById('profileBalance');
@@ -551,9 +538,6 @@
             savePlayerData();
         }
 
-        // ==========================================
-        // ПРОФИЛЬ
-        // ==========================================
         function updateProfileStats() {
             document.getElementById('statGames').innerText = playerData.stats.gamesPlayed;
             document.getElementById('statTetris').innerText = playerData.stats.tetrisRecord;
@@ -600,9 +584,6 @@
             });
         }
 
-        // ==========================================
-        // РАМКИ
-        // ==========================================
         const frames = [
             { id: "f1", price: 200, style: "box-shadow: 0 0 15px 5px #ff4500;", name: "Огонь 🔥" },
             { id: "f2", price: 300, style: "box-shadow: 0 0 15px 5px #00ffff;", name: "Лед ❄️" },
@@ -691,9 +672,6 @@
             }
         }
 
-        // ==========================================
-        // КРАФТ
-        // ==========================================
         function openCraftModal() {
             document.getElementById('craftModal').classList.remove('hidden');
             document.getElementById('craftModal').style.display = 'flex';
@@ -807,9 +785,6 @@
             updateCraftUI();
         }
 
-        // ==========================================
-        // ЗАДАНИЯ
-        // ==========================================
         const TASK_POOL = [
             { id: "play_3_games", title: "Сыграй в 3 мини-игры", target: 3, reward: 25, type: "games" },
             { id: "play_5_games", title: "Сыграй в 5 мини-игр", target: 5, reward: 40, type: "games" },
@@ -897,9 +872,6 @@
             showModalMessage("🎉 Награда!", `+${reward} Bramiki`);
         }
 
-        // ==========================================
-        // ДОСТИЖЕНИЯ
-        // ==========================================
         const ACHIEVEMENTS = [
             { id: "first_game", icon: "🎮", title: "Первая игра", desc: "Сыграйте в любую мини-игру", check: (s) => s.gamesPlayed >= 1, reward: 50 },
             { id: "tetris_500", icon: "🧩", title: "Тетрис-новичок", desc: "Наберите 500 очков в Тетрисе", check: (s) => s.tetrisRecord >= 500, reward: 100 },
@@ -948,9 +920,6 @@
             showModalMessage("🏆 Достижение!", `+${reward} Bramiki`);
         }
 
-        // ==========================================
-        // КВЕСТЫ
-        // ==========================================
         const QUESTS = [
             { id: "q1", title: "Новичок", desc: "Сыграй в 1 игру", check: (s) => s.gamesPlayed >= 1, reward: 50 },
             { id: "q2", title: "Тетрис-фанат", desc: "Набери 1000 в Тетрисе", check: (s) => s.tetrisRecord >= 1000, reward: 150 },
@@ -979,9 +948,6 @@
             renderQuests();
         }
 
-        // ==========================================
-        // СЕРИИ
-        // ==========================================
         function checkDailyVisit() {
             const today = new Date().toDateString();
             if (playerData.lastDailyVisit !== today) {
@@ -1028,9 +994,6 @@
             renderStreaks();
         }
 
-        // ==========================================
-        // КЛИКЕР
-        // ==========================================
         const UPGRADES = [
             { id: "click_2x", title: "Уровень клика x2", price: 2000, value: 2, effect: () => { playerData.clickLevel = 2; playerData.clickValue = 0.001 * 2; }, desc: "x2 к клику" },
             { id: "click_3x", title: "Уровень клика x3", price: 6000, value: 3, effect: () => { playerData.clickLevel = 3; playerData.clickValue = 0.001 * 3; }, desc: "x3 к клику" },
@@ -1100,9 +1063,6 @@
             initClickerUI();
         }
 
-        // ==========================================
-        // ПИТОМЕЦ
-        // ==========================================
         function updatePetUI() {
             const container = document.getElementById('petContainer');
             if (!container) return;
@@ -1144,9 +1104,6 @@
             showModalMessage("🎉 Эволюция!", `Питомец достиг ${playerData.petLevel} уровня!`);
         }
 
-        // ==========================================
-        // РЕЙТИНГ
-        // ==========================================
         let globalLeaderboard = {
             tetris: [
                 { name: "MemeLord", score: 15000 }, { name: "BramikiKing", score: 12000 },
@@ -1209,9 +1166,6 @@
             showModalMessage("⚔️ Дуэль", "Противник: Бот\nСобери пары быстрее!");
         }
 
-        // ==========================================
-        // ПРОМОКОДЫ
-        // ==========================================
         function activatePromo() {
             const input = document.getElementById('promoInput');
             const code = input.value.trim().toUpperCase();
@@ -1266,9 +1220,6 @@
             showModalMessage("🎁 VIP-бонус!", "+100 Bramiki начислено!");
         }
 
-        // ==========================================
-        // ДОНАТЫ
-        // ==========================================
         function donate() {
             const input = document.getElementById('donateAmount');
             const amount = parseFloat(input.value);
@@ -1278,9 +1229,7 @@
             input.value = '';
         }
 
-        // ==========================================
         // ГАЧА
-        // ==========================================
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 1 },
             { name: "Скучный", color: "#a9a9a9", chance: 15.00, reward: 2 },
@@ -1459,10 +1408,7 @@
             modal.style.display = 'none';
         }
 
-        // ==========================================
         // ИГРЫ
-        // ==========================================
-        // ТЕТРИС
         const COLS = 10, ROWS = 20;
         let board = [], currentPiece = null, gameInterval = null, score = 0, tetrisActive = false;
 
@@ -1546,7 +1492,6 @@
         function rotateTetris() { if (!currentPiece || !tetrisActive) return; const old = currentPiece.shape; currentPiece.shape = old[0].map((_, i) => old.map(row => row[i]).reverse()); if (collision()) currentPiece.shape = old; drawBoard(); gameLoop(); }
         function dropTetris() { if (!currentPiece || !tetrisActive) return; while (!collision()) currentPiece.y++; currentPiece.y--; gameLoop(); }
 
-        // МЕМОРИ
         const emojis = ["🐶", "🐱", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🐔", "🐧", "🐦"];
         let memoryCards = [], firstCard = null, secondCard = null, lockBoard = false, matchedPairs = 0, memoryAttempts = 25;
 
@@ -1588,7 +1533,6 @@
         }
         function resetBoard() { [firstCard, secondCard, lockBoard] = [null, null, false]; }
 
-        // БАРАБАН
         const slotSymbols = [
             { icon: "🍒", multiplier: 0.25, chance: 40 }, { icon: "🍋", multiplier: 0.5, chance: 30 },
             { icon: "🔔", multiplier: 1.0, chance: 20 }, { icon: "💎", multiplier: 2.0, chance: 9 }, { icon: "7️⃣", multiplier: 5.0, chance: 1 }
@@ -1641,7 +1585,6 @@
             spinNextReel();
         }
 
-        // 2048
         let board2048 = [], score2048 = 0;
         function start2048() {
             board2048 = Array(4).fill().map(() => Array(4).fill(0)); score2048 = 0;
@@ -1708,7 +1651,6 @@
             }
         }
 
-        // САПЁР
         let minesweeperBoard = [], minesweeperRevealed = [], minesCount = 10;
         function startMinesweeper() {
             minesweeperBoard = Array(8).fill().map(() => Array(8).fill(0));
@@ -1771,9 +1713,6 @@
             }
         }
 
-        // ==========================================
-        // НАВИГАЦИЯ
-        // ==========================================
         function initProfile() {
             const user = tg.initDataUnsafe?.user;
             if (user) {
@@ -1812,7 +1751,6 @@
             if (id === 'craftTab') { renderCraftFrames(); updateCraftUI(); }
         }
 
-        // Автоклик и магнит
         setInterval(() => {
             if (playerData.autoLevel > 0) {
                 playerData.balance += 0.001 * playerData.autoLevel;
