@@ -15,6 +15,7 @@
         .video-icon { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; vertical-align: middle; }
         .video-icon-lg { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; vertical-align: middle; }
         
+        /* Шапка */
         .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: var(--card-bg); border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; }
         .user-info { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 5px; border-radius: 10px; transition: 0.2s; }
         .user-info:active { background: rgba(255,255,255,0.1); }
@@ -22,24 +23,28 @@
         .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .user-name { font-weight: bold; font-size: 14px; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .header-right { display: flex; align-items: center; gap: 10px; }
-        .balance { background: var(--card-bg); padding: 8px 12px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); display: flex; align-items: center; gap: 5px; transition: border-color 0.2s, color 0.2s; font-size: 14px; }
+        .balance { background: var(--card-bg); padding: 8px 12px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); display: flex; align-items: center; gap: 5px; font-size: 14px; }
 
+        /* Меню */
         .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; background: var(--card-bg); padding: 8px 5px; border-top: 1px solid rgba(255,255,255,0.05); z-index: 1000; height: var(--nav-height); box-sizing: border-box; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
         .nav::-webkit-scrollbar { display: none; }
         .nav button { background: none; border: none; color: #8e8e93; font-size: 10px; font-weight: bold; padding: 8px 5px; cursor: pointer; border-radius: 12px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 0 auto; min-width: 60px; }
         .nav button.active { color: white; background: var(--accent); box-shadow: 0 4px 10px rgba(108, 92, 231, 0.4); }
         .nav button i { font-size: 22px; font-style: normal; }
 
-        .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 15px 15px 30px; overflow-y: auto; transition: opacity 0.3s ease; opacity: 1; }
+        .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 15px 15px 30px; overflow-y: auto; transition: opacity 0.3s ease; opacity: 1; position: relative; }
         .content.hidden { display: none !important; }
 
-        .card { background: linear-gradient(180deg, #2b2b36 0%, #1c1c24 100%); border-radius: 20px; padding: 20px; width: 100%; max-width: 400px; text-align: center; box-shadow: var(--shadow); margin-top: 15px; border: 1px solid rgba(255,255,255,0.05); }
         .btn-main { padding: 15px; border-radius: 12px; background: linear-gradient(135deg, #6c5ce7, #5a4bcf); color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.2s; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); }
         .btn-main:active { transform: scale(0.96); box-shadow: inset 0 5px 15px rgba(0,0,0,0.6); }
         .btn-small { padding: 10px 15px; font-size: 14px; width: auto; display: inline-block; margin: 5px; }
-        .btn-back { background: #333; margin-top: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
         .input-field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #444; background: var(--card-bg); color: white; margin-bottom: 10px; box-sizing: border-box; font-size: 16px; }
 
+        /* Кнопка Назад (Верхний левый угол) */
+        .btn-back-arrow { position: absolute; top: 10px; left: 10px; background: rgba(28, 28, 36, 0.8); color: #fff; border: 1px solid #444; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; z-index: 10; transition: 0.2s; }
+        .btn-back-arrow:active { background: var(--accent); transform: scale(0.9); }
+
+        /* Кликер (Квадратный) */
         .clicker-btn { width: 120px; height: 120px; border-radius: 20px; background: radial-gradient(circle, #ffd700, #ff8c00); border: 4px solid #fff; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 0 20px rgba(255,215,0,0.5); transition: 0.1s; display: flex; align-items: center; justify-content: center; margin: 10px auto; }
         .clicker-btn:active { transform: scale(0.95); }
         .upgrade-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; font-size: 12px; }
@@ -47,10 +52,12 @@
         .upgrade-btn { background: var(--accent); color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: bold; }
         .upgrade-btn:disabled { background: #444; cursor: default; }
 
+        /* Питомец */
         .pet-container { font-size: 60px; margin: 10px 0; transition: 0.3s; }
         .progress-bar { width: 100%; height: 12px; background: #333; border-radius: 6px; margin: 10px 0; overflow: hidden; }
         .progress-fill { height: 100%; background: var(--success); transition: width 0.3s; }
 
+        /* Задания */
         .tasks-section { width: 100%; max-width: 400px; }
         .task-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; }
         .task-card.done { border-color: var(--success); opacity: 0.7; }
@@ -72,12 +79,14 @@
         .quest-done { border-color: var(--success); opacity: 0.7; }
         .streak-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; border: 1px solid #333; }
 
+        /* Магазин */
         .shop-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; width: 100%; max-width: 400px; }
         .shop-card { background: var(--card-bg); padding: 10px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; width: 90px; border: 1px solid #333; }
         .frame-preview { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 6px; border: 2px solid #fff; }
         .btn-buy { background: var(--accent); color: white; border: none; padding: 6px; border-radius: 6px; font-size: 11px; cursor: pointer; width: 100%; margin-top: 4px; font-weight: bold; }
         .btn-buy.owned { background: var(--success); cursor: default; }
 
+        /* Игры */
         .games-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; max-width: 400px; margin-top: 10px; }
         .game-btn { background: linear-gradient(135deg, #2b2b36, #1c1c24); padding: 15px 8px; border-radius: 14px; border: 1px solid #444; font-size: 14px; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
         .game-btn:active { transform: scale(0.95); border-color: var(--accent); }
@@ -129,6 +138,7 @@
         .pointer { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 26px solid var(--gold); z-index: 10; }
         #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; height: 40px; }
 
+        /* Модалка */
         .custom-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(5px); }
         .custom-modal-content { background: var(--card-bg); padding: 20px; border-radius: 16px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; position: relative; }
         .custom-modal-close { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 20px; color: #888; }
@@ -138,8 +148,6 @@
         .info-content { background: var(--card-bg); padding: 20px; border-radius: 16px; max-width: 90%; max-height: 80%; overflow-y: auto; color: #fff; }
         .info-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #333; font-size: 12px; }
 
-        @keyframes balancePulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-        .balance.pulse { animation: balancePulse 0.5s ease-out; }
         @keyframes frameGlow { 0% { box-shadow: 0 0 15px rgba(108, 92, 231, 0.5); } 50% { box-shadow: 0 0 25px rgba(255, 159, 10, 0.7); } 100% { box-shadow: 0 0 15px rgba(108, 92, 231, 0.5); } }
 
         .profile-card { background: linear-gradient(180deg, #2b2b36 0%, #1c1c24 100%); border-radius: 18px; padding: 20px; width: 100%; max-width: 400px; text-align: center; box-shadow: var(--shadow); margin-top: 12px; border: 1px solid rgba(255,255,255,0.05); }
@@ -216,6 +224,7 @@
 
     <!-- ТЕТРИС -->
     <div id="tetrisGame" class="content hidden">
+        <button class="btn-back-arrow" onclick="stopTetris(); showTab('gamesMenu', this)">←</button>
         <div class="tetris-wrapper">
             <div class="tetris-header">Счет: <span id="tetrisScore">0</span></div>
             <div class="tetris-board" id="tetrisBoard"></div>
@@ -225,20 +234,20 @@
                 <button class="control-btn" onclick="moveTetris(1)">▶</button>
                 <button class="control-btn" onclick="dropTetris()">▼</button>
             </div>
-            <button class="btn-main btn-back" onclick="stopTetris(); showTab('gamesMenu', this)">Назад</button>
         </div>
     </div>
 
     <!-- МЕМОРИ -->
     <div id="quizGame" class="content hidden">
+        <button class="btn-back-arrow" onclick="showTab('gamesMenu', this)">←</button>
         <h3 style="margin-top:0;">Найди пару</h3>
         <div class="memory-stats">Попытки: <span id="memoryAttempts">25</span></div>
         <div class="memory-grid" id="memoryGrid"></div>
-        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', this)">Назад</button>
     </div>
 
     <!-- БАРАБАН -->
     <div id="slotsGame" class="content hidden">
+        <button class="btn-back-arrow" onclick="showTab('gamesMenu', this)">←</button>
         <h3 style="margin-top:0;">Барабан</h3>
         <p style="font-size:14px; color:#aaa; margin-top:0;">Собери 3 одинаковых!</p>
         <div class="slots-container">
@@ -252,11 +261,11 @@
             <input type="number" id="betAmount" class="bet-input" value="10" min="1" step="1">
         </div>
         <button class="btn-main" onclick="spinSlots()" id="spinSlotsBtn">Крутить</button>
-        <button class="btn-main btn-back" onclick="showTab('gamesMenu', this)">Назад</button>
     </div>
 
     <!-- 2048 -->
     <div id="game2048" class="content hidden">
+        <button class="btn-back-arrow" onclick="showTab('gamesMenu', this)">←</button>
         <h3 style="margin:0;">2048</h3>
         <div class="tetris-header">Счет: <span id="score2048">0</span></div>
         <div class="game2048-board" id="board2048"></div>
@@ -266,23 +275,22 @@
             <button class="control-btn" onclick="move2048('down')">▼</button>
             <button class="control-btn" onclick="move2048('right')">▶</button>
         </div>
-        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', this)">Назад</button>
     </div>
 
     <!-- САПЁР -->
     <div id="minesweeperGame" class="content hidden">
+        <button class="btn-back-arrow" onclick="showTab('gamesMenu', this)">←</button>
         <h3 style="margin:0;">Сапёр</h3>
         <div class="tetris-header">Мин: <span id="minesLeft">10</span></div>
         <div class="minesweeper-board" id="minesweeperBoard"></div>
-        <button class="btn-main btn-back" style="margin-top:20px;" onclick="showTab('gamesMenu', this)">Назад</button>
     </div>
 
     <!-- КЛИКЕР -->
     <div id="clickerGame" class="content hidden">
+        <button class="btn-back-arrow" onclick="showTab('gamesMenu', this)">←</button>
         <h3 style="margin:0;">Кликер</h3>
         <div class="clicker-btn" onclick="doClick()">+0.001</div>
         <p style="font-size:13px;">Кликов: <span id="clickCount">0</span> | Доход: <span id="clickValue">0.001</span> | Авто: <span id="autoIncome">0</span>/с</p>
-        <button class="btn-main btn-small" onclick="showTab('gamesMenu', this)" style="margin-bottom:10px; background:#333;">Назад</button>
         <h4>Улучшения</h4>
         <div id="upgradesList" style="width:100%; max-width:350px;"></div>
     </div>
@@ -374,7 +382,7 @@
         </div>
     </div>
 
-    <!-- КАСТОМНАЯ МОДАЛКА -->
+    <!-- МОДАЛКИ -->
     <div id="customModal" class="custom-modal hidden" style="display:none;">
         <div class="custom-modal-content">
             <span class="custom-modal-close" onclick="closeCustomModal()">✕</span>
@@ -384,7 +392,6 @@
         </div>
     </div>
 
-    <!-- ИНФО-МОДАЛКА -->
     <div id="infoModal" class="info-modal hidden" style="display: none;">
         <div class="info-content">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -395,12 +402,11 @@
         </div>
     </div>
 
-    <!-- КРАФТ МОДАЛКА -->
     <div id="craftModal" class="custom-modal hidden" style="display:none;">
         <div class="custom-modal-content" style="max-width: 90%;">
             <span class="custom-modal-close" onclick="closeCraftModal()">✕</span>
             <h3 style="margin:0; color:var(--gold);">Крафт рамки</h3>
-            <p style="font-size:12px; color:#888;">Выберите 3 обычные рамки</p>
+            <p style="font-size:12px; color:#888;">Выберите 3 обычные рамки (шанс успеха 50/50)</p>
             <div class="craft-container" style="gap:10px;">
                 <div class="craft-slots" id="craftSlots" style="gap:8px;">
                     <div class="craft-slot" id="slot1" style="width:50px;height:50px;border:2px dashed #666;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#666;">+</div>
@@ -517,20 +523,13 @@
             if (tg.CloudStorage) tg.CloudStorage.setItem('player_data', JSON.stringify(playerData));
         }
 
+        // Убрали анимацию pulse, теперь просто обновляем цифры
         function updateBalanceUI() { 
             const display = document.getElementById('balanceDisplay');
             const profile = document.getElementById('profileBalance');
             const displayBal = Math.round(playerData.balance * 1000) / 1000;
             display.innerText = displayBal; 
             profile.innerText = displayBal; 
-            if (playerData.balance !== lastBalance) {
-                const balanceBox = document.querySelector('.balance');
-                const profileBox = document.getElementById('profileBalanceBox');
-                balanceBox.classList.remove('pulse'); profileBox.classList.remove('pulse');
-                void balanceBox.offsetWidth; void profileBox.offsetWidth;
-                balanceBox.classList.add('pulse'); profileBox.classList.add('pulse');
-                lastBalance = playerData.balance;
-            }
         }
 
         function updateBalance(newBalance) {
@@ -771,10 +770,16 @@
                 playerData.ownedFrames.splice(i, 1);
             });
             
-            const randomCraft = craftFrames[Math.floor(Math.random() * craftFrames.length)];
-            if (!playerData.craftedFrames) playerData.craftedFrames = [];
-            playerData.craftedFrames.push(randomCraft.id);
-            playerData.activeFrame = randomCraft.id;
+            const success = Math.random() < 0.5; // 50% шанс
+            if (success) {
+                const randomCraft = craftFrames[Math.floor(Math.random() * craftFrames.length)];
+                if (!playerData.craftedFrames) playerData.craftedFrames = [];
+                playerData.craftedFrames.push(randomCraft.id);
+                playerData.activeFrame = randomCraft.id;
+                showModalMessage("🎉 Удача!", `Вы скрафтили эксклюзивную рамку "${randomCraft.name}"!`);
+            } else {
+                showModalMessage("😢 Неудача!", "Крафт не удался, рамки потеряны.");
+            }
             
             craftSelection = [];
             savePlayerData();
@@ -784,7 +789,6 @@
             renderShop();
             renderFrameSelector();
             closeCraftModal();
-            showModalMessage("🎉 Успех!", `Вы скрафтили эксклюзивную рамку "${randomCraft.name}"!`);
         }
 
         function resetCraft() {
@@ -1233,7 +1237,7 @@
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 1 },
             { name: "Скучный", color: "#a9a9a9", chance: 15.00, reward: 2 },
             { name: "Среднячок", color: "#b0c4de", chance: 8.00, reward: 5 },
-            { name: "Смешной", color: "#add8e6", chance: 3.00, reward: 5 },
+            { name: "Смешной", color: "#add8e6", chance: 3.00, reward: 7 }, // Изменили награду и шанс
             { name: "Забавный", color: "#90ee90", chance: 3.00, reward: 10 },
             { name: "Убойный", color: "#ffb6c1", chance: 1.50, reward: 15 },
             { name: "Хайповый", color: "#ffa07a", chance: 1.00, reward: 20 },
