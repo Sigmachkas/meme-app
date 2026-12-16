@@ -127,7 +127,8 @@
         .wheel-container { position: relative; width: 260px; height: 260px; margin: 10px 0; border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
         .wheel { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--gold); position: relative; overflow: hidden; transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
         .pointer { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 26px solid var(--gold); z-index: 10; }
-        #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; height: 40px; }
+        #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; min-height: 40px; }
+        #sparkCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
 
         .custom-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(5px); }
         .custom-modal-content { background: var(--card-bg); padding: 20px; border-radius: 16px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; position: relative; }
@@ -285,7 +286,7 @@
         <div id="upgradesList" style="width:100%; max-width:350px;"></div>
     </div>
 
-    <!-- ЗАДАНИЯ (БЕЗ СЕРИЙ) -->
+    <!-- ЗАДАНИЯ -->
     <div id="tasksMenu" class="content hidden">
         <h3 style="margin:0;">Ежедневные задания</h3>
         <div class="tasks-section" id="tasksList"></div>
@@ -353,7 +354,6 @@
                 <div class="stat-box"><div class="stat-value" id="statGames">0</div><div class="stat-label">Игр сыграно</div></div>
                 <div class="stat-box"><div class="stat-value" id="statTetris">0</div><div class="stat-label">Рекорд Тетрис</div></div>
                 <div class="stat-box"><div class="stat-value" id="statFavorite">-</div><div class="stat-label">Любимая игра</div></div>
-                <!-- Серия заходов -->
                 <div class="stat-box"><div class="stat-value" id="statDailyStreak">0</div><div class="stat-label">Дней подряд</div></div>
             </div>
             
@@ -485,6 +485,9 @@
                         if (!playerData.ownedUpgrades) playerData.ownedUpgrades = [];
                         if (!playerData.craftedFrames) playerData.craftedFrames = [];
                         lastFreeSpinTime = playerData.freeSpinLastTime || 0;
+                        if (playerData.freeSpinUsed && (Date.now() - lastFreeSpinTime >= 24 * 60 * 60 * 1000)) {
+                            playerData.freeSpinUsed = false;
+                        }
                     } catch(e) { console.error(e); }
                 }
                 lastBalance = playerData.balance;
@@ -556,6 +559,25 @@
             }
         }
 
+        const frames = [
+            { id: "f1", price: 200, style: "box-shadow: 0 0 15px 5px #ff4500;", name: "Огонь 🔥" },
+            { id: "f2", price: 300, style: "box-shadow: 0 0 15px 5px #00ffff;", name: "Лед ❄️" },
+            { id: "f3", price: 500, style: "box-shadow: 0 0 15px 5px #ffd700;", name: "Золото 👑" },
+            { id: "f4", price: 800, style: "box-shadow: 0 0 15px 5px #ff00ff;", name: "Неон 🌈" },
+            { id: "f5", price: 1200, style: "box-shadow: 0 0 20px 8px #00ff00;", name: "Матрица 🟢" },
+            { id: "f6", price: 1800, style: "box-shadow: 0 0 20px 8px #ff0000;", name: "Демон 👹" },
+            { id: "f7", price: 3000, style: "box-shadow: 0 0 25px 10px #ffffff;", name: "Ангел 😇" },
+            { id: "f8", price: 10000, style: "box-shadow: 0 0 30px 15px #9400d3;", name: "Космос 🌌" },
+            { id: "vip", price: 0, style: "box-shadow: 0 0 20px 8px #ffd700, 0 0 40px 15px #ff9f0a;", name: "VIP Gold ⭐" }
+        ];
+
+        const craftFrames = [
+            { id: "c1", style: "box-shadow: 0 0 15px 5px #ffd700, 0 0 30px 15px #ff4500;", name: "Корона 👑" },
+            { id: "c2", style: "box-shadow: 0 0 15px 5px #ff0000, 0 0 30px 15px #ff4500;", name: "Дракон 🐉" },
+            { id: "c3", style: "box-shadow: 0 0 15px 5px #00ffff, 0 0 30px 15px #0000ff;", name: "Радуга 🌈" },
+            { id: "c4", style: "box-shadow: 0 0 15px 5px #9400d3, 0 0 30px 15px #4b0082;", name: "Плазма ⚡" }
+        ];
+
         function renderFrameSelector() {
             const container = document.getElementById('frameSelector');
             if (!container) return;
@@ -579,25 +601,6 @@
                 container.appendChild(div);
             });
         }
-
-        const frames = [
-            { id: "f1", price: 200, style: "box-shadow: 0 0 15px 5px #ff4500;", name: "Огонь 🔥" },
-            { id: "f2", price: 300, style: "box-shadow: 0 0 15px 5px #00ffff;", name: "Лед ❄️" },
-            { id: "f3", price: 500, style: "box-shadow: 0 0 15px 5px #ffd700;", name: "Золото 👑" },
-            { id: "f4", price: 800, style: "box-shadow: 0 0 15px 5px #ff00ff;", name: "Неон 🌈" },
-            { id: "f5", price: 1200, style: "box-shadow: 0 0 20px 8px #00ff00;", name: "Матрица 🟢" },
-            { id: "f6", price: 1800, style: "box-shadow: 0 0 20px 8px #ff0000;", name: "Демон 👹" },
-            { id: "f7", price: 3000, style: "box-shadow: 0 0 25px 10px #ffffff;", name: "Ангел 😇" },
-            { id: "f8", price: 10000, style: "box-shadow: 0 0 30px 15px #9400d3;", name: "Космос 🌌" },
-            { id: "vip", price: 0, style: "box-shadow: 0 0 20px 8px #ffd700, 0 0 40px 15px #ff9f0a;", name: "VIP Gold ⭐" }
-        ];
-
-        const craftFrames = [
-            { id: "c1", style: "box-shadow: 0 0 15px 5px #ffd700, 0 0 30px 15px #ff4500;", name: "Корона 👑" },
-            { id: "c2", style: "box-shadow: 0 0 15px 5px #ff0000, 0 0 30px 15px #ff4500;", name: "Дракон 🐉" },
-            { id: "c3", style: "box-shadow: 0 0 15px 5px #00ffff, 0 0 30px 15px #0000ff;", name: "Радуга 🌈" },
-            { id: "c4", style: "box-shadow: 0 0 15px 5px #9400d3, 0 0 30px 15px #4b0082;", name: "Плазма ⚡" }
-        ];
 
         function renderShop() {
             const grid = document.getElementById('shopGrid');
@@ -741,11 +744,7 @@
             document.getElementById('selectedCount').innerText = craftSelection.length;
             const btn = document.getElementById('craftBtn');
             btn.disabled = craftSelection.length !== 3;
-            if (craftSelection.length === 3) {
-                btn.style.opacity = '1';
-            } else {
-                btn.style.opacity = '0.5';
-            }
+            btn.style.opacity = craftSelection.length === 3 ? '1' : '0.5';
         }
 
         function craftSelected() {
@@ -959,14 +958,14 @@
         }
 
         const UPGRADES = [
-            { id: "click_2x", title: "Уровень клика x2", price: 2000, value: 2, effect: () => { playerData.clickLevel = 2; playerData.clickValue = 0.001 * 2; }, desc: "x2 к клику" },
-            { id: "click_3x", title: "Уровень клика x3", price: 6000, value: 3, effect: () => { playerData.clickLevel = 3; playerData.clickValue = 0.001 * 3; }, desc: "x3 к клику" },
-            { id: "click_5x", title: "Уровень клика x5", price: 16000, value: 5, effect: () => { playerData.clickLevel = 5; playerData.clickValue = 0.001 * 5; }, desc: "x5 к клику" },
-            { id: "click_10x", title: "Уровень клика x10", price: 40000, value: 10, effect: () => { playerData.clickLevel = 10; playerData.clickValue = 0.001 * 10; }, desc: "x10 к клику" },
-            { id: "click_15x", title: "Уровень клика x15", price: 100000, value: 15, effect: () => { playerData.clickLevel = 15; playerData.clickValue = 0.001 * 15; }, desc: "x15 к клику" },
-            { id: "click_25x", title: "Уровень клика x25", price: 200000, value: 25, effect: () => { playerData.clickLevel = 25; playerData.clickValue = 0.001 * 25; }, desc: "x25 к клику" },
-            { id: "click_50x", title: "Уровень клика x50", price: 500000, value: 50, effect: () => { playerData.clickLevel = 50; playerData.clickValue = 0.001 * 50; }, desc: "x50 к клику" },
-            { id: "click_100x", title: "Уровень клика x100", price: 1000000, value: 100, effect: () => { playerData.clickLevel = 100; playerData.clickValue = 0.001 * 100; }, desc: "x100 к клику" },
+            { id: "click_2x", title: "Уровень клика x2", price: 2000, effect: () => { playerData.clickLevel = 2; playerData.clickValue = 0.001 * 2; }, desc: "x2 к клику" },
+            { id: "click_3x", title: "Уровень клика x3", price: 6000, effect: () => { playerData.clickLevel = 3; playerData.clickValue = 0.001 * 3; }, desc: "x3 к клику" },
+            { id: "click_5x", title: "Уровень клика x5", price: 16000, effect: () => { playerData.clickLevel = 5; playerData.clickValue = 0.001 * 5; }, desc: "x5 к клику" },
+            { id: "click_10x", title: "Уровень клика x10", price: 40000, effect: () => { playerData.clickLevel = 10; playerData.clickValue = 0.001 * 10; }, desc: "x10 к клику" },
+            { id: "click_15x", title: "Уровень клика x15", price: 100000, effect: () => { playerData.clickLevel = 15; playerData.clickValue = 0.001 * 15; }, desc: "x15 к клику" },
+            { id: "click_25x", title: "Уровень клика x25", price: 200000, effect: () => { playerData.clickLevel = 25; playerData.clickValue = 0.001 * 25; }, desc: "x25 к клику" },
+            { id: "click_50x", title: "Уровень клика x50", price: 500000, effect: () => { playerData.clickLevel = 50; playerData.clickValue = 0.001 * 50; }, desc: "x50 к клику" },
+            { id: "click_100x", title: "Уровень клика x100", price: 1000000, effect: () => { playerData.clickLevel = 100; playerData.clickValue = 0.001 * 100; }, desc: "x100 к клику" },
             { id: "auto_1", title: "Автокликер I", price: 100000, effect: () => { playerData.autoLevel += 1; }, desc: "+0.001/сек" },
             { id: "auto_2", title: "Автокликер II", price: 300000, effect: () => { playerData.autoLevel += 2; }, desc: "+0.002/сек" },
             { id: "magnet_1", title: "Магнит I", price: 20000, effect: () => { playerData.coinMagnetLevel += 1; }, desc: "+0.000001/мин" },
@@ -1168,11 +1167,7 @@
         function updateVIPBonusUI() {
             const box = document.getElementById('vipBonusBox');
             if (!box) return;
-            if (playerData.isVIP) {
-                box.style.display = 'block';
-            } else {
-                box.style.display = 'none';
-            }
+            box.style.display = playerData.isVIP ? 'block' : 'none';
         }
 
         function claimVIPBonus() {
@@ -1184,28 +1179,28 @@
             showModalMessage("🎁 VIP-бонус!", "+100 Bramiki начислено!");
         }
 
-        // ГАЧА (ИСПРАВЛЕНА)
+        // ================= ГАЧА (ПОЛНОСТЬЮ РАБОЧАЯ) =================
         const rarities = [
-            { name: "Мусор", color: "#808080", chance: 65.00, reward: 1 },
-            { name: "Скучный", color: "#a9a9a9", chance: 15.00, reward: 2 },
-            { name: "Среднячок", color: "#b0c4de", chance: 8.00, reward: 5 },
-            { name: "Смешной", color: "#add8e6", chance: 3.00, reward: 7 },
-            { name: "Забавный", color: "#90ee90", chance: 3.00, reward: 10 },
-            { name: "Убойный", color: "#ffb6c1", chance: 1.50, reward: 15 },
-            { name: "Хайповый", color: "#ffa07a", chance: 1.00, reward: 20 },
-            { name: "Кринжовый", color: "#ff69b4", chance: 0.50, reward: 30 },
-            { name: "Инопланетный", color: "#9370db", chance: 0.30, reward: 50 },
-            { name: "Гениальный", color: "#ffd700", chance: 0.20, reward: 70 },
-            { name: "Золотой фонд", color: "#ffcc00", chance: 0.15, reward: 100 },
-            { name: "Проверенный", color: "#ff8c00", chance: 0.10, reward: 150 },
-            { name: "Ламповый", color: "#ffa500", chance: 0.08, reward: 200 },
-            { name: "Хтонический", color: "#8b0000", chance: 0.05, reward: 300 },
-            { name: "Абсурдный", color: "#00ced1", chance: 0.03, reward: 500 },
-            { name: "Высший разум", color: "#ffffff", chance: 0.02, reward: 700 },
-            { name: "Божественный", color: "#fffacd", chance: 0.01, reward: 1000 },
-            { name: "Мемный бог", color: "#ff4500", chance: 0.005, reward: 1500 },
-            { name: "Мастер", color: "#00ff00", chance: 0.001, reward: 3000 },
-            { name: "Легенда", color: "#ff0000", chance: 0.0001, reward: 10000 }
+            { name: "Мусор",          color: "#808080", chance: 65.00,  reward: 1 },
+            { name: "Скучный",        color: "#a9a9a9", chance: 15.00,  reward: 2 },
+            { name: "Среднячок",      color: "#b0c4de", chance: 8.00,   reward: 5 },
+            { name: "Смешной",        color: "#add8e6", chance: 3.00,   reward: 7 },
+            { name: "Забавный",       color: "#90ee90", chance: 3.00,   reward: 10 },
+            { name: "Убойный",        color: "#ffb6c1", chance: 1.50,   reward: 15 },
+            { name: "Хайповый",       color: "#ffa07a", chance: 1.00,   reward: 20 },
+            { name: "Кринжовый",      color: "#ff69b4", chance: 0.50,   reward: 30 },
+            { name: "Инопланетный",   color: "#9370db", chance: 0.30,   reward: 50 },
+            { name: "Гениальный",     color: "#ffd700", chance: 0.20,   reward: 70 },
+            { name: "Золотой фонд",   color: "#ffcc00", chance: 0.15,   reward: 100 },
+            { name: "Проверенный",    color: "#ff8c00", chance: 0.10,   reward: 150 },
+            { name: "Ламповый",       color: "#ffa500", chance: 0.08,   reward: 200 },
+            { name: "Хтонический",    color: "#8b0000", chance: 0.05,   reward: 300 },
+            { name: "Абсурдный",      color: "#00ced1", chance: 0.03,   reward: 500 },
+            { name: "Высший разум",   color: "#ffffff", chance: 0.02,   reward: 700 },
+            { name: "Божественный",   color: "#fffacd", chance: 0.01,   reward: 1000 },
+            { name: "Мемный бог",     color: "#ff4500", chance: 0.005,  reward: 1500 },
+            { name: "Мастер",         color: "#00ff00", chance: 0.001,  reward: 3000 },
+            { name: "Легенда",        color: "#ff0000", chance: 0.0001, reward: 10000 }
         ];
 
         const canvas = document.getElementById('wheelCanvas');
@@ -1217,16 +1212,26 @@
         const radius = canvas.width / 2;
 
         function drawWheel() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (let i = 0; i < numSectors; i++) {
-                ctx.beginPath(); ctx.moveTo(centerX, centerY);
-                ctx.arc(centerX, centerY, radius, i * angleStep, (i + 1) * angleStep);
-                ctx.fillStyle = rarities[i].color; ctx.fill();
-                ctx.strokeStyle = "#222"; ctx.lineWidth = 1; ctx.stroke();
-                ctx.save(); ctx.translate(centerX, centerY);
-                ctx.rotate(i * angleStep + angleStep / 2);
-                ctx.textAlign = "right"; ctx.fillStyle = "#000";
+                const startAngle = i * angleStep;
+                const endAngle = startAngle + angleStep;
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.fillStyle = rarities[i].color;
+                ctx.fill();
+                ctx.strokeStyle = "#222";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(startAngle + angleStep / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#000";
                 ctx.font = "bold 9px Arial";
-                ctx.fillText(rarities[i].name, radius - 8, 3);
+                ctx.fillText(rarities[i].name, radius - 12, 3);
                 ctx.restore();
             }
         }
@@ -1242,22 +1247,38 @@
 
         function spawnSparks() {
             const sparkCanvas = document.getElementById('sparkCanvas');
-            sparkCanvas.width = sparkCanvas.clientWidth; sparkCanvas.height = sparkCanvas.clientHeight;
+            if (!sparkCanvas) return;
+            sparkCanvas.width = sparkCanvas.clientWidth || 260;
+            sparkCanvas.height = sparkCanvas.clientHeight || 260;
             const sctx = sparkCanvas.getContext('2d');
-            const cx = sparkCanvas.width / 2; const cy = sparkCanvas.height / 2;
-            const particles = []; const colors = ['#ff9f0a', '#ffd700', '#fff', '#6c5ce7', '#4cd964'];
-            for (let i = 0; i < 30; i++) {
-                const angle = Math.random() * Math.PI * 2; const speed = 2 + Math.random() * 4;
-                particles.push({ x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, color: colors[Math.floor(Math.random() * colors.length)], size: 1 + Math.random() * 2 });
+            const cx = sparkCanvas.width / 2;
+            const cy = sparkCanvas.height / 2;
+            const particles = [];
+            const colors = ['#ff9f0a', '#ffd700', '#fff', '#6c5ce7', '#4cd964'];
+            for (let i = 0; i < 40; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2 + Math.random() * 5;
+                particles.push({
+                    x: cx, y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: 1 + Math.random() * 3
+                });
             }
             function animate() {
                 sctx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
                 let alive = false;
                 particles.forEach(p => {
                     if (p.life <= 0) return;
-                    alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.02;
-                    sctx.globalAlpha = Math.max(p.life, 0); sctx.fillStyle = p.color;
-                    sctx.beginPath(); sctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); sctx.fill();
+                    alive = true;
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life -= 0.02;
+                    sctx.globalAlpha = Math.max(p.life, 0);
+                    sctx.fillStyle = p.color;
+                    sctx.beginPath();
+                    sctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    sctx.fill();
                 });
                 sctx.globalAlpha = 1;
                 if (alive) requestAnimationFrame(animate);
@@ -1268,60 +1289,72 @@
 
         function spinGacha() {
             if (isSpinning) return;
-            
+
             const now = Date.now();
             const cooldown = 24 * 60 * 60 * 1000;
             const freeSpinAvailable = !playerData.freeSpinUsed && (now - lastFreeSpinTime >= cooldown);
-            
+
             if (freeSpinAvailable) {
                 playerData.freeSpinUsed = true;
                 lastFreeSpinTime = now;
                 playerData.freeSpinLastTime = now;
             } else {
-                if (playerData.balance < 5) return showModalMessage("Мало Bramiki", "Недостаточно средств для спина!");
+                if (playerData.balance < 5) {
+                    showModalMessage("Мало Bramiki", "Недостаточно средств для спина!");
+                    return;
+                }
                 updateBalance(playerData.balance - 5);
                 trackSpend(5);
             }
-            
+
             isSpinning = true;
             document.getElementById('rarityLabel').innerText = "";
-            playerData.stats.gachaSpins++;
+            playerData.stats.gachaSpins = (playerData.stats.gachaSpins || 0) + 1;
             progressTask('gacha');
+            savePlayerData();
+
             const spinBtn = document.getElementById('spinBtn');
-            spinBtn.classList.add('spinning');
+            spinBtn.disabled = true;
 
             const randomNum = Math.random() * 100;
-            let cumulativeChance = 0;
+            let cumulative = 0;
             let selectedIndex = 0;
             for (let i = 0; i < rarities.length; i++) {
-                cumulativeChance += rarities[i].chance;
-                if (randomNum <= cumulativeChance) { selectedIndex = i; break; }
+                cumulative += rarities[i].chance;
+                if (randomNum <= cumulative) { selectedIndex = i; break; }
             }
 
-            const sectorCenterAngle = (selectedIndex * angleStep) + (angleStep / 2);
             const pointerAngle = -Math.PI / 2;
-            const targetAngleMod = normalizeAngle(pointerAngle - sectorCenterAngle);
+            const sectorCenter = selectedIndex * angleStep + angleStep / 2;
+            const targetAngleMod = normalizeAngle(pointerAngle - sectorCenter);
             const currentMod = normalizeAngle(currentRotation);
             let delta = normalizeAngle(targetAngleMod - currentMod);
             delta += Math.PI * 2 * 4;
 
             const targetRotation = currentRotation + delta;
+
+            canvas.style.transition = 'transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
             canvas.style.transform = `rotate(${targetRotation}rad)`;
 
             setTimeout(() => {
-                currentRotation = normalizeAngle(targetRotation);
+                currentRotation = targetAngleMod;
                 canvas.style.transition = 'none';
                 canvas.style.transform = `rotate(${currentRotation}rad)`;
-                setTimeout(() => { canvas.style.transition = 'transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)'; }, 50);
+                setTimeout(() => {
+                    canvas.style.transition = 'transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+                }, 50);
 
                 isSpinning = false;
-                spinBtn.classList.remove('spinning');
+                spinBtn.disabled = false;
+
                 const rarity = rarities[selectedIndex];
                 const label = document.getElementById('rarityLabel');
                 let reward = rarity.reward;
                 if (playerData.isVIP) reward = Math.floor(reward * 1.5);
+
                 updateBalance(playerData.balance + reward);
                 if (reward > 0) spawnSparks();
+
                 label.innerHTML = `🎉 <span style="color:${rarity.color}">${rarity.name}</span> <br><span style="color:var(--gold)">+${reward} <video class="video-icon" autoplay loop muted playsinline style="width:12px;height:12px;"><source src="images/photo_2026-12-06_21-04-39_cropped.mp4" type="video/mp4"></video></span>`;
                 savePlayerData();
                 updateFreeSpinUI();
@@ -1334,7 +1367,6 @@
             const now = Date.now();
             const cooldown = 24 * 60 * 60 * 1000;
             const freeSpinAvailable = !playerData.freeSpinUsed && (now - lastFreeSpinTime >= cooldown);
-            
             if (freeSpinAvailable) {
                 btn.innerHTML = '🎁 Бесплатный спин';
                 btn.style.background = 'linear-gradient(135deg, #4cd964, #2ecc71)';
@@ -1363,7 +1395,7 @@
             modal.style.display = 'none';
         }
 
-        // ИГРЫ
+        // ================= ИГРЫ =================
         const COLS = 10, ROWS = 20;
         let board = [], currentPiece = null, gameInterval = null, score = 0, tetrisActive = false;
 
