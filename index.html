@@ -15,7 +15,6 @@
         .video-icon { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; vertical-align: middle; }
         .video-icon-lg { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; vertical-align: middle; }
         
-        /* Шапка */
         .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: var(--card-bg); border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; }
         .user-info { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 5px; border-radius: 10px; transition: 0.2s; }
         .user-info:active { background: rgba(255,255,255,0.1); }
@@ -25,7 +24,6 @@
         .header-right { display: flex; align-items: center; gap: 10px; }
         .balance { background: var(--card-bg); padding: 8px 12px; border-radius: 20px; font-weight: bold; color: var(--gold); border: 1px solid var(--gold); display: flex; align-items: center; gap: 5px; font-size: 14px; }
 
-        /* Меню */
         .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; background: var(--card-bg); padding: 8px 5px; border-top: 1px solid rgba(255,255,255,0.05); z-index: 1000; height: var(--nav-height); box-sizing: border-box; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
         .nav::-webkit-scrollbar { display: none; }
         .nav button { background: none; border: none; color: #8e8e93; font-size: 10px; font-weight: bold; padding: 8px 5px; cursor: pointer; border-radius: 12px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 0 auto; min-width: 60px; }
@@ -40,11 +38,9 @@
         .btn-small { padding: 10px 15px; font-size: 14px; width: auto; display: inline-block; margin: 5px; }
         .input-field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #444; background: var(--card-bg); color: white; margin-bottom: 10px; box-sizing: border-box; font-size: 16px; }
 
-        /* Кнопка Назад (Верхний левый угол) */
         .btn-back-arrow { position: absolute; top: 10px; left: 10px; background: rgba(28, 28, 36, 0.8); color: #fff; border: 1px solid #444; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; z-index: 10; transition: 0.2s; }
         .btn-back-arrow:active { background: var(--accent); transform: scale(0.9); }
 
-        /* Кликер (Квадратный) */
         .clicker-btn { width: 120px; height: 120px; border-radius: 20px; background: radial-gradient(circle, #ffd700, #ff8c00); border: 4px solid #fff; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 0 20px rgba(255,215,0,0.5); transition: 0.1s; display: flex; align-items: center; justify-content: center; margin: 10px auto; }
         .clicker-btn:active { transform: scale(0.95); }
         .upgrade-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; font-size: 12px; }
@@ -52,12 +48,10 @@
         .upgrade-btn { background: var(--accent); color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: bold; }
         .upgrade-btn:disabled { background: #444; cursor: default; }
 
-        /* Питомец */
         .pet-container { font-size: 60px; margin: 10px 0; transition: 0.3s; }
         .progress-bar { width: 100%; height: 12px; background: #333; border-radius: 6px; margin: 10px 0; overflow: hidden; }
         .progress-fill { height: 100%; background: var(--success); transition: width 0.3s; }
 
-        /* Задания */
         .tasks-section { width: 100%; max-width: 400px; }
         .task-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; }
         .task-card.done { border-color: var(--success); opacity: 0.7; }
@@ -77,16 +71,13 @@
 
         .quest-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; }
         .quest-done { border-color: var(--success); opacity: 0.7; }
-        .streak-card { background: var(--card-bg); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; border: 1px solid #333; }
 
-        /* Магазин */
         .shop-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; width: 100%; max-width: 400px; }
         .shop-card { background: var(--card-bg); padding: 10px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; width: 90px; border: 1px solid #333; }
         .frame-preview { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 6px; border: 2px solid #fff; }
         .btn-buy { background: var(--accent); color: white; border: none; padding: 6px; border-radius: 6px; font-size: 11px; cursor: pointer; width: 100%; margin-top: 4px; font-weight: bold; }
         .btn-buy.owned { background: var(--success); cursor: default; }
 
-        /* Игры */
         .games-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; max-width: 400px; margin-top: 10px; }
         .game-btn { background: linear-gradient(135deg, #2b2b36, #1c1c24); padding: 15px 8px; border-radius: 14px; border: 1px solid #444; font-size: 14px; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
         .game-btn:active { transform: scale(0.95); border-color: var(--accent); }
@@ -138,7 +129,6 @@
         .pointer { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 26px solid var(--gold); z-index: 10; }
         #rarityLabel { margin-top: 10px; font-size: 16px; font-weight: bold; text-align: center; height: 40px; }
 
-        /* Модалка */
         .custom-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(5px); }
         .custom-modal-content { background: var(--card-bg); padding: 20px; border-radius: 16px; text-align: center; border: 1px solid var(--accent); width: 80%; max-width: 300px; position: relative; }
         .custom-modal-close { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 20px; color: #888; }
@@ -295,7 +285,7 @@
         <div id="upgradesList" style="width:100%; max-width:350px;"></div>
     </div>
 
-    <!-- ЗАДАНИЯ -->
+    <!-- ЗАДАНИЯ (БЕЗ СЕРИЙ) -->
     <div id="tasksMenu" class="content hidden">
         <h3 style="margin:0;">Ежедневные задания</h3>
         <div class="tasks-section" id="tasksList"></div>
@@ -303,8 +293,6 @@
         <div class="tasks-section" id="achievementsList"></div>
         <h3 style="margin:15px 0 0;">Квесты</h3>
         <div class="tasks-section" id="questsList"></div>
-        <h3 style="margin:15px 0 0;">Серии</h3>
-        <div class="tasks-section" id="streaksList"></div>
     </div>
 
     <!-- ПИТОМЕЦ -->
@@ -365,6 +353,8 @@
                 <div class="stat-box"><div class="stat-value" id="statGames">0</div><div class="stat-label">Игр сыграно</div></div>
                 <div class="stat-box"><div class="stat-value" id="statTetris">0</div><div class="stat-label">Рекорд Тетрис</div></div>
                 <div class="stat-box"><div class="stat-value" id="statFavorite">-</div><div class="stat-label">Любимая игра</div></div>
+                <!-- Серия заходов -->
+                <div class="stat-box"><div class="stat-value" id="statDailyStreak">0</div><div class="stat-label">Дней подряд</div></div>
             </div>
             
             <h4 style="margin-top: 15px; text-align: left;">🖼 Мои рамки</h4>
@@ -509,7 +499,6 @@
                 renderLeaderboard();
                 initClickerUI();
                 renderQuests();
-                renderStreaks();
                 updatePetUI();
                 renderHistory();
                 updateFreeSpinUI();
@@ -523,7 +512,6 @@
             if (tg.CloudStorage) tg.CloudStorage.setItem('player_data', JSON.stringify(playerData));
         }
 
-        // Убрали анимацию pulse, теперь просто обновляем цифры
         function updateBalanceUI() { 
             const display = document.getElementById('balanceDisplay');
             const profile = document.getElementById('profileBalance');
@@ -549,6 +537,7 @@
                 else fav = "🧠 Мемори";
             }
             document.getElementById('statFavorite').innerText = fav;
+            document.getElementById('statDailyStreak').innerText = playerData.dailyStreak || 0;
         }
 
         function renderHistory() {
@@ -770,7 +759,7 @@
                 playerData.ownedFrames.splice(i, 1);
             });
             
-            const success = Math.random() < 0.5; // 50% шанс
+            const success = Math.random() < 0.5;
             if (success) {
                 const randomCraft = craftFrames[Math.floor(Math.random() * craftFrames.length)];
                 if (!playerData.craftedFrames) playerData.craftedFrames = [];
@@ -967,43 +956,6 @@
                 playerData.dailyStreak = (playerData.dailyStreak || 0) + 1;
                 savePlayerData();
             }
-        }
-
-        function renderStreaks() {
-            const list = document.getElementById('streaksList');
-            if (!list) return;
-            list.innerHTML = '';
-            
-            const dailyStreakDiv = document.createElement('div');
-            dailyStreakDiv.className = 'streak-card';
-            dailyStreakDiv.innerHTML = `
-                <div style="flex:1;"><div class="task-title">Входов подряд: ${playerData.dailyStreak || 0} дней</div><div class="task-reward">+${(playerData.dailyStreak || 0) * 10} Bramiki</div></div>
-                ${(playerData.dailyStreak || 0) > 0 ? `<button class="btn-claim" onclick="claimDailyStreak()">Забрать</button>` : `<span style="color:#666; font-size:11px;">Начни серию!</span>`}
-            `;
-            list.appendChild(dailyStreakDiv);
-            
-            const winStreakDiv = document.createElement('div');
-            winStreakDiv.className = 'streak-card';
-            winStreakDiv.innerHTML = `
-                <div style="flex:1;"><div class="task-title">Побед подряд: ${playerData.winStreak || 0}</div><div class="task-reward">+${(playerData.winStreak || 0) * 20} Bramiki</div></div>
-                ${(playerData.winStreak || 0) >= 3 ? `<button class="btn-claim" onclick="claimWinStreak()">Забрать</button>` : `<span style="color:#666; font-size:11px;">Нужно 3 победы</span>`}
-            `;
-            list.appendChild(winStreakDiv);
-        }
-
-        function claimDailyStreak() {
-            const reward = (playerData.dailyStreak || 0) * 10;
-            updateBalance(playerData.balance + reward);
-            showModalMessage("📅 Серия входов!", `+${reward} Bramiki`);
-            renderStreaks();
-        }
-
-        function claimWinStreak() {
-            if ((playerData.winStreak || 0) < 3) return showModalMessage("Ошибка", "Нужно 3 победы подряд!");
-            const reward = (playerData.winStreak || 0) * 20;
-            updateBalance(playerData.balance + reward);
-            showModalMessage("🏆 Винстрик!", `+${reward} Bramiki`);
-            renderStreaks();
         }
 
         const UPGRADES = [
@@ -1232,12 +1184,12 @@
             showModalMessage("🎁 VIP-бонус!", "+100 Bramiki начислено!");
         }
 
-        // ГАЧА
+        // ГАЧА (ИСПРАВЛЕНА)
         const rarities = [
             { name: "Мусор", color: "#808080", chance: 65.00, reward: 1 },
             { name: "Скучный", color: "#a9a9a9", chance: 15.00, reward: 2 },
             { name: "Среднячок", color: "#b0c4de", chance: 8.00, reward: 5 },
-            { name: "Смешной", color: "#add8e6", chance: 3.00, reward: 7 }, // Изменили награду и шанс
+            { name: "Смешной", color: "#add8e6", chance: 3.00, reward: 7 },
             { name: "Забавный", color: "#90ee90", chance: 3.00, reward: 10 },
             { name: "Убойный", color: "#ffb6c1", chance: 1.50, reward: 15 },
             { name: "Хайповый", color: "#ffa07a", chance: 1.00, reward: 20 },
@@ -1748,10 +1700,9 @@
             if(btn) btn.classList.add('active');
             if (id === 'profile') updateProfileStats();
             if (id === 'tournamentsMenu') renderLeaderboard();
-            if (id === 'questsMenu') { renderQuests(); renderStreaks(); }
+            if (id === 'questsMenu') { renderQuests(); }
             if (id === 'clickerGame') initClickerUI();
             if (id === 'petTab') updatePetUI();
-            if (id === 'craftTab') { renderCraftFrames(); updateCraftUI(); }
         }
 
         setInterval(() => {
