@@ -691,6 +691,48 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
 .pet-acc-chip.owned{background:rgba(255,201,60,.14);border-color:rgba(255,201,60,.45);color:#ffe9a8}
 .pet-acc-chip.active{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(108,92,231,.5)}
 
+/* ---------- Новые игры: карточки меню ---------- */
+.games-menu .game-btn{position:relative;flex-direction:column;line-height:1.25;padding:16px 10px 13px;background:linear-gradient(150deg,var(--card-bg),rgba(255,255,255,.04));border:1px solid var(--border);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.10);transition:transform .15s,box-shadow .15s}
+.games-menu .game-btn:active{transform:scale(.96)}
+.games-menu .game-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 0%,var(--ov1),transparent 70%);opacity:.55;pointer-events:none}
+.game-btn.new-game{border-color:rgba(255,201,60,.55);box-shadow:0 6px 22px rgba(255,170,0,.22),inset 0 1px 0 rgba(255,255,255,.12)}
+.game-btn.new-game::before{content:"НОВОЕ";position:absolute;top:7px;right:8px;z-index:2;font-size:9px;font-weight:900;letter-spacing:.06em;color:#241a00;background:linear-gradient(120deg,#ffd166,#ff9f0a);padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(255,159,10,.55)}
+.game-btn-sub{display:block;font-size:11px;color:#cfd2e8;font-weight:700;margin-top:3px;position:relative;z-index:1}
+/* ---------- HUD пилюли / подсказки ---------- */
+.catch-hud{flex-shrink:0;display:flex;gap:8px;width:100%;max-width:400px;justify-content:center;margin:10px 0 4px}
+.hud-pill{background:var(--card-bg);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.game-hint{font-size:12px;color:#a9acc4;max-width:400px;margin:10px 0 0;text-align:center;line-height:1.5}
+/* ---------- Поймай кота ---------- */
+.catch-grid{flex-shrink:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:380px;margin:12px 0 4px;perspective:600px}
+.catch-hole{position:relative;aspect-ratio:1;border-radius:26px;border:1px solid rgba(255,255,255,.14);cursor:pointer;background:linear-gradient(160deg,#37314f 0%,#211e38 55%,#141226 100%);box-shadow:inset 0 -10px 18px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:visible;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.catch-hole::before{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:22%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%)}
+.catch-hole:active{transform:scale(.95)}
+.catch-hole.active{border-color:rgba(255,255,255,.28)}
+.catch-hole.golden{border-color:rgba(255,201,60,.9);box-shadow:0 0 22px rgba(255,180,0,.55),inset 0 -8px 16px rgba(0,0,0,.45)}
+.catch-hole.hit{transform:scale(.92)}
+.catch-hole.missed{border-color:rgba(255,90,90,.8)}
+.catch-entity{position:relative;z-index:2;font-size:46px;line-height:1;animation:catchPop .28s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));user-select:none}
+@keyframes catchPop{0%{transform:translateY(26px) scale(.3);opacity:0}70%{transform:translateY(-6px) scale(1.15)}100%{transform:translateY(0) scale(1);opacity:1}}
+.catch-float{position:absolute;z-index:3;left:50%;top:8%;transform:translateX(-50%);font-weight:900;font-size:17px;color:#7dffb2;text-shadow:0 2px 8px rgba(0,0,0,.7);animation:catchFloat .75s ease-out forwards;pointer-events:none;white-space:nowrap}
+.catch-float.bad{color:#ff8a80}
+.catch-float.gold{color:#ffd166;font-size:14px}
+@keyframes catchFloat{0%{opacity:0;transform:translate(-50%,8px) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px) scale(1.1)}}
+/* ---------- Уклонение ---------- */
+.dodge-canvas{flex-shrink:0;width:100%;max-width:400px;height:auto;aspect-ratio:3/4;border-radius:22px;border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 38px rgba(0,0,0,.55),0 0 0 4px rgba(108,92,231,.18),0 0 34px rgba(108,92,231,.30);margin:10px 0 2px;touch-action:none;background:#0d0d26}
+/* ---------- Пригласить друга: кнопка «+» ---------- */
+.invite-box{flex-shrink:0;width:100%;max-width:400px;display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--card-bg);border:1px solid var(--border);box-shadow:var(--shadow-lg);text-align:left;margin-bottom:12px}
+.invite-plus{flex-shrink:0;width:66px;height:66px;border-radius:50%;border:none;cursor:pointer;font-size:44px;font-weight:900;line-height:1;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 24px rgba(108,92,231,.55),inset 0 2px 0 rgba(255,255,255,.35);animation:invitePulse 1.8s ease-in-out infinite;transition:transform .15s}
+.invite-plus:active{transform:scale(.92)}
+.invite-plus.claimed{animation:none;opacity:.75;background:linear-gradient(135deg,#3a3f5c,#565d85);box-shadow:none}
+@keyframes invitePulse{0%,100%{box-shadow:0 8px 24px rgba(108,92,231,.55),0 0 0 0 rgba(162,155,254,.45)}50%{box-shadow:0 8px 24px rgba(108,92,231,.55),0 0 0 12px rgba(162,155,254,0)}}
+.invite-texts{font-size:13px;color:#e8eaf6;line-height:1.45}
+.invite-count{font-size:12px;color:var(--gold);font-weight:700;margin-top:4px}
+/* ---------- Гача: 3D-кристалл + колесо ---------- */
+.gacha-gem3d{flex-shrink:0;width:150px;height:150px;margin:0 auto -6px;position:relative;filter:drop-shadow(0 10px 22px rgba(108,92,231,.45))}
+.gacha-gem3d canvas{display:block;width:100%;height:100%}
+.wheel-container{filter:drop-shadow(0 0 26px rgba(255,201,60,.28))}
+#wheelCanvas{box-shadow:0 0 0 3px rgba(255,255,255,.10),inset 0 0 24px rgba(0,0,0,.35)}
+
 </style>
 
     <div class="bm-bg" aria-hidden="true">
@@ -727,6 +769,7 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
             <button class="info-btn" onclick="showInfoModal()">i</button>
         </div>
         <h3 style="margin:0;">Колесо Фортуны</h3>
+        <div id="gachaGem3d" class="gacha-gem3d"><div class="pet3d-loading">💎</div></div>
         <div class="wheel-container">
             <div class="pointer"></div>
             <canvas id="wheelCanvas" class="wheel" width="260" height="260"></canvas>
@@ -780,7 +823,37 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
             <div class="game-btn" onclick="startMinesweeper()">💣 Сапёр</div>
             <div class="game-btn" onclick="startSnakeGame()">🐍 Змейка</div>
             <div class="game-btn" onclick="showTab('clickerGame', this)">👆 Кликер</div>
+            <div class="game-btn new-game" onclick="showTab('catGame', this); startCatCatch();">🐱 Поймай кота<span class="game-btn-sub">🏆 <span id="catBestMenu">0</span></span></div>
+            <div class="game-btn new-game" onclick="showTab('dodgeGame', this); startDodge();">🚀 Уклонение<span class="game-btn-sub">🏆 <span id="dodgeBestMenu">0</span></span></div>
         </div>
+    </div>
+
+    <!-- ПОЙМАЙ КОТА -->
+    <div id="catGame" class="content hidden">
+        <button class="btn-back-arrow" onclick="stopCatCatch(true); showTab('gamesMenu', this)">←</button>
+        <h3 style="margin:0;">🐱 Поймай кота</h3>
+        <div class="catch-hud">
+            <div class="hud-pill">⏱ <span id="catTime">30</span>с</div>
+            <div class="hud-pill">⭐ <span id="catScore">0</span></div>
+            <div class="hud-pill">🏆 <span id="catBest">0</span></div>
+        </div>
+        <div id="catchGrid" class="catch-grid"></div>
+        <button id="catStartBtn" class="btn-main" onclick="startCatCatch()">▶ Старт</button>
+        <p class="game-hint">Лови котов 🐱 (+10), золотого 😸 (+50) и избегай мышей 🐭 (−15)! Серия попаданий подряд даёт бонус.</p>
+    </div>
+
+    <!-- УКЛОНЕНИЕ -->
+    <div id="dodgeGame" class="content hidden">
+        <button class="btn-back-arrow" onclick="stopDodge(true); showTab('gamesMenu', this)">←</button>
+        <h3 style="margin:0;">🚀 Уклонение</h3>
+        <div class="catch-hud">
+            <div class="hud-pill">⭐ <span id="dodgeScore">0</span></div>
+            <div class="hud-pill" id="dodgeLives">❤️❤️❤️</div>
+            <div class="hud-pill">🏆 <span id="dodgeBest">0</span></div>
+        </div>
+        <canvas id="dodgeCanvas" width="360" height="480" class="dodge-canvas"></canvas>
+        <button id="dodgeStartBtn" class="btn-main" onclick="startDodge()">▶ Старт</button>
+        <p class="game-hint">Веди корабль пальцем или стрелками ← →. Уклоняйся от метеоров ☄️ и собирай звёзды ⭐ (+5). У тебя 3 жизни!</p>
     </div>
 
     <!-- ТЕТРИС -->
@@ -910,6 +983,8 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
             <span class="rating-tab" onclick="switchRating('2048')" id="rt2048">🔢 2048</span>
             <span class="rating-tab" onclick="switchRating('minesweeper')" id="rtMinesweeper">💣 Сапёр</span>
             <span class="rating-tab" onclick="switchRating('clicker')" id="rtClicker">👆 Кликер</span>
+            <span class="rating-tab" onclick="switchRating('cat')" id="rtCat">🐱 Кот</span>
+            <span class="rating-tab" onclick="switchRating('dodge')" id="rtDodge">🚀 Уклонение</span>
         </div>
         <div class="tasks-section" id="leaderboardList"></div>
         <button class="btn-main" id="battleBtn" onclick="startBattleForRating()">⚔️ Баттл</button>
@@ -969,10 +1044,13 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
             <div class="frame-selector" id="frameSelector"></div>
             
             <h4 style="margin-top: 15px; text-align: left;">🎟 Пригласить друга</h4>
-            <div style="background: var(--card-bg); padding: 10px; border-radius: 10px; width: 100%; word-break: break-all; text-align: center; margin-bottom: 10px; font-size: 12px;">
-                <span id="refLink">https://t.me/Memacikis_bot</span>
+            <div class="invite-box">
+                <button type="button" id="invitePlusBtn" class="invite-plus" onclick="claimInviteBonus()">+</button>
+                <div class="invite-texts">
+                    <div id="inviteBonusText">Нажми «+» и забери <b style="color:var(--gold)">+150 💎</b> за приглашение друга (1 раз в день)</div>
+                    <div id="inviteCountText" class="invite-count"></div>
+                </div>
             </div>
-            <button class="btn-main btn-small" onclick="shareRef()" style="background:var(--success); width:100%;">📤 Переслать другу</button>
             
             <div id="vipBonusBox" style="margin-top:15px; display:none;">
                 <button class="btn-main" onclick="claimVIPBonus()" style="background:var(--gold); color:black;">🎁 Забрать VIP-бонус (+100)</button>
@@ -1863,7 +1941,9 @@ const BATTLE_META = {
     snake: { tab: 'snakeGame', bot: '🐍 SnakeBot', title: '🐍 Змейка', unit: 'очков' },
     '2048': { tab: 'game2048', bot: '🔢 2048Bot', title: '🔢 2048', unit: 'плитка' },
     minesweeper: { tab: 'minesweeperGame', bot: '💣 SapperBot', title: '💣 Сапёр', unit: '% поля' },
-    clicker: { tab: 'clickerGame', bot: '👆 TurboBot', title: '👆 Кликер', unit: 'кликов' }
+    clicker: { tab: 'clickerGame', bot: '👆 TurboBot', title: '👆 Кликер', unit: 'кликов' },
+    cat: { tab: 'catGame', bot: '🐱 CatBot', title: '🐱 Поймай кота', unit: 'очков' },
+    dodge: { tab: 'dodgeGame', bot: '🚀 PilotBot', title: '🚀 Уклонение', unit: 'очков' }
 };
 
 let battle = null;
@@ -1948,6 +2028,8 @@ function resolveBattle(playerWon, forfeit) {
     removeBattleArena();
     try { if (b.game === 'snake' && typeof stopSnake === 'function') stopSnake(); } catch (e) { }
     try { if (b.game === 'tetris' && typeof stopTetris === 'function') stopTetris(); } catch (e) { }
+    try { if (b.game === 'cat' && typeof stopCatCatch === 'function') stopCatCatch(true); } catch (e) { }
+    try { if (b.game === 'dodge' && typeof stopDodge === 'function') stopDodge(true); } catch (e) { }
     if (typeof playerData === 'undefined') return;
     playerData.stats.duelWins = (playerData.stats.duelWins || 0) + (playerWon ? 1 : 0);
     if (!playerData.duelGamesWon) playerData.duelGamesWon = [];
@@ -1978,6 +2060,8 @@ function cancelBattle() {
     removeBattleArena();
     try { if (b.game === 'snake' && typeof stopSnake === 'function') stopSnake(); } catch (e) { }
     try { if (b.game === 'tetris' && typeof stopTetris === 'function') stopTetris(); } catch (e) { }
+    try { if (b.game === 'cat' && typeof stopCatCatch === 'function') stopCatCatch(true); } catch (e) { }
+    try { if (b.game === 'dodge' && typeof stopDodge === 'function') stopDodge(true); } catch (e) { }
 }
 
 function startBattleByGame(game) {
@@ -1988,6 +2072,8 @@ function startBattleByGame(game) {
     else if (game === '2048') start2048Battle();
     else if (game === 'minesweeper') startMinesBattle();
     else if (game === 'clicker') startClickerBattle();
+    else if (game === 'cat') startCatBattle();
+    else if (game === 'dodge') startDodgeBattle();
 }
 
 // ---------- БАТТЛ: МЕМОРИ (гонка пар с ботом) ----------
@@ -2276,6 +2362,36 @@ function startClickerBattle() {
         const info = bmById('bClickInfo');
         if (info) info.innerText = 'Осталось: ' + left + ' сек · Твои клики: ' + battle.extra.clicks + ' · Бот: ' + Math.round(battle.botScore);
         if (left <= 0) resolveBattle(battle.extra.clicks > battle.botScore);
+    });
+}
+
+// ---------- БАТТЛ: ПОЙМАЙ КОТА (30 сек, кто наберёт больше) ----------
+function startCatBattle() {
+    if (typeof startCatCatch !== 'function') return;
+    startCatCatch();
+    battle.extra.poll = battleEvery(300, () => {
+        if (!battle || battle.game !== 'cat') return;
+        const st = (window.__bmGames2 && window.__bmGames2.getScore) ? window.__bmGames2.getScore('cat') : null;
+        if (st) battle.playerScore = st.score;
+        battle.botScore += Math.random() * 4.2;
+        updateBattleHud();
+        if (st && st.done) resolveBattle(battle.playerScore > battle.botScore);
+    });
+}
+
+// ---------- БАТТЛ: УКЛОНЕНИЕ (дольше живёт / больше очков, чем бот) ----------
+function startDodgeBattle() {
+    if (typeof startDodge !== 'function') return;
+    startDodge();
+    battle.extra.botDieAt = Date.now() + 28000 + Math.random() * 22000;
+    battle.extra.poll = battleEvery(400, () => {
+        if (!battle || battle.game !== 'dodge') return;
+        const st = (window.__bmGames2 && window.__bmGames2.getScore) ? window.__bmGames2.getScore('dodge') : null;
+        if (st) battle.playerScore = st.score;
+        if (Date.now() < battle.extra.botDieAt) battle.botScore += 4 + Math.random() * 3;
+        updateBattleHud();
+        if (st && st.done) resolveBattle(battle.playerScore > battle.botScore);
+        else if (st && !st.running && st.lives <= 0) resolveBattle(false);
     });
 }
 
@@ -2646,7 +2762,80 @@ function pet3dAnimate(now) {
 function bmInitPet3D() {
     insertPet3DUI();
     initPet3DScene();
+    initGachaGem();
     setInterval(function () { try { bmSyncPet3D(false); } catch (e) {} }, 1200);
+}
+
+// ---------- 3D-КРИСТАЛЛ НАД ГАЧЕЙ ----------
+let gem3d = null;
+async function initGachaGem() {
+    const ctn = document.getElementById("gachaGem3d");
+    if (!ctn || gem3d) return;
+    let THREE = pet3d ? pet3d.THREE : null;
+    if (!THREE) {
+        try { THREE = await import("https://esm.sh/three@0.160.0"); } catch (e) { return; }
+    }
+    try {
+        const S = 150;
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(S, S);
+        ctn.innerHTML = "";
+        ctn.appendChild(renderer.domElement);
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+        camera.position.set(0, 0.4, 4.6); camera.lookAt(0, 0, 0);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+        const dl = new THREE.DirectionalLight(0xfff2dd, 1.8); dl.position.set(3, 4, 4); scene.add(dl);
+        const pl = new THREE.PointLight(0x6c5ce7, 14, 14); pl.position.set(-3, 1, 2); scene.add(pl);
+        const pl2 = new THREE.PointLight(0xffc93c, 10, 14); pl2.position.set(3, -1, 2); scene.add(pl2);
+        const group = new THREE.Group(); scene.add(group);
+        const gemMat = new THREE.MeshStandardMaterial({ color: 0xa29bfe, flatShading: true, roughness: 0.15, metalness: 0.15, emissive: 0x6c5ce7, emissiveIntensity: 0.45, transparent: true, opacity: 0.96 });
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.62, 0), gemMat);
+        gem.scale.set(1, 1.55, 1); group.add(gem);
+        const innerMat = new THREE.MeshStandardMaterial({ color: 0xffc93c, flatShading: true, roughness: 0.3, emissive: 0xff9f0a, emissiveIntensity: 0.7 });
+        const inner = new THREE.Mesh(new THREE.OctahedronGeometry(0.3, 0), innerMat);
+        inner.scale.set(1, 1.5, 1); group.add(inner);
+        const wire = new THREE.Mesh(new THREE.OctahedronGeometry(0.82, 0), new THREE.MeshBasicMaterial({ color: 0xffd166, wireframe: true, transparent: true, opacity: 0.55 }));
+        wire.scale.set(1, 1.45, 1); group.add(wire);
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xffc93c, flatShading: true, roughness: 0.35, metalness: 0.55, emissive: 0xff9f0a, emissiveIntensity: 0.25 });
+        const pinkMat = new THREE.MeshStandardMaterial({ color: 0xff8fab, flatShading: true, roughness: 0.4, emissive: 0xff8fab, emissiveIntensity: 0.3 });
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.045, 8, 32), goldMat);
+        ring1.rotation.x = Math.PI / 2.4; group.add(ring1);
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.035, 8, 32), pinkMat);
+        ring2.rotation.x = Math.PI / 1.7; ring2.rotation.y = 0.6; group.add(ring2);
+        const sparks = [];
+        const sparkCols = [0xffc93c, 0xff8fab, 0x6ecbff, 0xa29bfe];
+        for (let i = 0; i < 8; i++) {
+            const sp = new THREE.Mesh(new THREE.OctahedronGeometry(0.07),
+                new THREE.MeshStandardMaterial({ color: sparkCols[i % 4], flatShading: true, emissive: sparkCols[i % 4], emissiveIntensity: 0.5 }));
+            sp.userData.a = (i / 8) * Math.PI * 2;
+            group.add(sp); sparks.push(sp);
+        }
+        gem3d = { THREE: THREE, renderer: renderer, scene: scene, camera: camera, group: group, gem: gem, inner: inner, wire: wire, ring1: ring1, ring2: ring2, sparks: sparks, started: false };
+        if (!gem3d.started) { gem3d.started = true; requestAnimationFrame(gemAnimate); }
+    } catch (e) {}
+}
+
+function gemAnimate(now) {
+    requestAnimationFrame(gemAnimate);
+    if (!gem3d) return;
+    const tab = document.getElementById("gacha");
+    if (!tab || tab.classList.contains("hidden")) return;
+    const t = now * 0.001;
+    gem3d.group.rotation.y = t * 0.9;
+    gem3d.group.position.y = Math.sin(t * 1.8) * 0.12;
+    gem3d.gem.rotation.y = t * 0.4;
+    gem3d.inner.rotation.y = -t * 0.7;
+    gem3d.wire.rotation.y = -t * 0.55; gem3d.wire.rotation.x = Math.sin(t * 0.7) * 0.25;
+    gem3d.ring1.rotation.z = t * 0.8;
+    gem3d.ring2.rotation.z = -t * 0.6;
+    gem3d.sparks.forEach(function (sp, i) {
+        const a = sp.userData.a + t * (0.5 + (i % 3) * 0.15);
+        sp.position.set(Math.cos(a) * 1.45, Math.sin(t * 2 + i) * 0.55, Math.sin(a) * 1.45);
+        sp.rotation.y = t * 2 + i;
+    });
+    gem3d.renderer.render(gem3d.scene, gem3d.camera);
 }
 
 window.bmInitPet3D = bmInitPet3D;
@@ -2678,6 +2867,461 @@ window.__pet3d = {
 
 </script>
     <script>
+// BrosMemos: новые игры «Поймай кота» и «Уклонение» + бонус за приглашение друга («+»).
+// Подключается после brosmemos-3d.js, до основного скрипта. На верхнем уровне — только объявления.
+
+function g2El(id) { return document.getElementById(id); }
+function g2BattleGame() {
+    try {
+        if (window.__bmBattles) { const s = window.__bmBattles.getState(); return s ? s.game : null; }
+    } catch (e) {}
+    return null;
+}
+function g2Save() { try { if (typeof savePlayerData === 'function') savePlayerData(); } catch (e) {} }
+function g2RecordBest(key, score) {
+    try {
+        if (typeof playerData === 'undefined' || !playerData.stats) return false;
+        const prev = playerData.stats[key] || 0;
+        if (score > prev) { playerData.stats[key] = score; return true; }
+    } catch (e) {}
+    return false;
+}
+function g2Reward(coins, xp) {
+    try {
+        if (typeof playerData !== 'undefined' && coins > 0 && typeof updateBalance === 'function') updateBalance(playerData.balance + coins);
+        if (typeof addXP === 'function') addXP(xp || 5);
+        if (typeof progressTask === 'function') progressTask('games');
+    } catch (e) {}
+}
+function g2RefreshBests() {
+    try {
+        if (typeof playerData === 'undefined') return;
+        const cat = playerData.stats.catBest || 0, dodge = playerData.stats.dodgeBest || 0;
+        const set = (id, v) => { const e = g2El(id); if (e) e.innerText = v; };
+        set('catBestMenu', cat); set('catBest', cat); set('dodgeBestMenu', dodge); set('dodgeBest', dodge);
+    } catch (e) {}
+}
+
+// ================= ПОЙМАЙ КОТА =================
+let catGame = { running: false, started: false, score: 0, timeLeft: 30, combo: 0, timers: [], holes: [], busy: new Set() };
+
+function buildCatGrid() {
+    const grid = g2El('catchGrid');
+    if (!grid || grid.children.length) return;
+    grid.innerHTML = '';
+    catGame.holes = [];
+    for (let i = 0; i < 9; i++) {
+        const hole = document.createElement('button');
+        hole.type = 'button';
+        hole.className = 'catch-hole';
+        hole.setAttribute('aria-label', 'Лунка ' + (i + 1));
+        const idx = i;
+        hole.addEventListener('pointerdown', function (e) { e.preventDefault(); catchTap(idx, hole); });
+        grid.appendChild(hole);
+        catGame.holes.push(hole);
+    }
+}
+
+function catFloat(hole, text, cls) {
+    if (!hole) return;
+    const f = document.createElement('span');
+    f.className = 'catch-float ' + (cls || '');
+    f.innerText = text;
+    hole.appendChild(f);
+    setTimeout(() => f.remove(), 750);
+}
+
+function catchSpawn() {
+    if (!catGame.running) return;
+    const free = [];
+    for (let i = 0; i < 9; i++) if (!catGame.busy.has(i)) free.push(i);
+    if (!free.length) return;
+    const idx = free[Math.floor(Math.random() * free.length)];
+    const hole = catGame.holes[idx];
+    if (!hole) return;
+    const r = Math.random();
+    let kind = 'cat', icon = '🐱', pts = 10;
+    if (r < 0.12) { kind = 'gold'; icon = '😸'; pts = 50; }
+    else if (r < 0.30) { kind = 'mouse'; icon = '🐭'; pts = -15; }
+    catGame.busy.add(idx);
+    hole.classList.add('active');
+    if (kind === 'gold') hole.classList.add('golden');
+    const sp = document.createElement('span');
+    sp.className = 'catch-entity';
+    sp.innerText = icon;
+    hole.appendChild(sp);
+    hole.dataset.kind = kind;
+    hole.dataset.pts = pts;
+    setTimeout(() => {
+        if (hole.dataset.kind === kind && catGame.busy.has(idx) && hole.contains(sp)) {
+            sp.remove(); hole.classList.remove('active', 'golden');
+            delete hole.dataset.kind; delete hole.dataset.pts;
+            catGame.busy.delete(idx);
+            catGame.combo = 0;
+        }
+    }, kind === 'gold' ? 620 : 850);
+}
+
+function catchTap(idx, hole) {
+    if (!catGame.running || !catGame.busy.has(idx)) return;
+    const kind = hole.dataset.kind, pts = parseInt(hole.dataset.pts || '0', 10);
+    const sp = hole.querySelector('.catch-entity');
+    if (sp) sp.remove();
+    hole.classList.remove('active', 'golden');
+    delete hole.dataset.kind; delete hole.dataset.pts;
+    catGame.busy.delete(idx);
+    if (kind === 'mouse') {
+        catGame.score = Math.max(0, catGame.score + pts);
+        catGame.combo = 0;
+        catFloat(hole, pts + '', 'bad');
+        hole.classList.add('missed'); setTimeout(() => hole.classList.remove('missed'), 300);
+    } else {
+        catGame.score += pts;
+        catGame.combo++;
+        catFloat(hole, '+' + pts, kind === 'gold' ? 'gold' : 'good');
+        if (catGame.combo > 0 && catGame.combo % 5 === 0) {
+            catGame.score += 25;
+            catFloat(hole, '🔥 КОМБО +25', 'gold');
+            try { if (typeof showMiniToast === 'function') showMiniToast('🔥 Комбо x' + catGame.combo + '! +25 💎'); } catch (e) {}
+        }
+        hole.classList.add('hit'); setTimeout(() => hole.classList.remove('hit'), 220);
+    }
+    const el = g2El('catScore'); if (el) el.innerText = catGame.score;
+}
+
+function startCatCatch() {
+    buildCatGrid();
+    stopCatCatch(true);
+    catGame.running = true; catGame.started = true;
+    catGame.score = 0; catGame.timeLeft = 30; catGame.combo = 0;
+    const sEl = g2El('catScore'); if (sEl) sEl.innerText = '0';
+    const tEl = g2El('catTime'); if (tEl) tEl.innerText = '30';
+    const btn = g2El('catStartBtn'); if (btn) { btn.disabled = true; btn.innerText = '⏳ Игра идёт…'; }
+    catchSpawn();
+    catGame.timers.push(setInterval(catchSpawn, 620));
+    catGame.timers.push(setInterval(() => {
+        catGame.timeLeft--;
+        const t = g2El('catTime'); if (t) t.innerText = Math.max(0, catGame.timeLeft);
+        if (catGame.timeLeft <= 0) finishCatCatch();
+    }, 1000));
+}
+
+function stopCatCatch(silent) {
+    catGame.timers.forEach(id => clearInterval(id));
+    catGame.timers = [];
+    catGame.running = false;
+    catGame.holes.forEach(h => {
+        const sp = h.querySelector('.catch-entity'); if (sp) sp.remove();
+        h.classList.remove('active', 'golden'); delete h.dataset.kind; delete h.dataset.pts;
+    });
+    catGame.busy.clear();
+    const btn = g2El('catStartBtn'); if (btn) { btn.disabled = false; btn.innerText = '▶ Старт'; }
+}
+
+function finishCatCatch() {
+    const score = catGame.score;
+    const inBattle = g2BattleGame() === 'cat';
+    stopCatCatch(false);
+    catGame.started = false;
+    const isRecord = g2RecordBest('catBest', score);
+    try { if (typeof playerData !== 'undefined') { playerData.stats.gamesPlayed = (playerData.stats.gamesPlayed || 0) + 1; } } catch (e) {}
+    if (!inBattle && score > 0) {
+        const reward = Math.floor(score / 2);
+        g2Reward(reward, score >= 150 ? 20 : score >= 80 ? 12 : 6);
+        if (score >= 200 && typeof celebrateReward === 'function') { try { celebrateReward(); } catch (e) {} }
+        try { showModalMessage('🐱 Поймай кота', 'Очки: ' + score + (isRecord ? '\n🏆 Новый рекорд!' : '') + '\n+' + reward + ' Bramiki 💎'); } catch (e) {}
+    }
+    g2Save(); g2RefreshBests();
+    try { if (typeof renderAchievements === 'function') renderAchievements(); } catch (e) {}
+}
+
+// ================= УКЛОНЕНИЕ =================
+let dodge = {
+    running: false, started: false, raf: null, lastTs: 0,
+    shipX: 180, targetX: 180, keys: {}, meteors: [], stars: [], parts: [],
+    score: 0, lives: 3, invulnUntil: 0, lastMeteor: 0, lastStar: 0, lastScoreTick: 0, elapsed: 0,
+    bgStars: []
+};
+
+function dodgeCtx() {
+    const cv = g2El('dodgeCanvas');
+    return cv ? cv.getContext('2d') : null;
+}
+
+function dodgeInitBg() {
+    dodge.bgStars = [];
+    for (let i = 0; i < 70; i++) dodge.bgStars.push({ x: Math.random() * 360, y: Math.random() * 480, r: Math.random() * 1.6 + 0.4, ph: Math.random() * 6.28 });
+}
+
+function drawDodge(now) {
+    const ctx = dodgeCtx();
+    if (!ctx) return;
+    const W = 360, H = 480;
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#171233'); grad.addColorStop(0.55, '#0d0d26'); grad.addColorStop(1, '#1d0f2e');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    // туманности
+    ctx.globalAlpha = 0.16;
+    ctx.fillStyle = '#6c5ce7'; ctx.beginPath(); ctx.arc(70, 110, 80, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ff8fab'; ctx.beginPath(); ctx.arc(300, 330, 90, 0, 7); ctx.fill();
+    ctx.globalAlpha = 1;
+    // звёздное небо
+    dodge.bgStars.forEach(s => {
+        const a = 0.45 + 0.4 * Math.sin(now * 0.002 + s.ph);
+        ctx.globalAlpha = Math.max(0.12, a);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    // звёзды-бонусы
+    ctx.font = '24px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    dodge.stars.forEach(s => { ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(Math.sin(now * 0.004 + s.ph) * 0.3); ctx.fillText('⭐', 0, 0); ctx.restore(); });
+    // метеоры
+    dodge.meteors.forEach(m => {
+        ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.rot);
+        ctx.font = '30px Arial'; ctx.fillText('☄️', 0, 0); ctx.restore();
+        // огненный хвост
+        ctx.globalAlpha = 0.35; ctx.fillStyle = '#ff9f0a';
+        ctx.beginPath(); ctx.arc(m.x - m.vx * 8, m.y - 16, 7, 0, 7); ctx.fill();
+        ctx.globalAlpha = 1;
+    });
+    // частицы взрывов
+    dodge.parts.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    // корабль
+    const blink = now < dodge.invulnUntil && Math.floor(now / 90) % 2 === 0;
+    if (!blink) {
+        ctx.save();
+        ctx.translate(dodge.shipX, 432);
+        ctx.rotate(Math.max(-0.3, Math.min(0.3, (dodge.targetX - dodge.shipX) * 0.004)));
+        ctx.font = '42px Arial'; ctx.fillText('🚀', 0, 0);
+        ctx.restore();
+        // пламя двигателя
+        ctx.globalAlpha = 0.75 + Math.sin(now * 0.03) * 0.2;
+        ctx.fillStyle = '#ff9f0a';
+        ctx.beginPath(); ctx.moveTo(dodge.shipX - 7, 452); ctx.lineTo(dodge.shipX + 7, 452); ctx.lineTo(dodge.shipX, 470 + Math.random() * 6); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = 1;
+    }
+}
+
+function dodgeExplode(x, y) {
+    const cols = ['#ff9f0a', '#ff6b35', '#ffd166', '#ff8fab', '#ffffff'];
+    for (let i = 0; i < 18; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 1 + Math.random() * 3.4;
+        dodge.parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 2 + Math.random() * 3, life: 1, color: cols[i % cols.length] });
+    }
+}
+
+function dodgeSetLives() {
+    const el = g2El('dodgeLives');
+    if (el) el.innerText = '❤️'.repeat(Math.max(0, dodge.lives)) || '💔';
+    const s = g2El('dodgeScore'); if (s) s.innerText = Math.floor(dodge.score);
+}
+
+function dodgeLoop(ts) {
+    if (!dodge.running) return;
+    dodge.raf = requestAnimationFrame(dodgeLoop);
+    const dt = Math.min(50, ts - (dodge.lastTs || ts));
+    dodge.lastTs = ts;
+    dodge.elapsed = ts - dodge.startAt;
+    // управление с клавиатуры
+    if (dodge.keys['ArrowLeft'] || dodge.keys['a']) dodge.targetX -= dt * 0.42;
+    if (dodge.keys['ArrowRight'] || dodge.keys['d']) dodge.targetX += dt * 0.42;
+    dodge.targetX = Math.max(26, Math.min(334, dodge.targetX));
+    dodge.shipX += (dodge.targetX - dodge.shipX) * Math.min(1, dt * 0.018);
+    // спавн
+    const speedBase = 150 + Math.min(260, dodge.elapsed * 0.006);
+    if (ts - dodge.lastMeteor > Math.max(330, 620 - dodge.elapsed * 0.005)) {
+        dodge.lastMeteor = ts;
+        dodge.meteors.push({ x: 24 + Math.random() * 312, y: -24, vx: (Math.random() - 0.5) * 40, vy: speedBase * (0.8 + Math.random() * 0.5), rot: (Math.random() - 0.5) * 0.6 });
+    }
+    if (ts - dodge.lastStar > 2600) {
+        dodge.lastStar = ts;
+        dodge.stars.push({ x: 30 + Math.random() * 300, y: -20, vy: 110, ph: Math.random() * 6.28 });
+    }
+    // движение и столкновения
+    const ship = { x: dodge.shipX, y: 432 };
+    dodge.meteors = dodge.meteors.filter(m => {
+        m.x += m.vx * dt / 1000; m.y += m.vy * dt / 1000; m.rot += dt * 0.002;
+        const dx = m.x - ship.x, dy = m.y - ship.y;
+        if (dx * dx + dy * dy < 34 * 34) {
+            dodgeExplode(m.x, m.y);
+            if (ts >= dodge.invulnUntil) {
+                dodge.lives--; dodge.invulnUntil = ts + 1400; dodgeSetLives();
+                try { if (typeof showMiniToast === 'function') showMiniToast(dodge.lives > 0 ? '💥 Попадание! Осталось жизней: ' + dodge.lives : '💥 Последний удар!'); } catch (e) {}
+            }
+            return false;
+        }
+        return m.y < 520;
+    });
+    dodge.stars = dodge.stars.filter(s => {
+        s.y += s.vy * dt / 1000;
+        const dx = s.x - ship.x, dy = s.y - ship.y;
+        if (dx * dx + dy * dy < 42 * 42) { dodge.score += 5; dodgeSetLives(); return false; }
+        return s.y < 520;
+    });
+    dodge.parts = dodge.parts.filter(p => {
+        p.x += p.vx * dt / 1000; p.y += p.vy * dt / 1000; p.vy += dt * 0.004; p.life -= dt * 0.0016;
+        return p.life > 0;
+    });
+    if (ts - dodge.lastScoreTick >= 100) { const ticks = Math.floor((ts - dodge.lastScoreTick) / 100); dodge.score += ticks; dodge.lastScoreTick += ticks * 100; dodgeSetLives(); }
+    drawDodge(ts);
+    if (dodge.lives <= 0) finishDodge();
+}
+
+function dodgeKeyDown(e) {
+    dodge.keys[e.key] = true; dodge.keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = true;
+    if (dodge.running && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === ' ')) e.preventDefault();
+}
+function dodgeKeyUp(e) { dodge.keys[e.key] = false; dodge.keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = false; }
+
+function dodgePointer(e) {
+    const cv = g2El('dodgeCanvas');
+    if (!cv) return;
+    const r = cv.getBoundingClientRect();
+    dodge.targetX = (e.clientX - r.left) / r.width * 360;
+}
+
+function dodgePointerMove(e) { if (e.buttons || e.pointerType === 'touch') dodgePointer(e); }
+
+function startDodge() {
+    dodgeInitBg();
+    stopDodge(true);
+    dodge.running = true; dodge.started = true;
+    dodge.shipX = 180; dodge.targetX = 180;
+    dodge.meteors = []; dodge.stars = []; dodge.parts = [];
+    dodge.score = 0; dodge.lives = 3; dodge.invulnUntil = 0;
+    dodge.startAt = performance.now(); dodge.lastTs = 0;
+    dodge.lastMeteor = 0; dodge.lastStar = performance.now() - 1200; dodge.lastScoreTick = performance.now(); dodge.elapsed = 0;
+    dodgeSetLives();
+    const btn = g2El('dodgeStartBtn'); if (btn) { btn.disabled = true; btn.innerText = '⏳ Полёт идёт…'; }
+    const cv = g2El('dodgeCanvas');
+    if (cv) {
+        cv.addEventListener('pointerdown', dodgePointer);
+        cv.addEventListener('pointermove', dodgePointerMove);
+    }
+    window.addEventListener('keydown', dodgeKeyDown);
+    window.addEventListener('keyup', dodgeKeyUp);
+    dodge.raf = requestAnimationFrame(dodgeLoop);
+}
+
+function stopDodge(silent) {
+    dodge.running = false;
+    if (dodge.raf) cancelAnimationFrame(dodge.raf);
+    dodge.raf = null;
+    window.removeEventListener('keydown', dodgeKeyDown);
+    window.removeEventListener('keyup', dodgeKeyUp);
+    const cv = g2El('dodgeCanvas');
+    if (cv) {
+        cv.removeEventListener('pointerdown', dodgePointer);
+        cv.removeEventListener('pointermove', dodgePointerMove);
+        try { drawDodge(performance.now()); } catch (e) {}
+    }
+    const btn = g2El('dodgeStartBtn'); if (btn) { btn.disabled = false; btn.innerText = '▶ Старт'; }
+}
+
+function finishDodge() {
+    const score = Math.floor(dodge.score);
+    const inBattle = g2BattleGame() === 'dodge';
+    stopDodge(false);
+    dodge.started = false;
+    const isRecord = g2RecordBest('dodgeBest', score);
+    try { if (typeof playerData !== 'undefined') { playerData.stats.gamesPlayed = (playerData.stats.gamesPlayed || 0) + 1; } } catch (e) {}
+    if (!inBattle && score > 0) {
+        const reward = Math.floor(score / 4);
+        g2Reward(reward, score >= 300 ? 18 : score >= 150 ? 11 : 6);
+        if (score >= 400 && typeof celebrateReward === 'function') { try { celebrateReward(); } catch (e) {} }
+        try { showModalMessage('🚀 Уклонение', 'Очки: ' + score + (isRecord ? '\n🏆 Новый рекорд!' : '') + '\n+' + reward + ' Bramiki 💎'); } catch (e) {}
+    }
+    g2Save(); g2RefreshBests();
+    try { if (typeof renderAchievements === 'function') renderAchievements(); } catch (e) {}
+}
+
+// ================= ПРИГЛАСИТЬ ДРУГА («+») =================
+function ensureInviteDefaults() {
+    try {
+        if (typeof playerData === 'undefined' || !playerData) return;
+        if (typeof playerData.inviteBonusDay !== 'string') playerData.inviteBonusDay = '';
+        if (typeof playerData.invitesClaimed !== 'number') playerData.invitesClaimed = 0;
+    } catch (e) {}
+}
+
+function renderInviteUI() {
+    ensureInviteDefaults();
+    const btn = g2El('invitePlusBtn');
+    const txt = g2El('inviteBonusText');
+    const cnt = g2El('inviteCountText');
+    if (!btn || !txt) return;
+    const today = new Date().toDateString();
+    const claimed = playerData.inviteBonusDay === today;
+    btn.classList.toggle('claimed', claimed);
+    txt.innerHTML = claimed
+        ? '✅ Бонус <b style="color:var(--gold)">+150 💎</b> за сегодня получен! Нажимай «+» завтра снова'
+        : 'Нажми «+» и забери <b style="color:var(--gold)">+150 💎</b> за приглашение друга (1 раз в день)';
+    if (cnt) cnt.innerText = (playerData.invitesClaimed || 0) > 0 ? '👥 Друзей с бонусом: ' + playerData.invitesClaimed : '';
+}
+
+function claimInviteBonus() {
+    ensureInviteDefaults();
+    const today = new Date().toDateString();
+    if (playerData.inviteBonusDay === today) {
+        try { if (typeof showMiniToast === 'function') showMiniToast('🎁 Бонус за сегодня уже забран! Приходи завтра'); } catch (e) {}
+        return;
+    }
+    let amount = 150;
+    try { if (playerData.isVIP) amount = Math.floor(amount * 1.5); } catch (e) {}
+    playerData.inviteBonusDay = today;
+    playerData.invitesClaimed = (playerData.invitesClaimed || 0) + 1;
+    try {
+        if (typeof updateBalance === 'function') updateBalance(playerData.balance + amount);
+        if (typeof addXP === 'function') addXP(10);
+    } catch (e) {}
+    if (typeof celebrateReward === 'function') { try { celebrateReward(); } catch (e) {} }
+    g2Save();
+    renderInviteUI();
+    try { if (typeof showMiniToast === 'function') showMiniToast('👥 Друг приглашён! +' + amount + ' 💎'); } catch (e) {}
+    try { showModalMessage('👥 Приглашение', 'Бонус за друга: +' + amount + ' Bramiki 💎\nВсего друзей с бонусом: ' + playerData.invitesClaimed + '\nПриходи завтра за новым бонусом!'); } catch (e) {}
+}
+
+// Экспорты
+window.startCatCatch = startCatCatch;
+window.stopCatCatch = stopCatCatch;
+window.startDodge = startDodge;
+window.stopDodge = stopDodge;
+window.claimInviteBonus = claimInviteBonus;
+window.renderInviteUI = renderInviteUI;
+window.__bmGames2 = {
+    getScore: function (game) {
+        if (game === 'cat') return { score: catGame.score, done: !catGame.running && catGame.started, running: catGame.running };
+        if (game === 'dodge') return { score: Math.floor(dodge.score), done: !dodge.running && dodge.started, running: dodge.running, lives: dodge.lives };
+        return null;
+    },
+    invite: function () { return { day: (typeof playerData !== 'undefined' && playerData) ? playerData.inviteBonusDay : '', count: (typeof playerData !== 'undefined' && playerData) ? (playerData.invitesClaimed || 0) : 0, balance: (typeof playerData !== 'undefined' && playerData) ? playerData.balance : 0 }; }
+};
+
+// Инициализация сетки и интерфейса
+(function games2Boot() {
+    let tries = 0;
+    const iv = setInterval(function () {
+        tries++;
+        let ok = false;
+        try { ok = (typeof playerData !== 'undefined' && !!playerData && !!g2El('catchGrid')); } catch (e) {}
+        if (ok || tries > 60) {
+            clearInterval(iv);
+            try { buildCatGrid(); } catch (e) {}
+            try { dodgeInitBg(); drawDodge(performance.now()); } catch (e) {}
+            try { renderInviteUI(); } catch (e) {}
+            try { g2RefreshBests(); } catch (e) {}
+        }
+    }, 300);
+})();
+
+</script>
+    <script>
         const tg = (typeof window.Telegram !== 'undefined' && window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
         let hasCloud = false;
         if (tg) { try { const v = parseFloat(tg.version); hasCloud = !!tg.CloudStorage && (isNaN(v) || v >= 6.9); } catch (e) { hasCloud = false; } }
@@ -2685,7 +3329,7 @@ window.__pet3d = {
 
         let playerData = {
             balance: 100,
-            stats: { gamesPlayed: 0, tetrisRecord: 0, slotsWins: 0, memoryWins: 0, gachaSpins: 0, snakeRecord: 0, score2048Best: 0, minesWins: 0, duelWins: 0 },
+            stats: { gamesPlayed: 0, tetrisRecord: 0, slotsWins: 0, memoryWins: 0, gachaSpins: 0, snakeRecord: 0, score2048Best: 0, minesWins: 0, duelWins: 0, catBest: 0, dodgeBest: 0 },
             achievements: [],
             claimedAchievements: [],
             tasks: {},
@@ -2729,7 +3373,9 @@ window.__pet3d = {
             duelGamesWon: [],
             activeTheme: "",
             petAccessories: [],
-            petAccessory: ""
+            petAccessory: "",
+            inviteBonusDay: "",
+            invitesClaimed: 0
         };
 
         let lastBalance = 100;
@@ -2774,6 +3420,10 @@ window.__pet3d = {
             if (typeof playerData.lastFortuneClaim !== 'string') playerData.lastFortuneClaim = "";
             if (!Array.isArray(playerData.petAccessories)) playerData.petAccessories = [];
             if (typeof playerData.petAccessory !== 'string') playerData.petAccessory = "";
+            if (typeof playerData.inviteBonusDay !== 'string') playerData.inviteBonusDay = "";
+            if (typeof playerData.invitesClaimed !== 'number') playerData.invitesClaimed = 0;
+            if (typeof playerData.stats.catBest !== 'number') playerData.stats.catBest = 0;
+            if (typeof playerData.stats.dodgeBest !== 'number') playerData.stats.dodgeBest = 0;
             if (typeof playerData.xp !== 'number') playerData.xp = 0;
             if (typeof playerData.playerLevel !== 'number' || playerData.playerLevel < 1) playerData.playerLevel = 1;
             if (typeof playerData.lastDailyClaim !== 'string') playerData.lastDailyClaim = "";
@@ -3238,7 +3888,9 @@ window.__pet3d = {
             { id: "theme_first", icon: "🎨", title: "Дизайнер", desc: "Купите любую тему приложения", check: () => (playerData.ownedThemes || []).length > 1, reward: 200 },
             { id: "duel_first", icon: "⚔️", title: "Первая победа", desc: "Победите бота в батле", check: (s) => (s.duelWins || 0) >= 1, reward: 100 },
             { id: "duel_5", icon: "🏆", title: "Боец", desc: "Выиграйте 5 батлов", check: (s) => (s.duelWins || 0) >= 5, reward: 400 },
-            { id: "duel_variety", icon: "🌟", title: "Универсал", desc: "Победите в батлах в 3 разных играх", check: () => (playerData.duelGamesWon || []).length >= 3, reward: 300 }
+            { id: "duel_variety", icon: "🌟", title: "Универсал", desc: "Победите в батлах в 3 разных играх", check: () => (playerData.duelGamesWon || []).length >= 3, reward: 300 },
+            { id: "cat_150", icon: "🐱", title: "Охотник за котами", desc: "Наберите 150 очков в «Поймай кота»", check: (s) => (s.catBest || 0) >= 150, reward: 150 },
+            { id: "dodge_300", icon: "🚀", title: "Звёздный пилот", desc: "Наберите 300 очков в «Уклонении»", check: (s) => (s.dodgeBest || 0) >= 300, reward: 200 }
         ];
 
         function renderAchievements() {
@@ -3457,6 +4109,12 @@ window.__pet3d = {
             ],
             clicker: [
                 { name: "TurboFinger", score: 5000 }, { name: "BramikiKing", score: 3200 }, { name: "Кликермен", score: 1500 }
+            ],
+            cat: [
+                { name: "CatCatcher", score: 420 }, { name: "Мурзик", score: 330 }, { name: "BramikiKing", score: 260 }
+            ],
+            dodge: [
+                { name: "StarPilot", score: 900 }, { name: "BramikiKing", score: 640 }, { name: "Ас", score: 480 }
             ]
         };
 
@@ -3498,6 +4156,12 @@ window.__pet3d = {
             } else if (currentRatingGame === 'clicker') {
                 data = [...globalLeaderboard.clicker, { name: myName, score: playerData.clickCount || 0, isMe: true }];
                 scoreLabel = "кликов";
+            } else if (currentRatingGame === 'cat') {
+                data = [...globalLeaderboard.cat, { name: myName, score: playerData.stats.catBest || 0, isMe: true }];
+                scoreLabel = "очков";
+            } else if (currentRatingGame === 'dodge') {
+                data = [...globalLeaderboard.dodge, { name: myName, score: playerData.stats.dodgeBest || 0, isMe: true }];
+                scoreLabel = "очков";
             }
             
             data.sort((a, b) => b.score - a.score);
@@ -3627,9 +4291,12 @@ window.__pet3d = {
                 ctx.translate(centerX, centerY);
                 ctx.rotate(startAngle + angleStep / 2);
                 ctx.textAlign = "right";
-                ctx.fillStyle = "#000";
-                ctx.font = "bold 9px Arial";
-                ctx.fillText(rarities[i].name, radius - 12, 3);
+                const segIcon = (typeof MEME_ICONS !== 'undefined' && MEME_ICONS[i]) ? MEME_ICONS[i] : rarities[i].name;
+                ctx.font = "20px Arial";
+                ctx.shadowColor = "rgba(255,255,255,0.95)";
+                ctx.shadowBlur = 7;
+                ctx.fillText(segIcon, radius - 13, 7);
+                ctx.shadowBlur = 0;
                 ctx.restore();
             }
         }
@@ -4122,16 +4789,17 @@ window.__pet3d = {
                 document.getElementById('profileId').innerText = user.id;
                 if (user.photo_url) document.getElementById('profileAvatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
                 if (!playerData.playerName) playerData.playerName = user.first_name || "Игрок";
-                document.getElementById('refLink').innerText = `https://t.me/Memacikis_bot?start=ref_${user.id}`;
+                const rl1 = document.getElementById('refLink'); if (rl1) rl1.innerText = `https://t.me/Memacikis_bot?start=ref_${user.id}`;
             } else {
                 document.getElementById('userName').innerText = "Гость";
                 document.getElementById('profileName').innerText = "Гость";
-                document.getElementById('refLink').innerText = `https://t.me/Memacikis_bot?start=ref_123`;
+                const rl2 = document.getElementById('refLink'); if (rl2) rl2.innerText = `https://t.me/Memacikis_bot?start=ref_123`;
             }
         }
 
         function shareRef() {
-            const link = document.getElementById('refLink').innerText;
+            const rl = document.getElementById('refLink');
+            const link = rl ? rl.innerText : "https://t.me/Memacikis_bot";
             const text = "🤖 Добро пожаловать в BrosMemos!\n\n👥 Позови друга — пусть смеемся вместе с тобой!\n\n👇 Жми сюда:\n" + link;
             const shareUrl = `https://t.me/share/url?url=&text=${encodeURIComponent(text)}`;
             if (tg && tg.openTelegramLink) { tg.openTelegramLink(shareUrl); return; }
@@ -4155,6 +4823,9 @@ window.__pet3d = {
             if (id === 'bonusTab') { if (typeof renderBonusTab === 'function') renderBonusTab(); if (typeof renderFortune === 'function') renderFortune(); if (typeof renderChestCard === 'function') renderChestCard(); }
             if (id === 'gacha' && typeof renderMemeCollection === 'function') renderMemeCollection();
             if (id === 'profile' && typeof renderXPUI === 'function') renderXPUI();
+            if (id === 'profile' && typeof renderInviteUI === 'function') { try { renderInviteUI(); } catch (e) {} }
+            if (id !== 'catGame' && typeof stopCatCatch === 'function') { try { stopCatCatch(true); } catch (e) {} }
+            if (id !== 'dodgeGame' && typeof stopDodge === 'function') { try { stopDodge(true); } catch (e) {} }
             if (typeof bmOnTabChange === 'function') { try { bmOnTabChange(id); } catch (e) {} }
         }
 
