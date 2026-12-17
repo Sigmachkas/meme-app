@@ -733,6 +733,46 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
 .wheel-container{filter:drop-shadow(0 0 26px rgba(255,201,60,.28))}
 #wheelCanvas{box-shadow:0 0 0 3px rgba(255,255,255,.10),inset 0 0 24px rgba(0,0,0,.35)}
 
+/* ---------- Прыжок кота ---------- */
+.flappy-canvas{flex-shrink:0;width:100%;max-width:400px;height:auto;aspect-ratio:3/4;border-radius:22px;border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 38px rgba(0,0,0,.5),0 0 0 4px rgba(110,203,255,.16),0 0 34px rgba(110,203,255,.28);margin:10px 0 2px;touch-action:none;background:#6ecbff}
+/* ---------- Блэкджек ---------- */
+.bj-table{flex-shrink:0;width:100%;max-width:400px;margin-top:12px;padding:16px 12px 14px;border-radius:24px;background:radial-gradient(ellipse at 50% 30%,#1d7a4a 0%,#14532d 55%,#0b3d20 100%);border:2px solid rgba(255,255,255,.16);box-shadow:var(--shadow-lg),inset 0 0 40px rgba(0,0,0,.35)}
+.bj-row-info{display:flex;justify-content:space-between;font-size:13px;color:#dff5e6;font-weight:700;padding:0 4px}
+.bj-hand{display:flex;gap:8px;justify-content:center;min-height:96px;align-items:center;padding:8px 0;flex-wrap:wrap}
+.bj-empty{color:rgba(255,255,255,.45);font-size:26px}
+.bj-msg{text-align:center;font-weight:800;font-size:14px;color:#fff;min-height:22px;padding:2px 6px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.bj-card{width:62px;height:88px;border-radius:10px;background:linear-gradient(160deg,#ffffff,#e8e6f5);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.08);position:relative;color:#232038;animation:bjDeal .38s cubic-bezier(.34,1.4,.64,1) both;transform-origin:50% 100%}
+.bj-card.red{color:#d92b4f}
+.bj-card.black{color:#232038}
+.bj-card.back{background:repeating-linear-gradient(45deg,#5b4bc4 0 8px,#48399e 8px 16px);display:flex;align-items:center;justify-content:center}
+.bj-back-pattern{font-size:28px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.bj-card .bj-rank{position:absolute;top:5px;left:8px;font-weight:900;font-size:19px;line-height:1}
+.bj-card .bj-suit{position:absolute;top:23px;left:8px;font-size:15px;line-height:1}
+.bj-card .bj-suit.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;top:6px;left:0}
+@keyframes bjDeal{0%{transform:translateY(-42px) rotate(-8deg) scale(.7);opacity:0}100%{transform:translateY(0) rotate(0) scale(1);opacity:1}}
+.bj-chips{flex-shrink:0;display:flex;gap:10px;margin-top:14px;justify-content:center}
+.bj-chip{width:54px;height:54px;border-radius:50%;border:3px dashed rgba(255,255,255,.75);font-weight:900;font-size:16px;color:#fff;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff8fab,#d92b4f 70%);box-shadow:0 6px 14px rgba(0,0,0,.4);transition:transform .13s,box-shadow .13s}
+.bj-chip:nth-child(2){background:radial-gradient(circle at 35% 30%,#8fd0ff,#2470c9 70%)}
+.bj-chip:nth-child(3){background:radial-gradient(circle at 35% 30%,#ffe29a,#e8a00c 70%);color:#3a2400}
+.bj-chip:nth-child(4){background:radial-gradient(circle at 35% 30%,#3a3f5c,#171724 70%)}
+.bj-chip:active{transform:scale(.93)}
+.bj-chip.active{transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 8px 20px rgba(0,0,0,.5)}
+.bj-actions{flex-shrink:0;display:flex;gap:8px;width:100%;max-width:400px;margin-top:12px}
+.bj-actions .btn-main{flex:1;margin-top:0}
+.bj-actions .btn-main:disabled{opacity:.38;pointer-events:none}
+/* ---------- Трюки питомца ---------- */
+.pet-tricks-row{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.pet-trick-chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#e8eaf6;font-weight:700;font-size:13px;padding:9px 13px;border-radius:999px;cursor:pointer;transition:transform .15s,background .15s}
+.pet-trick-chip:active{transform:scale(.94)}
+.pet-trick-chip.random{background:linear-gradient(120deg,rgba(255,159,10,.28),rgba(255,107,53,.28));border-color:rgba(255,180,60,.55);color:#ffe1b0}
+.pet-tricks-count{font-size:12px;color:var(--gold)}
+.pet-zzz{position:absolute;top:10px;right:14px;z-index:5;font-weight:900;font-size:17px;color:#cfe4ff;text-shadow:0 2px 10px rgba(0,0,0,.6);animation:petZzzFloat 1.6s ease-in-out infinite}
+@keyframes petZzzFloat{0%,100%{transform:translateY(0) rotate(-4deg);opacity:.75}50%{transform:translateY(-7px) rotate(4deg);opacity:1}}
+/* ---------- 3D-колесо гачи ---------- */
+.wheel-3d-ctn{position:absolute;inset:-22px;z-index:2;pointer-events:none}
+.wheel-3d-ctn canvas{display:block;width:100%;height:100%}
+.wheel-container{width:292px;height:292px}
+
 </style>
 
     <div class="bm-bg" aria-hidden="true">
@@ -769,8 +809,8 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
             <button class="info-btn" onclick="showInfoModal()">i</button>
         </div>
         <h3 style="margin:0;">Колесо Фортуны</h3>
-        <div id="gachaGem3d" class="gacha-gem3d"><div class="pet3d-loading">💎</div></div>
         <div class="wheel-container">
+            <div id="wheel3dCtn" class="wheel-3d-ctn"></div>
             <div class="pointer"></div>
             <canvas id="wheelCanvas" class="wheel" width="260" height="260"></canvas>
             <canvas id="sparkCanvas"></canvas>
@@ -808,7 +848,7 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
         </div>
         <div class="profile-card" style="margin-top:12px;text-align:left;">
             <div style="font-weight:bold;margin-bottom:6px;">✨ Что нового</div>
-            <p style="font-size:12px;color:#aaa;margin:0;line-height:1.7;">🎁 Бонусы за вход 7 дней подряд<br>⚔️ Баттлы с ботом по каждой игре<br>🐍 Новая игра «Змейка»<br>🗂 Коллекция мемов из Гачи: собери все 20<br>⭐ Уровни игрока за игры и спины<br>🐾 Питомец: гладь и играй с ним!</p>
+            <p style="font-size:12px;color:#aaa;margin:0;line-height:1.7;">🎁 Бонусы за вход 7 дней подряд<br>⚔️ Баттлы с ботом по каждой игре<br>🐍 Новая игра «Змейка»<br>🗂 Коллекция мемов из Гачи: собери все 20<br>⭐ Уровни игрока за игры и спины<br>🐾 Питомец: гладь и играй с ним!<br>🐱 Поймай кота, 🚀 Уклонение, 🐱 Прыжок кота, 🃏 Блэкджек<br>🎡 Гача теперь с настоящим 3D-колесом!</p>
         </div>
     </div>
 
@@ -825,6 +865,8 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
             <div class="game-btn" onclick="showTab('clickerGame', this)">👆 Кликер</div>
             <div class="game-btn new-game" onclick="showTab('catGame', this); startCatCatch();">🐱 Поймай кота<span class="game-btn-sub">🏆 <span id="catBestMenu">0</span></span></div>
             <div class="game-btn new-game" onclick="showTab('dodgeGame', this); startDodge();">🚀 Уклонение<span class="game-btn-sub">🏆 <span id="dodgeBestMenu">0</span></span></div>
+            <div class="game-btn new-game" onclick="showTab('flappyGame', this); startFlappy();">🐱 Прыжок кота<span class="game-btn-sub">🏆 <span id="flappyBestMenu">0</span></span></div>
+            <div class="game-btn new-game" onclick="showTab('blackjackGame', this)">🃏 Блэкджек<span class="game-btn-sub">🏆 побед: <span id="bjWinsMenu">0</span></span></div>
         </div>
     </div>
 
@@ -854,6 +896,44 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
         <canvas id="dodgeCanvas" width="360" height="480" class="dodge-canvas"></canvas>
         <button id="dodgeStartBtn" class="btn-main" onclick="startDodge()">▶ Старт</button>
         <p class="game-hint">Веди корабль пальцем или стрелками ← →. Уклоняйся от метеоров ☄️ и собирай звёзды ⭐ (+5). У тебя 3 жизни!</p>
+    </div>
+
+    <!-- ПРЫЖОК КОТА (ФЛАППИ) -->
+    <div id="flappyGame" class="content hidden">
+        <button class="btn-back-arrow" onclick="stopFlappy(true); showTab('gamesMenu', this)">←</button>
+        <h3 style="margin:0;">🐱 Прыжок кота</h3>
+        <div class="catch-hud">
+            <div class="hud-pill">🧶 <span id="flappyScore">0</span></div>
+            <div class="hud-pill">🏆 <span id="flappyBest">0</span></div>
+        </div>
+        <canvas id="flappyCanvas" width="360" height="480" class="flappy-canvas"></canvas>
+        <button id="flappyStartBtn" class="btn-main" onclick="startFlappy()">▶ Старт</button>
+        <p class="game-hint">Тапай по экрану (или пробел), чтобы кот прыгал вверх. Пролетай в проёмы между клубками 🧶!</p>
+    </div>
+
+    <!-- БЛЭКДЖЕК -->
+    <div id="blackjackGame" class="content hidden">
+        <button class="btn-back-arrow" onclick="showTab('gamesMenu', this)">←</button>
+        <h3 style="margin:0;">🃏 Блэкджек</h3>
+        <div class="bj-table">
+            <div class="bj-row-info"><span>🃏 Дилер: <b id="bjDealerScore">?</b></span><span>🏆 Побед: <b id="bjWins">0</b></span></div>
+            <div id="bjDealerHand" class="bj-hand"></div>
+            <div id="bjMsg" class="bj-msg">Сделай ставку и нажми «Раздать»!</div>
+            <div id="bjPlayerHand" class="bj-hand"></div>
+            <div class="bj-row-info"><span>🐱 Ты: <b id="bjPlayerScore">0</b></span><span>Ставка: <b id="bjBetInfo">20 💎</b></span></div>
+        </div>
+        <div class="bj-chips" id="bjChips">
+            <button type="button" class="bj-chip" data-bet="10">10</button>
+            <button type="button" class="bj-chip active" data-bet="20">20</button>
+            <button type="button" class="bj-chip" data-bet="50">50</button>
+            <button type="button" class="bj-chip" data-bet="100">100</button>
+        </div>
+        <div class="bj-actions">
+            <button type="button" class="btn-main" id="bjDealBtn" onclick="bjDeal()">🃏 Раздать</button>
+            <button type="button" class="btn-main" id="bjHitBtn" onclick="bjHit()" disabled>➕ Ещё</button>
+            <button type="button" class="btn-main" id="bjStandBtn" onclick="bjStand()" disabled>✋ Хватит</button>
+        </div>
+        <p class="game-hint">Набери 21 или ближе, чем дилер. Блэкджек платит 3:2, победа — 2:1, ничья возвращает ставку. Дилер стоит на 17.</p>
     </div>
 
     <!-- ТЕТРИС -->
@@ -985,6 +1065,7 @@ body[data-theme="gold"] .nav { background: rgba(30, 22, 4, 0.78); }
             <span class="rating-tab" onclick="switchRating('clicker')" id="rtClicker">👆 Кликер</span>
             <span class="rating-tab" onclick="switchRating('cat')" id="rtCat">🐱 Кот</span>
             <span class="rating-tab" onclick="switchRating('dodge')" id="rtDodge">🚀 Уклонение</span>
+            <span class="rating-tab" onclick="switchRating('flappy')" id="rtFlappy">🐱 Прыжок</span>
         </div>
         <div class="tasks-section" id="leaderboardList"></div>
         <button class="btn-main" id="battleBtn" onclick="startBattleForRating()">⚔️ Баттл</button>
@@ -1574,8 +1655,8 @@ function playWithPet() {
 // ---------- ЧТО НОВОГО (один раз) ----------
 function showWhatsNewOnce() {
     try {
-        if (localStorage.getItem('brosmemos_v3_seen')) return;
-        localStorage.setItem('brosmemos_v3_seen', '1');
+        if (localStorage.getItem('brosmemos_v4_seen')) return;
+        localStorage.setItem('brosmemos_v4_seen', '1');
     } catch (e) { /* localStorage недоступен — просто покажем */ }
     setTimeout(() => {
         showModalMessage('✨ Что нового в BrosMemos!',
@@ -1586,6 +1667,9 @@ function showWhatsNewOnce() {
             '⭐ Уровни игрока за игры и спины\n' +
             '🐾 Питомец ожил: гладь и играй с ним!\n' +
             '🐱 А ещё твой кот теперь в 3D! Крути его пальцем в вкладке «Питомец», делай трюки и наряжай: колпак, бантик, очки и корона 👑\n' +
+            '🐱 Прыжок кота и 🃏 Блэкджек — две новые игры!\n' +
+            '🤸 У кота 7 новых трюков и кнопка «📸 Фото»!\n' +
+            '🎡 Колесо гачи теперь настоящее 3D!\n' +
             '🎁 Сундук удачи с гарантированным мемом\n' +
             '🎨 Темы приложения в магазине\n' +
             '🔮 Предсказание дня, конфетти и новый дизайн!');
@@ -1943,7 +2027,8 @@ const BATTLE_META = {
     minesweeper: { tab: 'minesweeperGame', bot: '💣 SapperBot', title: '💣 Сапёр', unit: '% поля' },
     clicker: { tab: 'clickerGame', bot: '👆 TurboBot', title: '👆 Кликер', unit: 'кликов' },
     cat: { tab: 'catGame', bot: '🐱 CatBot', title: '🐱 Поймай кота', unit: 'очков' },
-    dodge: { tab: 'dodgeGame', bot: '🚀 PilotBot', title: '🚀 Уклонение', unit: 'очков' }
+    dodge: { tab: 'dodgeGame', bot: '🚀 PilotBot', title: '🚀 Уклонение', unit: 'очков' },
+    flappy: { tab: 'flappyGame', bot: '🐱 FlyBot', title: '🐱 Прыжок кота', unit: 'клубков' }
 };
 
 let battle = null;
@@ -2030,6 +2115,7 @@ function resolveBattle(playerWon, forfeit) {
     try { if (b.game === 'tetris' && typeof stopTetris === 'function') stopTetris(); } catch (e) { }
     try { if (b.game === 'cat' && typeof stopCatCatch === 'function') stopCatCatch(true); } catch (e) { }
     try { if (b.game === 'dodge' && typeof stopDodge === 'function') stopDodge(true); } catch (e) { }
+    try { if (b.game === 'flappy' && typeof stopFlappy === 'function') stopFlappy(true); } catch (e) { }
     if (typeof playerData === 'undefined') return;
     playerData.stats.duelWins = (playerData.stats.duelWins || 0) + (playerWon ? 1 : 0);
     if (!playerData.duelGamesWon) playerData.duelGamesWon = [];
@@ -2062,6 +2148,7 @@ function cancelBattle() {
     try { if (b.game === 'tetris' && typeof stopTetris === 'function') stopTetris(); } catch (e) { }
     try { if (b.game === 'cat' && typeof stopCatCatch === 'function') stopCatCatch(true); } catch (e) { }
     try { if (b.game === 'dodge' && typeof stopDodge === 'function') stopDodge(true); } catch (e) { }
+    try { if (b.game === 'flappy' && typeof stopFlappy === 'function') stopFlappy(true); } catch (e) { }
 }
 
 function startBattleByGame(game) {
@@ -2074,6 +2161,7 @@ function startBattleByGame(game) {
     else if (game === 'clicker') startClickerBattle();
     else if (game === 'cat') startCatBattle();
     else if (game === 'dodge') startDodgeBattle();
+    else if (game === 'flappy') startFlappyBattle();
 }
 
 // ---------- БАТТЛ: МЕМОРИ (гонка пар с ботом) ----------
@@ -2395,6 +2483,26 @@ function startDodgeBattle() {
     });
 }
 
+// ---------- БАТТЛ: ПРЫЖОК КОТА (кто пролетит больше клубков) ----------
+function startFlappyBattle() {
+    if (typeof startFlappy !== 'function') return;
+    startFlappy();
+    battle.extra.botTickAt = 0;
+    battle.extra.poll = battleEvery(400, () => {
+        if (!battle || battle.game !== 'flappy') return;
+        const st = (window.__bmGames3 && window.__bmGames3.getScore) ? window.__bmGames3.getScore('flappy') : null;
+        if (st) battle.playerScore = st.score;
+        const now = Date.now();
+        if (!battle.extra.botTickAt) battle.extra.botTickAt = now + 1400 + Math.random() * 900;
+        if (now >= battle.extra.botTickAt) {
+            battle.botScore += 1;
+            battle.extra.botTickAt = now + 1500 + Math.random() * 1100;
+        }
+        updateBattleHud();
+        if (st && st.done) resolveBattle(battle.playerScore > battle.botScore);
+    });
+}
+
 // Экспорт для основного скрипта и inline-обработчиков
 window.bmFloatText = bmFloatText;
 window.bmOnTabChange = bmOnTabChange;
@@ -2441,6 +2549,7 @@ function ensurePetAccDefaults() {
         if (typeof playerData === "undefined" || !playerData) return;
         if (!Array.isArray(playerData.petAccessories)) playerData.petAccessories = [];
         if (typeof playerData.petAccessory !== "string") playerData.petAccessory = "";
+        if (typeof playerData.tricksDone !== "number") playerData.tricksDone = 0;
     } catch (e) {}
 }
 
@@ -2454,19 +2563,22 @@ function insertPet3DUI() {
     wrap.className = "pet3d-wrap";
     wrap.innerHTML =
         '<div class="pet3d-title">🐱 Твой кот в 3D — крути пальцем!</div>' +
-        '<div id="pet3dCtn" class="pet3d-ctn"><div class="pet3d-loading">Загружаем 3D…</div></div>' +
+        '<div id="pet3dCtn" class="pet3d-ctn"><div class="pet3d-loading">Загружаем 3D…</div><div id="petZzz" class="pet-zzz" hidden>💤 Zzz…</div></div>' +
         '<div class="pet3d-row">' +
-          '<button type="button" class="btn-main pet3d-btn" id="pet3dTrickBtn">🤸 Трюк!</button>' +
-          '<button type="button" class="btn-main pet3d-btn" id="pet3dPatBtn" style="background:var(--success);">💖 Погладить кота</button>' +
+          '<button type="button" class="btn-main pet3d-btn" id="pet3dPatBtn" style="background:var(--success);">💖 Погладить</button>' +
+          '<button type="button" class="btn-main pet3d-btn" id="pet3dPhotoBtn" style="background:linear-gradient(135deg,#ff8fab,#ff6b9d);">📸 Фото кота</button>' +
         '</div>' +
+        '<div class="pet3d-title" style="margin-top:10px;">🤸 Трюки <span id="petTricksCount" class="pet-tricks-count"></span></div>' +
+        '<div id="petTricksRow" class="pet-tricks-row"></div>' +
         '<div class="pet3d-title" style="margin-top:10px;">👗 Аксессуары</div>' +
         '<div id="petAccRow" class="pet-acc-row"></div>';
     petTab.insertBefore(wrap, container.nextSibling);
-    const trickBtn = document.getElementById("pet3dTrickBtn");
-    if (trickBtn) trickBtn.addEventListener("click", function () { pet3dTrick(); });
     const patBtn = document.getElementById("pet3dPatBtn");
     if (patBtn) patBtn.addEventListener("click", function () { pet3dPat(); });
+    const photoBtn = document.getElementById("pet3dPhotoBtn");
+    if (photoBtn) photoBtn.addEventListener("click", function () { pet3dPhoto(); });
     renderPetAccessories();
+    renderPetTricks();
 }
 
 function renderPetAccessories() {
@@ -2509,11 +2621,77 @@ function buyOrEquipAccessory(acc) {
     try { if (typeof showMiniToast === "function") showMiniToast(msg); } catch (e) {}
 }
 
+const PET_TRICKS = [
+    { id: "somersault", label: "🤸 Кувырок", dur: 950, phrase: "Мяу! Кувырок! 🤸" },
+    { id: "jump", label: "🐾 Прыжок", dur: 650, phrase: "Прыг-скок! 🐾" },
+    { id: "bow", label: "🙇 Поклон", dur: 1100, phrase: "Ваш кот к вашим услугам 🙇" },
+    { id: "headspin", label: "🦉 Голова на 360°", dur: 1000, phrase: "У меня голова крутится… 🦉" },
+    { id: "backflip", label: "🤹 Сальто", dur: 1100, phrase: "Сальто назад! 🤹" },
+    { id: "paw", label: "👋 Помахать лапой", dur: 1400, phrase: "Привет! 👋" },
+    { id: "sleep", label: "💤 Спать", dur: 4000, phrase: "Zzz… 💤" }
+];
+
+function renderPetTricks() {
+    ensurePetAccDefaults();
+    const row = document.getElementById("petTricksRow");
+    const cnt = document.getElementById("petTricksCount");
+    if (cnt) cnt.innerText = playerData.tricksDone ? "· выполнено: " + playerData.tricksDone : "";
+    if (!row) return;
+    row.innerHTML = "";
+    PET_TRICKS.forEach(function (tr) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pet-trick-chip";
+        btn.innerText = tr.label;
+        btn.addEventListener("click", function () { performTrick(tr.id); });
+        row.appendChild(btn);
+    });
+    const rnd = document.createElement("button");
+    rnd.type = "button";
+    rnd.className = "pet-trick-chip random";
+    rnd.innerText = "🎲 Случайно";
+    rnd.addEventListener("click", function () { pet3dTrick(); });
+    row.appendChild(rnd);
+}
+
+function performTrick(type) {
+    const def = PET_TRICKS.find(function (t) { return t.id === type; });
+    if (!def) return;
+    const now = performance.now();
+    if (pet3dState.trick && now < pet3dState.trick.until && type !== "sleep") return;
+    pet3dState.trick = { type: type, start: now, dur: def.dur, until: now + def.dur, startRot: pet3dState.dragRotY };
+    const zzz = document.getElementById("petZzz");
+    if (zzz) zzz.hidden = type !== "sleep";
+    if (type === "jump") pet3dJump();
+    if (type === "somersault") pet3dState.jumpUntil = now + 750;
+    if (type === "backflip") pet3dState.jumpUntil = now + 1050;
+    try { if (typeof setPetPhrase === "function") setPetPhrase(def.phrase); } catch (e) {}
+    ensurePetAccDefaults();
+    try {
+        playerData.tricksDone = (playerData.tricksDone || 0) + 1;
+        if (typeof savePlayerData === "function") savePlayerData();
+        if (typeof renderAchievements === "function") renderAchievements();
+    } catch (e) {}
+    renderPetTricks();
+}
+
 function pet3dTrick() {
-    pet3dState.trickUntil = performance.now() + 950;
-    pet3dState.trickStartRot = pet3dState.dragRotY;
+    const def = PET_TRICKS[Math.floor(Math.random() * (PET_TRICKS.length - 1))]; // без сна случайно
+    performTrick(def.id);
+}
+
+function pet3dPhoto() {
+    if (!pet3d || !pet3d.renderer) {
+        try { if (typeof showMiniToast === "function") showMiniToast("3D ещё загружается…"); } catch (e) {}
+        return;
+    }
     pet3dJump();
-    try { if (typeof setPetPhrase === "function") setPetPhrase("Мяу! Кувырок! 🤸"); } catch (e) {}
+    try {
+        const url = pet3d.renderer.domElement.toDataURL("image/png");
+        showModalMessage("📸 Фото кота", "");
+        const t = document.getElementById("customModalText");
+        if (t) t.innerHTML = '<img src="' + url + '" style="width:100%;border-radius:14px;display:block;margin-bottom:10px;">Красавчик в 3D! 😸<br><a href="' + url + '" download="brosmemos-cat.png" style="display:inline-block;margin-top:8px;background:var(--accent);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;text-decoration:none;">⬇ Скачать фото</a>';
+    } catch (e) {}
 }
 
 function pet3dJump() { pet3dState.jumpUntil = performance.now() + 550; }
@@ -2548,6 +2726,8 @@ function bmSyncPet3D(force) {
 
 function buildCat3D(THREE) {
     const cat = new THREE.Group();
+    const flip = new THREE.Group(); flip.position.y = 1.0; cat.add(flip);
+    const root = new THREE.Group(); root.position.y = -1.0; flip.add(root);
     const furMats = [], bellyMats = [];
     function furMat(hex) { const m = new THREE.MeshStandardMaterial({ color: hex, flatShading: true, roughness: 0.85 }); furMats.push(m); return m; }
     function bellyMat(hex) { const m = new THREE.MeshStandardMaterial({ color: hex, flatShading: true, roughness: 0.9 }); bellyMats.push(m); return m; }
@@ -2562,16 +2742,19 @@ function buildCat3D(THREE) {
 
     // Тело
     const body = M(new THREE.SphereGeometry(0.62, 8, 6), fur, 0, 0.72, 0);
-    body.scale.set(1, 0.88, 0.92); cat.add(body);
+    body.scale.set(1, 0.88, 0.92); root.add(body);
     const bel = M(new THREE.SphereGeometry(0.46, 8, 6), belly, 0, 0.62, 0.3);
-    bel.scale.set(0.85, 0.8, 0.7); cat.add(bel);
-    // Лапы
-    [[-0.34, 0.32], [0.34, 0.32], [-0.34, -0.34], [0.34, -0.34]].forEach(function (p) {
-        const leg = M(new THREE.CylinderGeometry(0.13, 0.16, 0.52, 6), fur, p[0], 0.28, p[1]); cat.add(leg);
-        const paw = M(new THREE.SphereGeometry(0.17, 7, 5), belly, p[0], 0.09, p[1] + 0.06); paw.scale.set(1, 0.6, 1.1); cat.add(paw);
+    bel.scale.set(0.85, 0.8, 0.7); root.add(bel);
+    // Лапы (передние — группами от плеча, чтобы махать лапой)
+    const frontLegs = [];
+    [[-0.34, 0.32], [0.34, 0.32], [-0.34, -0.34], [0.34, -0.34]].forEach(function (p, idx) {
+        const legG = new THREE.Group(); legG.position.set(p[0], 0.52, p[1]); root.add(legG);
+        legG.add(M(new THREE.CylinderGeometry(0.13, 0.16, 0.52, 6), fur, 0, -0.24, 0));
+        const paw = M(new THREE.SphereGeometry(0.17, 7, 5), belly, 0, -0.43, 0.06); paw.scale.set(1, 0.6, 1.1); legG.add(paw);
+        if (idx < 2) frontLegs.push(legG);
     });
     // Голова
-    const head = new THREE.Group(); head.position.set(0, 1.5, 0.22); cat.add(head);
+    const head = new THREE.Group(); head.position.set(0, 1.5, 0.22); root.add(head);
     head.add(M(new THREE.SphereGeometry(0.62, 9, 7), fur, 0, 0, 0));
     // Грива льва (для lvl 21+)
     const maneMat = new THREE.MeshStandardMaterial({ color: st0.mane, flatShading: true, roughness: 0.9 });
@@ -2607,7 +2790,7 @@ function buildCat3D(THREE) {
     collar.rotation.x = Math.PI / 2 - 0.25; head.add(collar);
     head.add(M(new THREE.SphereGeometry(0.11, 7, 5), gold, 0, -0.68, 0.42));
     // Хвост (сегменты вверх)
-    const tail = new THREE.Group(); tail.position.set(0.2, 0.85, -0.55); cat.add(tail);
+    const tail = new THREE.Group(); tail.position.set(0.2, 0.85, -0.55); root.add(tail);
     let tp = tail;
     for (let i = 0; i < 3; i++) {
         const seg = new THREE.Group(); seg.position.set(0, i === 0 ? 0 : 0.34, i === 0 ? 0 : -0.08); tp.add(seg);
@@ -2647,7 +2830,7 @@ function buildCat3D(THREE) {
         crown.add(M(new THREE.SphereGeometry(0.045, 6, 4), [red, pink, white, dark, gold][i], Math.cos(a) * 0.36, 0.1, Math.sin(a) * 0.36));
     }
     head.add(crown); acc.crown = crown;
-    return { cat: cat, head: head, tail: tail, eyes: eyes, mane: mane, maneMat: maneMat, acc: acc, furMats: furMats, bellyMats: bellyMats };
+    return { cat: cat, flip: flip, frontLegs: frontLegs, head: head, tail: tail, eyes: eyes, mane: mane, maneMat: maneMat, acc: acc, furMats: furMats, bellyMats: bellyMats };
 }
 
 async function initPet3DScene() {
@@ -2665,7 +2848,8 @@ async function initPet3DScene() {
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(W, H);
-        ctn.innerHTML = "";
+        const loadEl = ctn.querySelector(".pet3d-loading");
+        if (loadEl) loadEl.remove();
         ctn.appendChild(renderer.domElement);
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 50);
@@ -2718,31 +2902,54 @@ function pet3dAnimate(now) {
     if (!tab || tab.classList.contains("hidden")) return; // рендерим только на вкладке питомца
     const t = now * 0.001;
     const cat = pet3d.cat;
-    // Вращение: перетаскивание + трюк
-    if (now < pet3dState.trickUntil) {
-        const p = 1 - (pet3dState.trickUntil - now) / 950;
-        pet3dState.dragRotY = pet3dState.trickStartRot + p * Math.PI * 2;
-        pet3dState.targetRotY = pet3dState.dragRotY;
+    // Вращение: перетаскивание + активный трюк
+    let trickP = -1, trickType = null;
+    if (pet3dState.trick && now < pet3dState.trick.until) {
+        trickP = Math.min(1, Math.max(0, (now - pet3dState.trick.start) / pet3dState.trick.dur));
+        trickType = pet3dState.trick.type;
+        if (trickType === "somersault") {
+            pet3dState.dragRotY = pet3dState.trick.startRot + trickP * Math.PI * 2;
+            pet3dState.targetRotY = pet3dState.dragRotY;
+        }
     } else {
+        if (pet3dState.trick) {
+            pet3dState.trick = null;
+            const zzz = document.getElementById("petZzz");
+            if (zzz) zzz.hidden = true;
+            if (pet3d.flip) pet3d.flip.rotation.x = 0;
+            if (pet3d.head) pet3d.head.rotation.y = 0;
+            if (pet3d.frontLegs) pet3d.frontLegs.forEach(function (l) { l.rotation.x = 0; });
+        }
         pet3dState.dragRotY += (pet3dState.targetRotY - pet3dState.dragRotY) * 0.12;
     }
     cat.rotation.y = pet3dState.dragRotY;
     // Прыжок / подпрыгивание
     let jumpY = Math.abs(Math.sin(t * 2.2)) * 0.07;
     if (now < pet3dState.jumpUntil) {
-        const p = 1 - (pet3dState.jumpUntil - now) / 550;
-        jumpY += Math.sin(p * Math.PI) * 0.55;
+        const p = Math.min(1, Math.max(0, 1 - (pet3dState.jumpUntil - now) / 750));
+        jumpY += Math.sin(p * Math.PI) * (trickType === "backflip" ? 0.8 : 0.55);
     }
     cat.position.y = jumpY;
-    // Голова: наклон от настроения, покачивание
-    pet3d.head.rotation.x = (pet3d._sad ? 0.3 : 0.02) + Math.sin(t * 1.6) * 0.04;
+    // Трюковые надбавки к поворотам
+    let headTiltX = (pet3d._sad ? 0.3 : 0.02) + Math.sin(t * 1.6) * 0.04;
+    let headRotY = 0;
+    if (trickType === "bow") headTiltX += Math.sin(trickP * Math.PI) * 0.55;
+    if (trickType === "sleep") headTiltX += 0.32;
+    if (trickType === "headspin") headRotY = trickP * Math.PI * 2;
+    if (trickType === "backflip" && pet3d.flip) pet3d.flip.rotation.x = -trickP * Math.PI * 2;
+    if (trickType === "paw" && pet3d.frontLegs && pet3d.frontLegs[1]) {
+        pet3d.frontLegs[1].rotation.x = -0.9 + Math.sin(trickP * Math.PI * 6) * 0.45 * Math.sin(trickP * Math.PI);
+    }
+    // Голова: наклон от настроения, покачивание + трюк
+    pet3d.head.rotation.x = headTiltX;
+    pet3d.head.rotation.y = headRotY;
     pet3d.head.rotation.z = Math.sin(t * 1.1) * 0.05;
     // Хвост виляет
     pet3d.tail.rotation.z = Math.sin(t * 3.2) * 0.28;
     pet3d.tail.rotation.x = Math.sin(t * 2.1) * 0.08;
-    // Моргание
+    // Моргание (во сне глаза закрыты)
     if (now > pet3dState.blinkAt) pet3dState.blinkAt = now + 2200 + Math.random() * 2000;
-    const blink = (now > pet3dState.blinkAt - 130 && now < pet3dState.blinkAt) ? 0.12 : 1;
+    const blink = trickType === "sleep" ? 0.08 : ((now > pet3dState.blinkAt - 130 && now < pet3dState.blinkAt) ? 0.12 : 1);
     pet3d.eyes.forEach(function (e) { e.scale.y = blink; });
     // Блёстки парят
     pet3d.sparkles.forEach(function (s, i) {
@@ -2762,80 +2969,165 @@ function pet3dAnimate(now) {
 function bmInitPet3D() {
     insertPet3DUI();
     initPet3DScene();
-    initGachaGem();
+    initWheel3D();
     setInterval(function () { try { bmSyncPet3D(false); } catch (e) {} }, 1200);
 }
 
-// ---------- 3D-КРИСТАЛЛ НАД ГАЧЕЙ ----------
-let gem3d = null;
-async function initGachaGem() {
-    const ctn = document.getElementById("gachaGem3d");
-    if (!ctn || gem3d) return;
+// ---------- 3D-КОЛЕСО ГАЧИ (диск с текстурой секторов, обод, шипы, хаб) ----------
+let wheel3d = null;
+
+function wheelBezierEase(x) {
+    const p1x = 0.17, p1y = 0.67, p2x = 0.12, p2y = 0.99;
+    let lo = 0, hi = 1, t = x;
+    for (let i = 0; i < 26; i++) {
+        t = (lo + hi) / 2;
+        const mt = 1 - t;
+        const cx = 3 * mt * mt * t * p1x + 3 * mt * t * t * p2x + t * t * t;
+        if (cx < x) lo = t; else hi = t;
+    }
+    const mt = 1 - t;
+    return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
+}
+
+function drawWheelTextureCanvas() {
+    let rar = null;
+    try { rar = rarities; } catch (e) {}
+    if (!rar || !rar.length) return null;
+    const S = 512, cv = document.createElement("canvas");
+    cv.width = S; cv.height = S;
+    const c = cv.getContext("2d");
+    const cx = S / 2, cy = S / 2, radius = S / 2;
+    const step = (Math.PI * 2) / rar.length;
+    let icons = null;
+    try { icons = MEME_ICONS; } catch (e) {}
+    for (let i = 0; i < rar.length; i++) {
+        const a0 = i * step, a1 = a0 + step;
+        c.beginPath();
+        c.moveTo(cx, cy);
+        c.arc(cx, cy, radius, a0, a1);
+        c.closePath();
+        c.fillStyle = rar[i].color;
+        c.fill();
+        c.strokeStyle = "rgba(20,16,40,0.55)";
+        c.lineWidth = 3;
+        c.stroke();
+        c.save();
+        c.translate(cx, cy);
+        c.rotate(a0 + step / 2);
+        c.textAlign = "right";
+        c.font = "42px Arial";
+        c.shadowColor = "rgba(255,255,255,0.95)";
+        c.shadowBlur = 12;
+        c.fillText((icons && icons[i]) ? icons[i] : rar[i].name, radius - 24, 15);
+        c.restore();
+    }
+    return cv;
+}
+
+function wheel3dSpin(deltaRad, fromModRad, toModRad) {
+    if (!wheel3d) return false;
+    wheel3d.anim = {
+        start: performance.now(), dur: 5000,
+        from: -fromModRad, to: -(fromModRad + deltaRad), toMod: -toModRad
+    };
+    return true;
+}
+
+async function initWheel3D() {
+    const ctn = document.getElementById("wheel3dCtn");
+    if (!ctn || wheel3d) return;
     let THREE = pet3d ? pet3d.THREE : null;
     if (!THREE) {
         try { THREE = await import("https://esm.sh/three@0.160.0"); } catch (e) { return; }
     }
     try {
-        const S = 150;
+        const texCanvas = drawWheelTextureCanvas();
+        if (!texCanvas) return;
+        const W = ctn.clientWidth || 300, H = W;
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(S, S);
+        renderer.setSize(W, H);
         ctn.innerHTML = "";
         ctn.appendChild(renderer.domElement);
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
-        camera.position.set(0, 0.4, 4.6); camera.lookAt(0, 0, 0);
+        const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
+        camera.position.set(0, 0.35, 6.2); camera.lookAt(0, 0, 0);
         scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-        const dl = new THREE.DirectionalLight(0xfff2dd, 1.8); dl.position.set(3, 4, 4); scene.add(dl);
-        const pl = new THREE.PointLight(0x6c5ce7, 14, 14); pl.position.set(-3, 1, 2); scene.add(pl);
-        const pl2 = new THREE.PointLight(0xffc93c, 10, 14); pl2.position.set(3, -1, 2); scene.add(pl2);
-        const group = new THREE.Group(); scene.add(group);
-        const gemMat = new THREE.MeshStandardMaterial({ color: 0xa29bfe, flatShading: true, roughness: 0.15, metalness: 0.15, emissive: 0x6c5ce7, emissiveIntensity: 0.45, transparent: true, opacity: 0.96 });
-        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.62, 0), gemMat);
-        gem.scale.set(1, 1.55, 1); group.add(gem);
-        const innerMat = new THREE.MeshStandardMaterial({ color: 0xffc93c, flatShading: true, roughness: 0.3, emissive: 0xff9f0a, emissiveIntensity: 0.7 });
-        const inner = new THREE.Mesh(new THREE.OctahedronGeometry(0.3, 0), innerMat);
-        inner.scale.set(1, 1.5, 1); group.add(inner);
-        const wire = new THREE.Mesh(new THREE.OctahedronGeometry(0.82, 0), new THREE.MeshBasicMaterial({ color: 0xffd166, wireframe: true, transparent: true, opacity: 0.55 }));
-        wire.scale.set(1, 1.45, 1); group.add(wire);
-        const goldMat = new THREE.MeshStandardMaterial({ color: 0xffc93c, flatShading: true, roughness: 0.35, metalness: 0.55, emissive: 0xff9f0a, emissiveIntensity: 0.25 });
-        const pinkMat = new THREE.MeshStandardMaterial({ color: 0xff8fab, flatShading: true, roughness: 0.4, emissive: 0xff8fab, emissiveIntensity: 0.3 });
-        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.045, 8, 32), goldMat);
-        ring1.rotation.x = Math.PI / 2.4; group.add(ring1);
-        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.035, 8, 32), pinkMat);
-        ring2.rotation.x = Math.PI / 1.7; ring2.rotation.y = 0.6; group.add(ring2);
-        const sparks = [];
-        const sparkCols = [0xffc93c, 0xff8fab, 0x6ecbff, 0xa29bfe];
-        for (let i = 0; i < 8; i++) {
-            const sp = new THREE.Mesh(new THREE.OctahedronGeometry(0.07),
-                new THREE.MeshStandardMaterial({ color: sparkCols[i % 4], flatShading: true, emissive: sparkCols[i % 4], emissiveIntensity: 0.5 }));
-            sp.userData.a = (i / 8) * Math.PI * 2;
-            group.add(sp); sparks.push(sp);
+        const dl = new THREE.DirectionalLight(0xfff2dd, 1.7); dl.position.set(3, 4, 5); scene.add(dl);
+        const pl = new THREE.PointLight(0xa29bfe, 16, 18); pl.position.set(-3.5, 1.5, 3); scene.add(pl);
+        const pl2 = new THREE.PointLight(0xffc93c, 10, 18); pl2.position.set(3.5, -1.5, 3); scene.add(pl2);
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xffc93c, flatShading: true, roughness: 0.32, metalness: 0.65, emissive: 0xff9f0a, emissiveIntensity: 0.18 });
+        const goldDark = new THREE.MeshStandardMaterial({ color: 0xd9930d, flatShading: true, roughness: 0.45, metalness: 0.55 });
+        const tilt = new THREE.Group(); tilt.rotation.x = 0.07; scene.add(tilt);
+        // поддон-подставка (не вращается)
+        const tray = new THREE.Mesh(new THREE.CylinderGeometry(1.72, 1.86, 0.12, 48), new THREE.MeshStandardMaterial({ color: 0x3730a3, flatShading: true, roughness: 0.5, metalness: 0.35 }));
+        tray.rotation.x = Math.PI / 2; tray.position.z = -0.24; tilt.add(tray);
+        const base = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.2, 0.8), goldDark);
+        base.position.set(0, -1.92, -0.2); tilt.add(base);
+        // вращающаяся группа колеса
+        const spin = new THREE.Group(); tilt.add(spin);
+        const tex = new THREE.CanvasTexture(texCanvas);
+        tex.anisotropy = 4;
+        if (THREE.SRGBColorSpace !== undefined) tex.colorSpace = THREE.SRGBColorSpace;
+        const face = new THREE.Mesh(new THREE.CircleGeometry(1.5, 56), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0.05 }));
+        face.position.z = 0.1; spin.add(face);
+        const back = new THREE.Mesh(new THREE.CylinderGeometry(1.56, 1.56, 0.18, 48), goldDark);
+        back.rotation.x = Math.PI / 2; back.position.z = -0.02; spin.add(back);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(1.53, 0.09, 10, 64), goldMat);
+        rim.position.z = 0.08; spin.add(rim);
+        // шипы по границе секторов
+        const pegMats = [goldMat, new THREE.MeshStandardMaterial({ color: 0xff8fab, flatShading: true, roughness: 0.4, metalness: 0.3, emissive: 0xff8fab, emissiveIntensity: 0.3 })];
+        let rarLen = 20;
+        try { rarLen = rarities.length || 20; } catch (e) {}
+        for (let i = 0; i < rarLen; i++) {
+            const a = -(i / rarLen) * Math.PI * 2;
+            const peg = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), pegMats[i % 2]);
+            peg.position.set(Math.cos(a) * 1.46, Math.sin(a) * 1.46, 0.16);
+            spin.add(peg);
         }
-        gem3d = { THREE: THREE, renderer: renderer, scene: scene, camera: camera, group: group, gem: gem, inner: inner, wire: wire, ring1: ring1, ring2: ring2, sparks: sparks, started: false };
-        if (!gem3d.started) { gem3d.started = true; requestAnimationFrame(gemAnimate); }
+        // хаб
+        const hubBase = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 0.22, 24), goldMat);
+        hubBase.rotation.x = Math.PI / 2; hubBase.position.z = 0.18; spin.add(hubBase);
+        const hubGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.3, 0),
+            new THREE.MeshStandardMaterial({ color: 0xa29bfe, flatShading: true, roughness: 0.15, metalness: 0.15, emissive: 0x6c5ce7, emissiveIntensity: 0.55 }));
+        hubGem.scale.set(1, 1.35, 1); hubGem.position.z = 0.42; tilt.add(hubGem);
+        const hubRing = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.04, 8, 32), goldMat);
+        hubRing.position.z = 0.3; tilt.add(hubRing);
+        wheel3d = { THREE: THREE, renderer: renderer, scene: scene, camera: camera, spin: spin, hubGem: hubGem, hubRing: hubRing, anim: null, started: false };
+        const wc = document.getElementById("wheelCanvas");
+        if (wc) wc.style.display = "none";
+        window.__wheel3d_spin = wheel3dSpin;
+        window.__wheel3d = {
+            getState: function () { return wheel3d ? { ready: true, anim: !!wheel3d.anim, rot: +wheel3d.spin.rotation.z.toFixed(3) } : { ready: false }; },
+            spin: function (d, f, t) { return wheel3dSpin(d, f, t); }
+        };
+        if (!wheel3d.started) { wheel3d.started = true; requestAnimationFrame(wheelAnimate); }
     } catch (e) {}
 }
 
-function gemAnimate(now) {
-    requestAnimationFrame(gemAnimate);
-    if (!gem3d) return;
+function wheelAnimate(now) {
+    requestAnimationFrame(wheelAnimate);
+    if (!wheel3d) return;
     const tab = document.getElementById("gacha");
     if (!tab || tab.classList.contains("hidden")) return;
-    const t = now * 0.001;
-    gem3d.group.rotation.y = t * 0.9;
-    gem3d.group.position.y = Math.sin(t * 1.8) * 0.12;
-    gem3d.gem.rotation.y = t * 0.4;
-    gem3d.inner.rotation.y = -t * 0.7;
-    gem3d.wire.rotation.y = -t * 0.55; gem3d.wire.rotation.x = Math.sin(t * 0.7) * 0.25;
-    gem3d.ring1.rotation.z = t * 0.8;
-    gem3d.ring2.rotation.z = -t * 0.6;
-    gem3d.sparks.forEach(function (sp, i) {
-        const a = sp.userData.a + t * (0.5 + (i % 3) * 0.15);
-        sp.position.set(Math.cos(a) * 1.45, Math.sin(t * 2 + i) * 0.55, Math.sin(a) * 1.45);
-        sp.rotation.y = t * 2 + i;
-    });
-    gem3d.renderer.render(gem3d.scene, gem3d.camera);
+    if (wheel3d.anim) {
+        const a = wheel3d.anim;
+        let p = (now - a.start) / a.dur;
+        if (p >= 1) {
+            wheel3d.spin.rotation.z = a.toMod;
+            wheel3d.anim = null;
+        } else {
+            if (p < 0) p = 0;
+            wheel3d.spin.rotation.z = a.from + (a.to - a.from) * wheelBezierEase(p);
+        }
+    }
+    if (wheel3d.hubGem) {
+        wheel3d.hubGem.rotation.z = -now * 0.0011;
+        wheel3d.hubGem.rotation.y = now * 0.0009;
+        wheel3d.hubGem.position.y = Math.sin(now * 0.002) * 0.03;
+    }
+    if (wheel3d.hubRing) wheel3d.hubRing.rotation.z = now * 0.0007;
+    wheel3d.renderer.render(wheel3d.scene, wheel3d.camera);
 }
 
 window.bmInitPet3D = bmInitPet3D;
@@ -2843,13 +3135,17 @@ window.bmSyncPet3D = bmSyncPet3D;
 window.buyOrEquipAccessory = buyOrEquipAccessory;
 window.renderPetAccessories = renderPetAccessories;
 window.pet3dTrick = pet3dTrick;
+window.performTrick = performTrick;
+window.renderPetTricks = renderPetTricks;
+window.pet3dPhoto = pet3dPhoto;
 window.__pet3d = {
     getState: function () {
         let lvl = 1, bal = 0;
         try { lvl = playerData.petLevel || 1; bal = playerData.balance || 0; } catch (e) {}
         return { ready: !!pet3d, level: lvl, balance: bal, accessory: (typeof playerData !== "undefined" && playerData) ? (playerData.petAccessory || "") : "", owned: (typeof playerData !== "undefined" && playerData && playerData.petAccessories) ? playerData.petAccessories.slice() : [] };
     },
-    trick: function () { pet3dTrick(); return "trick"; },
+    trick: function (type) { if (type) performTrick(type); else pet3dTrick(); return "trick"; },
+    photo: function () { pet3dPhoto(); return "photo"; },
     buy: function (id) { const a = PET_ACCESSORIES.find(function (x) { return x.id === id; }); if (a) buyOrEquipAccessory(a); return this.getState(); },
     setLevel: function (n) { try { playerData.petLevel = n; if (typeof updatePetUI === "function") updatePetUI(); if (typeof savePlayerData === "function") savePlayerData(); } catch (e) {} bmSyncPet3D(true); return this.getState(); }
 };
@@ -2903,7 +3199,7 @@ function g2RefreshBests() {
 }
 
 // ================= ПОЙМАЙ КОТА =================
-let catGame = { running: false, started: false, score: 0, timeLeft: 30, combo: 0, timers: [], holes: [], busy: new Set() };
+let catGame = { running: false, started: false, finished: false, score: 0, timeLeft: 30, combo: 0, timers: [], holes: [], busy: new Set() };
 
 function buildCatGrid() {
     const grid = g2El('catchGrid');
@@ -2992,7 +3288,7 @@ function catchTap(idx, hole) {
 function startCatCatch() {
     buildCatGrid();
     stopCatCatch(true);
-    catGame.running = true; catGame.started = true;
+    catGame.running = true; catGame.started = true; catGame.finished = false;
     catGame.score = 0; catGame.timeLeft = 30; catGame.combo = 0;
     const sEl = g2El('catScore'); if (sEl) sEl.innerText = '0';
     const tEl = g2El('catTime'); if (tEl) tEl.innerText = '30';
@@ -3022,7 +3318,7 @@ function finishCatCatch() {
     const score = catGame.score;
     const inBattle = g2BattleGame() === 'cat';
     stopCatCatch(false);
-    catGame.started = false;
+    catGame.started = false; catGame.finished = true;
     const isRecord = g2RecordBest('catBest', score);
     try { if (typeof playerData !== 'undefined') { playerData.stats.gamesPlayed = (playerData.stats.gamesPlayed || 0) + 1; } } catch (e) {}
     if (!inBattle && score > 0) {
@@ -3037,7 +3333,7 @@ function finishCatCatch() {
 
 // ================= УКЛОНЕНИЕ =================
 let dodge = {
-    running: false, started: false, raf: null, lastTs: 0,
+    running: false, started: false, finished: false, raf: null, lastTs: 0,
     shipX: 180, targetX: 180, keys: {}, meteors: [], stars: [], parts: [],
     score: 0, lives: 3, invulnUntil: 0, lastMeteor: 0, lastStar: 0, lastScoreTick: 0, elapsed: 0,
     bgStars: []
@@ -3191,7 +3487,7 @@ function dodgePointerMove(e) { if (e.buttons || e.pointerType === 'touch') dodge
 function startDodge() {
     dodgeInitBg();
     stopDodge(true);
-    dodge.running = true; dodge.started = true;
+    dodge.running = true; dodge.started = true; dodge.finished = false;
     dodge.shipX = 180; dodge.targetX = 180;
     dodge.meteors = []; dodge.stars = []; dodge.parts = [];
     dodge.score = 0; dodge.lives = 3; dodge.invulnUntil = 0;
@@ -3228,7 +3524,7 @@ function finishDodge() {
     const score = Math.floor(dodge.score);
     const inBattle = g2BattleGame() === 'dodge';
     stopDodge(false);
-    dodge.started = false;
+    dodge.started = false; dodge.finished = true;
     const isRecord = g2RecordBest('dodgeBest', score);
     try { if (typeof playerData !== 'undefined') { playerData.stats.gamesPlayed = (playerData.stats.gamesPlayed || 0) + 1; } } catch (e) {}
     if (!inBattle && score > 0) {
@@ -3296,8 +3592,8 @@ window.claimInviteBonus = claimInviteBonus;
 window.renderInviteUI = renderInviteUI;
 window.__bmGames2 = {
     getScore: function (game) {
-        if (game === 'cat') return { score: catGame.score, done: !catGame.running && catGame.started, running: catGame.running };
-        if (game === 'dodge') return { score: Math.floor(dodge.score), done: !dodge.running && dodge.started, running: dodge.running, lives: dodge.lives };
+        if (game === 'cat') return { score: catGame.score, done: !catGame.running && catGame.finished, running: catGame.running };
+        if (game === 'dodge') return { score: Math.floor(dodge.score), done: !dodge.running && dodge.finished, running: dodge.running, lives: dodge.lives };
         return null;
     },
     invite: function () { return { day: (typeof playerData !== 'undefined' && playerData) ? playerData.inviteBonusDay : '', count: (typeof playerData !== 'undefined' && playerData) ? (playerData.invitesClaimed || 0) : 0, balance: (typeof playerData !== 'undefined' && playerData) ? playerData.balance : 0 }; }
@@ -3322,6 +3618,384 @@ window.__bmGames2 = {
 
 </script>
     <script>
+// BrosMemos: игры «Прыжок кота» (флаппи) и «Блэкджек» + рекорды.
+// Подключается после brosmemos-games2.js, до основного скрипта.
+
+function g3El(id) { return document.getElementById(id); }
+function g3BattleGame() {
+    try {
+        if (window.__bmBattles) { const s = window.__bmBattles.getState(); return s ? s.game : null; }
+    } catch (e) {}
+    return null;
+}
+function g3Save() { try { if (typeof savePlayerData === 'function') savePlayerData(); } catch (e) {} }
+function g3Reward(coins, xp) {
+    try {
+        if (typeof playerData !== 'undefined' && coins > 0 && typeof updateBalance === 'function') updateBalance(playerData.balance + coins);
+        if (typeof addXP === 'function') addXP(xp || 5);
+        if (typeof progressTask === 'function') progressTask('games');
+    } catch (e) {}
+}
+function g3RefreshRecords() {
+    try {
+        if (typeof playerData === 'undefined' || !playerData.stats) return;
+        const set = (id, v) => { const e = g3El(id); if (e) e.innerText = v; };
+        set('flappyBestMenu', playerData.stats.flappyBest || 0);
+        set('flappyBest', playerData.stats.flappyBest || 0);
+        set('bjWinsMenu', playerData.stats.blackjackWins || 0);
+        set('bjWins', playerData.stats.blackjackWins || 0);
+    } catch (e) {}
+}
+
+// ================= ПРЫЖОК КОТА (ФЛАППИ) =================
+let flappy = {
+    running: false, started: false, finished: false, raf: null, lastTs: 0,
+    y: 240, vel: 0, pipes: [], score: 0, clouds: [], elapsed: 0, dead: false
+};
+const FLAP = { W: 360, H: 480, ground: 44, gap: 148, pipeW: 76, speed: 175, grav: 1500, jump: -455, catX: 82, catR: 26 };
+
+function flappyCtx() { const cv = g3El('flappyCanvas'); return cv ? cv.getContext('2d') : null; }
+
+function flappyInitClouds() {
+    flappy.clouds = [];
+    for (let i = 0; i < 7; i++) flappy.clouds.push({ x: Math.random() * 360, y: 24 + Math.random() * 150, s: 0.6 + Math.random() * 0.9, v: 12 + Math.random() * 18 });
+}
+
+function flappyDraw(now, withCat) {
+    const ctx = flappyCtx();
+    if (!ctx) return;
+    const W = FLAP.W, H = FLAP.H - FLAP.ground;
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#3a6fd8'); sky.addColorStop(0.6, '#6ecbff'); sky.addColorStop(1, '#bfe9ff');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, FLAP.W, H);
+    // солнце
+    ctx.fillStyle = '#ffd93c';
+    ctx.beginPath(); ctx.arc(316, 52, 26, 0, 7); ctx.fill();
+    ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.arc(316, 52, 38, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    // облака
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    flappy.clouds.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 16 * c.s, 0, 7);
+        ctx.arc(c.x + 18 * c.s, c.y + 3 * c.s, 12 * c.s, 0, 7);
+        ctx.arc(c.x - 17 * c.s, c.y + 4 * c.s, 11 * c.s, 0, 7);
+        ctx.fill();
+    });
+    // холмы
+    ctx.fillStyle = '#7ed491';
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= FLAP.W; x += 30) ctx.lineTo(x, H - 26 - Math.sin((x + now * 0.02) * 0.02) * 14);
+    ctx.lineTo(FLAP.W, H); ctx.closePath(); ctx.fill();
+    // трубы-клубки
+    flappy.pipes.forEach(p => {
+        const drawPipe = (y0, y1, capAtBottom) => {
+            const grd = ctx.createLinearGradient(p.x, 0, p.x + FLAP.pipeW, 0);
+            grd.addColorStop(0, '#2f9e44'); grd.addColorStop(0.45, '#51cf66'); grd.addColorStop(1, '#237032');
+            ctx.fillStyle = grd;
+            ctx.fillRect(p.x, y0, FLAP.pipeW, y1 - y0);
+            const capY = capAtBottom ? y1 - 26 : y0;
+            ctx.fillStyle = '#2b8a3e';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(p.x - 5, capY, FLAP.pipeW + 10, 26, 8); else ctx.rect(p.x - 5, capY, FLAP.pipeW + 10, 26);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.18)';
+            ctx.fillRect(p.x + 10, y0, 10, y1 - y0);
+        };
+        drawPipe(-6, p.gapY - FLAP.gap / 2, true);
+        drawPipe(p.gapY + FLAP.gap / 2, H + 6, false);
+        ctx.font = '22px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('🧶', p.x + FLAP.pipeW / 2, p.gapY - FLAP.gap / 2 - 16);
+        ctx.fillText('🧶', p.x + FLAP.pipeW / 2, p.gapY + FLAP.gap / 2 + 16);
+    });
+    // земля
+    ctx.fillStyle = '#8a5a33'; ctx.fillRect(0, H, FLAP.W, FLAP.ground);
+    ctx.fillStyle = '#69b455'; ctx.fillRect(0, H, FLAP.W, 12);
+    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+    for (let x = 10; x < FLAP.W; x += 42) ctx.fillRect(x + ((now * 0.09) % 42), H + 20, 14, 6);
+    if (withCat) {
+        ctx.save();
+        ctx.translate(FLAP.catX, flappy.y);
+        ctx.rotate(Math.max(-0.45, Math.min(1.15, flappy.vel * 0.0016)));
+        ctx.font = '40px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('🐱', 0, 0);
+        ctx.restore();
+        // счёт
+        ctx.font = '900 34px Arial'; ctx.textAlign = 'center';
+        ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+        ctx.strokeText(flappy.score, FLAP.W / 2, 52);
+        ctx.fillStyle = '#fff'; ctx.fillText(flappy.score, FLAP.W / 2, 52);
+    }
+}
+
+function flappyFlap() {
+    if (!flappy.running) return;
+    flappy.vel = FLAP.jump;
+}
+
+function flappyLoop(ts) {
+    if (!flappy.running) return;
+    flappy.raf = requestAnimationFrame(flappyLoop);
+    const dt = Math.min(0.05, (ts - (flappy.lastTs || ts)) / 1000);
+    flappy.lastTs = ts;
+    flappy.elapsed += dt;
+    flappy.vel += FLAP.grav * dt;
+    flappy.y += flappy.vel * dt;
+    const speed = FLAP.speed + Math.min(70, flappy.elapsed * 2.2);
+    flappy.clouds.forEach(c => { c.x -= c.v * dt; if (c.x < -50) { c.x = FLAP.W + 40; c.y = 24 + Math.random() * 150; } });
+    // спавн труб
+    const last = flappy.pipes[flappy.pipes.length - 1];
+    if (!last || last.x < FLAP.W - 215) {
+        const min = 90 + FLAP.gap / 2, max = FLAP.H - FLAP.ground - 90 - FLAP.gap / 2;
+        flappy.pipes.push({ x: FLAP.W + 20, gapY: min + Math.random() * (max - min), passed: false });
+    }
+    flappy.pipes = flappy.pipes.filter(p => p.x > -100);
+    let hit = false;
+    flappy.pipes.forEach(p => {
+        p.x -= speed * dt;
+        if (!p.passed && p.x + FLAP.pipeW < FLAP.catX - FLAP.catR) {
+            p.passed = true; flappy.score++;
+            const el = g3El('flappyScore'); if (el) el.innerText = flappy.score;
+        }
+        const inX = FLAP.catX + FLAP.catR > p.x && FLAP.catX - FLAP.catR < p.x + FLAP.pipeW;
+        const inGap = flappy.y > p.gapY - FLAP.gap / 2 + 4 && flappy.y < p.gapY + FLAP.gap / 2 - 4;
+        if (inX && !inGap) hit = true;
+    });
+    if (flappy.y - FLAP.catR < 0) { flappy.y = FLAP.catR; flappy.vel = Math.max(flappy.vel, 0); }
+    if (flappy.y + FLAP.catR >= FLAP.H - FLAP.ground) hit = true;
+    flappyDraw(ts, true);
+    if (hit) finishFlappy();
+}
+
+function flappyPointer(e) { e.preventDefault(); flappyFlap(); }
+function flappyKey(e) {
+    if (!flappy.running) return;
+    if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w') { e.preventDefault(); flappyFlap(); }
+}
+
+function startFlappy() {
+    flappyInitClouds();
+    stopFlappy(true);
+    flappy.running = true; flappy.started = true; flappy.finished = false; flappy.dead = false;
+    flappy.y = 230; flappy.vel = 0; flappy.pipes = []; flappy.score = 0; flappy.elapsed = 0; flappy.lastTs = 0;
+    const el = g3El('flappyScore'); if (el) el.innerText = '0';
+    const btn = g3El('flappyStartBtn'); if (btn) { btn.disabled = true; btn.innerText = '⏳ Полёт идёт…'; }
+    const cv = g3El('flappyCanvas');
+    if (cv) cv.addEventListener('pointerdown', flappyPointer);
+    window.addEventListener('keydown', flappyKey);
+    flappyFlap();
+    flappy.raf = requestAnimationFrame(flappyLoop);
+}
+
+function stopFlappy(silent) {
+    flappy.running = false;
+    if (flappy.raf) cancelAnimationFrame(flappy.raf);
+    flappy.raf = null;
+    window.removeEventListener('keydown', flappyKey);
+    const cv = g3El('flappyCanvas');
+    if (cv) {
+        cv.removeEventListener('pointerdown', flappyPointer);
+        try { flappyDraw(performance.now(), true); } catch (e) {}
+    }
+    const btn = g3El('flappyStartBtn'); if (btn) { btn.disabled = false; btn.innerText = '▶ Старт'; }
+}
+
+function finishFlappy() {
+    if (flappy.dead) return;
+    flappy.dead = true;
+    const score = flappy.score;
+    const inBattle = g3BattleGame() === 'flappy';
+    stopFlappy(false);
+    flappy.started = false; flappy.finished = true;
+    let isRecord = false;
+    try {
+        if (typeof playerData !== 'undefined' && playerData.stats) {
+            if (score > (playerData.stats.flappyBest || 0)) { playerData.stats.flappyBest = score; isRecord = true; }
+            playerData.stats.gamesPlayed = (playerData.stats.gamesPlayed || 0) + 1;
+        }
+    } catch (e) {}
+    if (!inBattle && score > 0) {
+        const reward = score * 4;
+        g3Reward(reward, score >= 15 ? 16 : score >= 7 ? 10 : 5);
+        if (score >= 20 && typeof celebrateReward === 'function') { try { celebrateReward(); } catch (e) {} }
+        try { showModalMessage('🐱 Прыжок кота', 'Клубков пролетено: ' + score + (isRecord ? '\n🏆 Новый рекорд!' : '') + '\n+' + reward + ' Bramiki 💎'); } catch (e) {}
+    }
+    g3Save(); g3RefreshRecords();
+    try { if (typeof renderAchievements === 'function') renderAchievements(); } catch (e) {}
+}
+
+// ================= БЛЭКДЖЕК =================
+let bj = { deck: [], player: [], dealer: [], phase: 'betting', bet: 20, holeHidden: true };
+const BJ_SUITS = ['♠', '♥', '♦', '♣'];
+
+function bjBuildDeck() {
+    bj.deck = [];
+    const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+    for (let d = 0; d < 2; d++) BJ_SUITS.forEach(s => ranks.forEach(r => bj.deck.push({ r: r, s: s })));
+    for (let i = bj.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = bj.deck[i]; bj.deck[i] = bj.deck[j]; bj.deck[j] = t; }
+}
+function bjDrawCard() {
+    if (bj.deck.length < 15) bjBuildDeck();
+    return bj.deck.pop();
+}
+function bjValue(hand) {
+    let total = 0, aces = 0;
+    hand.forEach(c => {
+        if (c.r === 'A') { total += 11; aces++; }
+        else if (['J', 'Q', 'K'].indexOf(c.r) >= 0) total += 10;
+        else total += parseInt(c.r, 10);
+    });
+    while (total > 21 && aces > 0) { total -= 10; aces--; }
+    return total;
+}
+function bjIsBlackjack(hand) { return hand.length === 2 && bjValue(hand) === 21; }
+
+function bjCardHtml(card, hidden, delay) {
+    if (hidden) return '<div class="bj-card back" style="animation-delay:' + delay + 'ms"><div class="bj-back-pattern">🃏</div></div>';
+    const red = (card.s === '♥' || card.s === '♦');
+    return '<div class="bj-card pop ' + (red ? 'red' : 'black') + '" style="animation-delay:' + delay + 'ms">' +
+        '<span class="bj-rank">' + card.r + '</span><span class="bj-suit">' + card.s + '</span>' +
+        '<span class="bj-suit big">' + card.s + '</span></div>';
+}
+
+function renderBlackjackUI() {
+    const dh = g3El('bjDealerHand'), ph = g3El('bjPlayerHand');
+    if (!dh || !ph) return;
+    let dHtml = '', pHtml = '';
+    bj.dealer.forEach((c, i) => { dHtml += bjCardHtml(c, bj.holeHidden && i === 1, i * 160); });
+    bj.player.forEach((c, i) => { pHtml += bjCardHtml(c, false, 300 + i * 160); });
+    if (bj.phase === 'betting') {
+        dHtml = '<div class="bj-empty">—</div>'; pHtml = '<div class="bj-empty">—</div>';
+    }
+    dh.innerHTML = dHtml; ph.innerHTML = pHtml;
+    const ds = g3El('bjDealerScore'), ps = g3El('bjPlayerScore'), bs = g3El('bjBetInfo');
+    if (ds) ds.innerText = bj.phase === 'betting' ? '?' : (bj.holeHidden ? bjValue([bj.dealer[0] || { r: '0', s: '' }]) + '+' : bjValue(bj.dealer));
+    if (ps) ps.innerText = bj.player.length ? bjValue(bj.player) : 0;
+    if (bs) bs.innerText = bj.bet + ' 💎';
+    const deal = g3El('bjDealBtn'), hit = g3El('bjHitBtn'), stand = g3El('bjStandBtn');
+    if (deal) deal.disabled = bj.phase !== 'betting';
+    if (hit) hit.disabled = bj.phase !== 'player';
+    if (stand) stand.disabled = bj.phase !== 'player';
+    g3RefreshRecords();
+}
+
+function bjMsg(text) { const m = g3El('bjMsg'); if (m) m.innerText = text; }
+
+function bjSetBet(amount) {
+    if (bj.phase !== 'betting') return;
+    bj.bet = amount;
+    document.querySelectorAll('#bjChips .bj-chip').forEach(ch => ch.classList.toggle('active', parseInt(ch.dataset.bet, 10) === amount));
+    renderBlackjackUI();
+}
+
+function bjDeal() {
+    if (bj.phase !== 'betting') return;
+    try {
+        if (typeof playerData === 'undefined') return;
+        if ((playerData.balance || 0) < bj.bet) { bjMsg('😿 Не хватает Bramiki! Выбери ставку меньше.'); return; }
+        updateBalance(playerData.balance - bj.bet);
+    } catch (e) { return; }
+    if (!bj.deck.length) bjBuildDeck();
+    bj.player = [bjDrawCard(), bjDrawCard()];
+    bj.dealer = [bjDrawCard(), bjDrawCard()];
+    bj.holeHidden = true;
+    bj.phase = 'player';
+    try { if (typeof addXP === 'function') addXP(3); if (typeof progressTask === 'function') progressTask('games'); } catch (e) {}
+    if (bjIsBlackjack(bj.player)) { bjFinish(true); return; }
+    bjMsg('Твой ход! ' + (bjValue(bj.player) === 21 ? '21! Нажми «Хватит».' : 'Ещё или хватит?'));
+    renderBlackjackUI();
+}
+
+function bjHit() {
+    if (bj.phase !== 'player') return;
+    bj.player.push(bjDrawCard());
+    const v = bjValue(bj.player);
+    if (v > 21) { bjMsg('Перебор! 💥 ' + v); bjFinish(false); return; }
+    if (v === 21) { bjStand(); return; }
+    bjMsg('У тебя ' + v + '. Ещё или хватит?');
+    renderBlackjackUI();
+}
+
+function bjStand() {
+    if (bj.phase !== 'player') return;
+    bj.holeHidden = false;
+    while (bjValue(bj.dealer) < 17) bj.dealer.push(bjDrawCard());
+    const pv = bjValue(bj.player), dv = bjValue(bj.dealer);
+    if (dv > 21) bjFinish(true, 'Дилер перебрал (' + dv + ')! 🎉');
+    else if (pv > dv) bjFinish(true, 'Ты ближе к 21! 🎉');
+    else if (pv < dv) bjFinish(false, 'Дилер ближе к 21. 😿');
+    else bjFinish('push', 'Ничья! Ставка вернулась.');
+}
+
+function bjFinish(result, customMsg) {
+    bj.holeHidden = false;
+    bj.phase = 'betting';
+    let ret = 0, msg = customMsg || '', profit = 0;
+    if (result === true) {
+        const isBj = bjIsBlackjack(bj.player);
+        profit = isBj ? bj.bet + Math.floor(bj.bet / 2) : bj.bet;
+        ret = bj.bet + profit;
+        if (!customMsg) msg = isBj ? '🃏 БЛЭКДЖЕК! Выигрыш ' + profit + ' 💎' : '🎉 Победа! +' + profit + ' 💎';
+        try { playerData.stats.blackjackWins = (playerData.stats.blackjackWins || 0) + 1; } catch (e) {}
+        if (typeof celebrateReward === 'function') { try { celebrateReward(); } catch (e) {} }
+    } else if (result === 'push') {
+        ret = bj.bet; profit = 0;
+    } else {
+        ret = 0; profit = -bj.bet;
+        if (!customMsg) msg = '😿 Проигрыш ' + bj.bet + ' 💎. Ещё раз?';
+    }
+    try {
+        if (ret > 0) updateBalance(playerData.balance + ret);
+        if (profit > (playerData.stats.bjBest || 0)) playerData.stats.bjBest = profit;
+        playerData.stats.gamesPlayed = (playerData.stats.gamesPlayed || 0) + 1;
+    } catch (e) {}
+    bjMsg(msg);
+    g3Save();
+    renderBlackjackUI();
+    try { if (typeof renderAchievements === 'function') renderAchievements(); if (typeof updateProfileStats === 'function') updateProfileStats(); } catch (e) {}
+}
+
+// Экспорты
+window.startFlappy = startFlappy;
+window.stopFlappy = stopFlappy;
+window.bjDeal = bjDeal;
+window.bjHit = bjHit;
+window.bjStand = bjStand;
+window.renderBlackjackUI = renderBlackjackUI;
+window.__bmGames3 = {
+    getScore: function (game) {
+        if (game === 'flappy') return { score: flappy.score, done: !flappy.running && flappy.finished, running: flappy.running };
+        if (game === 'blackjack') return { score: (typeof playerData !== 'undefined' && playerData.stats) ? (playerData.stats.blackjackWins || 0) : 0, wins: (typeof playerData !== 'undefined' && playerData.stats) ? (playerData.stats.blackjackWins || 0) : 0, best: (typeof playerData !== 'undefined' && playerData.stats) ? (playerData.stats.bjBest || 0) : 0 };
+        return null;
+    },
+    deal: function () { bjDeal(); return this.getScore('blackjack'); },
+    hit: function () { bjHit(); return this.getScore('blackjack'); },
+    stand: function () { bjStand(); return this.getScore('blackjack'); },
+    setBet: function (n) { bjSetBet(n); return bj.bet; }
+};
+
+// Инициализация
+(function games3Boot() {
+    let tries = 0;
+    const iv = setInterval(function () {
+        tries++;
+        let ok = false;
+        try { ok = (typeof playerData !== 'undefined' && !!playerData && !!g3El('flappyCanvas')); } catch (e) {}
+        if (ok || tries > 60) {
+            clearInterval(iv);
+            try { flappyInitClouds(); flappy.y = 300; flappy.pipes = []; flappyDraw(performance.now(), true); } catch (e) {}
+            try {
+                document.querySelectorAll('#bjChips .bj-chip').forEach(ch => {
+                    ch.addEventListener('click', function () { bjSetBet(parseInt(ch.dataset.bet, 10)); });
+                });
+            } catch (e) {}
+            try { bjBuildDeck(); renderBlackjackUI(); } catch (e) {}
+            try { g3RefreshRecords(); } catch (e) {}
+        }
+    }, 300);
+})();
+
+</script>
+    <script>
         const tg = (typeof window.Telegram !== 'undefined' && window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
         let hasCloud = false;
         if (tg) { try { const v = parseFloat(tg.version); hasCloud = !!tg.CloudStorage && (isNaN(v) || v >= 6.9); } catch (e) { hasCloud = false; } }
@@ -3329,7 +4003,7 @@ window.__bmGames2 = {
 
         let playerData = {
             balance: 100,
-            stats: { gamesPlayed: 0, tetrisRecord: 0, slotsWins: 0, memoryWins: 0, gachaSpins: 0, snakeRecord: 0, score2048Best: 0, minesWins: 0, duelWins: 0, catBest: 0, dodgeBest: 0 },
+            stats: { gamesPlayed: 0, tetrisRecord: 0, slotsWins: 0, memoryWins: 0, gachaSpins: 0, snakeRecord: 0, score2048Best: 0, minesWins: 0, duelWins: 0, catBest: 0, dodgeBest: 0, flappyBest: 0, blackjackWins: 0, bjBest: 0 },
             achievements: [],
             claimedAchievements: [],
             tasks: {},
@@ -3375,7 +4049,8 @@ window.__bmGames2 = {
             petAccessories: [],
             petAccessory: "",
             inviteBonusDay: "",
-            invitesClaimed: 0
+            invitesClaimed: 0,
+            tricksDone: 0
         };
 
         let lastBalance = 100;
@@ -3424,6 +4099,10 @@ window.__bmGames2 = {
             if (typeof playerData.invitesClaimed !== 'number') playerData.invitesClaimed = 0;
             if (typeof playerData.stats.catBest !== 'number') playerData.stats.catBest = 0;
             if (typeof playerData.stats.dodgeBest !== 'number') playerData.stats.dodgeBest = 0;
+            if (typeof playerData.stats.flappyBest !== 'number') playerData.stats.flappyBest = 0;
+            if (typeof playerData.stats.blackjackWins !== 'number') playerData.stats.blackjackWins = 0;
+            if (typeof playerData.stats.bjBest !== 'number') playerData.stats.bjBest = 0;
+            if (typeof playerData.tricksDone !== 'number') playerData.tricksDone = 0;
             if (typeof playerData.xp !== 'number') playerData.xp = 0;
             if (typeof playerData.playerLevel !== 'number' || playerData.playerLevel < 1) playerData.playerLevel = 1;
             if (typeof playerData.lastDailyClaim !== 'string') playerData.lastDailyClaim = "";
@@ -3890,7 +4569,10 @@ window.__bmGames2 = {
             { id: "duel_5", icon: "🏆", title: "Боец", desc: "Выиграйте 5 батлов", check: (s) => (s.duelWins || 0) >= 5, reward: 400 },
             { id: "duel_variety", icon: "🌟", title: "Универсал", desc: "Победите в батлах в 3 разных играх", check: () => (playerData.duelGamesWon || []).length >= 3, reward: 300 },
             { id: "cat_150", icon: "🐱", title: "Охотник за котами", desc: "Наберите 150 очков в «Поймай кота»", check: (s) => (s.catBest || 0) >= 150, reward: 150 },
-            { id: "dodge_300", icon: "🚀", title: "Звёздный пилот", desc: "Наберите 300 очков в «Уклонении»", check: (s) => (s.dodgeBest || 0) >= 300, reward: 200 }
+            { id: "dodge_300", icon: "🚀", title: "Звёздный пилот", desc: "Наберите 300 очков в «Уклонении»", check: (s) => (s.dodgeBest || 0) >= 300, reward: 200 },
+            { id: "flappy_15", icon: "🐱", title: "Летающий кот", desc: "Пролетайте 15 клубков в «Прыжке кота»", check: (s) => (s.flappyBest || 0) >= 15, reward: 150 },
+            { id: "bj_5", icon: "🃏", title: "Карточный игрок", desc: "Выиграйте 5 раздач в блэкджеке", check: (s) => (s.blackjackWins || 0) >= 5, reward: 250 },
+            { id: "tricks_15", icon: "🤸", title: "Дрессировщик", desc: "Покажите питомцу 15 трюков", check: () => (playerData.tricksDone || 0) >= 15, reward: 150 }
         ];
 
         function renderAchievements() {
@@ -4115,6 +4797,9 @@ window.__bmGames2 = {
             ],
             dodge: [
                 { name: "StarPilot", score: 900 }, { name: "BramikiKing", score: 640 }, { name: "Ас", score: 480 }
+            ],
+            flappy: [
+                { name: "CatFlyer", score: 38 }, { name: "BramikiKing", score: 27 }, { name: "Прыгун", score: 19 }
             ]
         };
 
@@ -4162,6 +4847,9 @@ window.__bmGames2 = {
             } else if (currentRatingGame === 'dodge') {
                 data = [...globalLeaderboard.dodge, { name: myName, score: playerData.stats.dodgeBest || 0, isMe: true }];
                 scoreLabel = "очков";
+            } else if (currentRatingGame === 'flappy') {
+                data = [...globalLeaderboard.flappy, { name: myName, score: playerData.stats.flappyBest || 0, isMe: true }];
+                scoreLabel = "клубков";
             }
             
             data.sort((a, b) => b.score - a.score);
@@ -4399,8 +5087,11 @@ window.__bmGames2 = {
 
             const targetRotation = currentRotation + delta;
 
-            canvas.style.transition = 'transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
-            canvas.style.transform = `rotate(${targetRotation}rad)`;
+            const useWheel3d = (typeof window.__wheel3d_spin === 'function') && window.__wheel3d_spin(delta, currentMod, targetAngleMod);
+            if (!useWheel3d) {
+                canvas.style.transition = 'transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+                canvas.style.transform = `rotate(${targetRotation}rad)`;
+            }
 
             setTimeout(() => {
                 currentRotation = targetAngleMod;
@@ -4826,6 +5517,8 @@ window.__bmGames2 = {
             if (id === 'profile' && typeof renderInviteUI === 'function') { try { renderInviteUI(); } catch (e) {} }
             if (id !== 'catGame' && typeof stopCatCatch === 'function') { try { stopCatCatch(true); } catch (e) {} }
             if (id !== 'dodgeGame' && typeof stopDodge === 'function') { try { stopDodge(true); } catch (e) {} }
+            if (id !== 'flappyGame' && typeof stopFlappy === 'function') { try { stopFlappy(true); } catch (e) {} }
+            if (id === 'blackjackGame' && typeof renderBlackjackUI === 'function') { try { renderBlackjackUI(); } catch (e) {} }
             if (typeof bmOnTabChange === 'function') { try { bmOnTabChange(id); } catch (e) {} }
         }
 
