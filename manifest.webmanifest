@@ -1,0 +1,32 @@
+{
+  "name": "BrosMemos — мемы и мини-игры",
+  "short_name": "BrosMemos",
+  "description": "Гача мемов, 26 мини-игр, питомец и ежедневные бонусы Bramiki",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171233",
+  "theme_color": "#6c5ce7",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
