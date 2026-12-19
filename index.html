@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>BrosMemos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6c5ce7">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1336,6 +1340,19 @@ body[data-theme="sapphire"]{--accent:#3b82f6;--accent2:#22d3ee;--gold:#bfdbfe;--
 @keyframes frameSunset{0%,100%{box-shadow:0 0 16px 5px #fb923c99;transform:scale(1)}50%{box-shadow:0 0 26px 9px #fda4afcc;transform:scale(1.015)}}
 @keyframes frameMint{0%,100%{box-shadow:0 0 15px 4px #5eead499;transform:scale(1)}50%{box-shadow:0 0 24px 8px #5eead4dd;transform:scale(1.015)}}
 @keyframes frameRoyal{0%,100%{box-shadow:0 0 18px 5px #2563eb99,0 0 28px 8px #93c5fd55;transform:scale(1)}50%{box-shadow:0 0 28px 10px #2563ebdd,0 0 44px 14px #93c5fd99;transform:scale(1.015)}}
+
+/* ===== v16: Гача поменьше (влазит на телефон целиком) ===== */
+.wheel-container{width:212px!important;height:212px!important;margin:4px 0 2px!important}
+.pointer{border-left-width:13px!important;border-right-width:13px!important;border-top-width:21px!important;top:-14px!important}
+#gacha{padding-top:10px!important}
+#gacha .btn-main{width:min(300px,100%)!important;padding:12px 14px!important;margin-top:6px!important}
+#gacha h3{font-size:21px}
+#gacha .meme-grid{gap:5px!important}
+#gacha .meme-cell{padding:5px 3px!important;font-size:10.5px!important;border-radius:9px!important}
+#gacha .meme-orb{width:26px!important;height:26px!important;font-size:15px!important}
+.gacha-reveal-card{padding:16px 20px 13px!important}
+.gacha-reveal-emoji{font-size:44px!important}
+@media (max-height:680px){ .wheel-container{width:178px!important;height:178px!important} }
 
 </style>
 
@@ -11131,5 +11148,6 @@ function bmInit2048Swipe() {
         setInterval(updateFreeSpinUI, 60000);
     </script>
 
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
