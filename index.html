@@ -2189,7 +2189,7 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
         <div class="custom-modal-content settings-card-magic">
             <span class="custom-modal-close" onclick="closeSettings()">✕</span>
             <h2 id="settingsTitle" style="color: var(--gold); margin-bottom:2px;">⚙️ Настройки</h2>
-            <span class="version-badge">✦ BrosMemos · 20 «Удобно и быстро»</span>
+            <span class="version-badge">✦ BrosMemos · 21 «Тоннель починили»</span>
             <div class="settings-list">
                 <label class="settings-row"><span class="set-ic">🎉</span><span class="set-txt"><b>Конфетти и салюты</b><small>яркие взрывы за награды</small></span><input type="checkbox" id="setConfetti" onchange="bmSaveSettings()"></label>
                 <label class="settings-row"><span class="set-ic">📳</span><span class="set-txt"><b>Вибрация</b><small>отклик на нажатия</small></span><input type="checkbox" id="setHaptics" onchange="bmSaveSettings()"></label>
@@ -2216,6 +2216,14 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
             </div>
             <div id="whatsNewBlock" class="whats-new-block" hidden>
                 <h4>✨ Что нового в BrosMemos</h4>
+                <div class="whats-new-ver">✦ 21 · «Тоннель починили»</div>
+                <ul>
+                    <li>ⓘ Кнопка правил теперь сверху справа — её сразу видно 👀</li>
+                    <li>🛸 Тоннель: камера выше (видно больше трассы), поле шире, а корабль едет за пальцем точно по полосам — в центр тоже можно, сам он больше не дёргается!</li>
+                    <li>⭐ Донат стал эксклюзивным: рамка «Донат-звезда», «Комета доната», «Сердце доната», тема «Донат-Сити» и фон «Золотая аврора» — в магазине их нет, только за звёзды!</li>
+                    <li>🛒 Ещё 6 рамок, 3 темы и 2 анимированных фона: Снег ❄️ и Лепестки 🌸</li>
+                    <li>🎲 Кубик 3D убрали (остался Тоннель); 🛠 попутно починили мелкие баги</li>
+                </ul>
                 <div class="whats-new-ver">✦ 20 · «Удобно и быстро»</div>
                 <ul>
                     <li>📜 Правила теперь буквой ⓘ сверху слева в каждой игре (в змейке и тетрисе не нужны — и так понятно)</li>
@@ -3169,7 +3177,11 @@ const THEMES = [
     { id: 'cyber', name: 'Киберпанк 🌆', desc: 'Маджента и циан — неон-город', price: 2400, preview: 'linear-gradient(135deg,#f0f,#0ff)', bg: 'radial-gradient(ellipse 85% 50% at 15% -5%, rgba(240,0,255,.42), transparent 65%),radial-gradient(ellipse 80% 50% at 90% 105%, rgba(0,229,255,.36), transparent 60%),linear-gradient(180deg, rgba(14,4,28,.88), rgba(4,8,20,.94))' },
     { id: 'mint', name: 'Мята 🍃', desc: 'Свежая мятная прохлада', price: 900, preview: 'linear-gradient(135deg,#5eead4,#34d399)', bg: 'radial-gradient(ellipse 90% 55% at 15% -5%, rgba(94,234,212,.42), transparent 65%),radial-gradient(ellipse 80% 50% at 90% 105%, rgba(52,211,153,.3), transparent 60%),linear-gradient(180deg, rgba(5,26,24,.86), rgba(4,14,12,.93))' },
     { id: 'peach', name: 'Персик 🍑', desc: 'Тёплый персиковый вечер', price: 1200, preview: 'linear-gradient(135deg,#fdba74,#f9a8d4)', bg: 'radial-gradient(ellipse 90% 55% at 15% -5%, rgba(253,186,116,.46), transparent 65%),radial-gradient(ellipse 80% 50% at 90% 105%, rgba(249,168,212,.34), transparent 60%),linear-gradient(180deg, rgba(36,18,16,.86), rgba(26,10,18,.93))' },
-    { id: 'void', name: 'Пустота 🕳️', desc: 'Глубокая тёмная бездна — вау', price: 4200, preview: 'linear-gradient(135deg,#09090f,#2e1065)', bg: 'radial-gradient(ellipse 80% 50% at 80% 0%, rgba(124,58,237,.3), transparent 65%),radial-gradient(ellipse 70% 45% at 10% 100%, rgba(56,189,248,.16), transparent 60%),linear-gradient(180deg, rgba(5,5,10,.94), rgba(2,2,6,.97))' }
+    { id: 'void', name: 'Пустота 🕳️', desc: 'Глубокая тёмная бездна — вау', price: 4200, preview: 'linear-gradient(135deg,#09090f,#2e1065)', bg: 'radial-gradient(ellipse 80% 50% at 80% 0%, rgba(124,58,237,.3), transparent 65%),radial-gradient(ellipse 70% 45% at 10% 100%, rgba(56,189,248,.16), transparent 60%),linear-gradient(180deg, rgba(5,5,10,.94), rgba(2,2,6,.97))' },
+    { id: 'bubblegum', name: 'Бабл-гам 🫧', desc: 'Сладкий розово-голубой', price: 1500, preview: 'linear-gradient(135deg,#f472b6,#38bdf8)', bg: 'radial-gradient(ellipse 90% 55% at 15% -5%, rgba(244,114,182,.5), transparent 65%),radial-gradient(ellipse 80% 50% at 90% 105%, rgba(56,189,248,.34), transparent 60%),linear-gradient(180deg, rgba(30,10,34,.86), rgba(16,6,26,.93))' },
+    { id: 'toxic', name: 'Токсик ☢️', desc: 'Кислотный лайм в темноте', price: 2100, preview: 'linear-gradient(135deg,#84cc16,#14532d)', bg: 'radial-gradient(ellipse 90% 55% at 15% -5%, rgba(132,204,22,.44), transparent 65%),radial-gradient(ellipse 80% 50% at 90% 105%, rgba(163,230,53,.28), transparent 60%),linear-gradient(180deg, rgba(10,24,6,.88), rgba(4,10,4,.94))' },
+    { id: 'royal', name: 'Королевство 👑', desc: 'Фиолет и золото королей', price: 3900, preview: 'linear-gradient(135deg,#7c3aed,#ffd700)', bg: 'radial-gradient(ellipse 90% 55% at 15% -5%, rgba(124,58,237,.46), transparent 65%),radial-gradient(ellipse 80% 50% at 90% 105%, rgba(255,215,0,.3), transparent 60%),linear-gradient(180deg, rgba(26,10,44,.88), rgba(14,6,22,.94))' },
+    { id: 'donatecity', name: 'Донат-Сити ⭐', desc: 'Только из доната — в магазине нет!', price: 0, exclusive: true, preview: 'linear-gradient(135deg,#ffd700,#7c3aed)', bg: 'radial-gradient(ellipse 90% 55% at 15% -5%, rgba(255,215,0,.42), transparent 65%),radial-gradient(ellipse 80% 50% at 90% 105%, rgba(168,85,247,.4), transparent 60%),linear-gradient(180deg, rgba(28,16,6,.88), rgba(12,6,24,.94))' }
 ];
 function applyTheme(id) {
     try { document.body.dataset.theme = id || 'default'; } catch (e) {}
@@ -3189,7 +3201,7 @@ function renderThemes() {
     if (!grid || typeof playerData === 'undefined') return;
     ensureThemes();
     const active = playerData.activeTheme || 'default';
-    grid.innerHTML = THEMES.map(t => {
+    grid.innerHTML = THEMES.filter(t => !t.exclusive || playerData.ownedThemes.includes(t.id)).map(t => {
         const owned = playerData.ownedThemes.includes(t.id);
         const isActive = active === t.id;
         const btnText = isActive ? 'Надето ✓' : owned ? 'Надеть' : t.price + ' 💎';
@@ -3215,6 +3227,7 @@ function buyTheme(id) {
     ensureThemes();
     const t = THEMES.find(x => x.id === id);
     if (!t) return;
+    if (t.exclusive) return showModalMessage('⭐ Тема из доната', 'Тема «' + t.name + '» не продаётся в магазине — она выдаётся за звёзды ⭐ в разделе доната!');
     if (playerData.ownedThemes.includes(id)) { setTheme(id); return; }
     if (playerData.balance < t.price) return showModalMessage('Мало Bramiki', 'Нужно ' + t.price + ' Bramiki на тему «' + t.name + '»!');
     updateBalance(playerData.balance - t.price);
@@ -3236,7 +3249,10 @@ const ANIM_BGS = [
     { id: 'nebula', name: 'Туманность 🔮', desc: 'Дышащий неон-туман', price: 3500 },
     { id: 'rain', name: 'Дождь 🌧️', desc: 'Косые струи по стеклу', price: 1800 },
     { id: 'fireflies', name: 'Светлячки 🪲', desc: 'Тёплые точки в ночи', price: 2400 },
-    { id: 'comets', name: 'Кометы ☄️', desc: 'Хвосты в глубоком небе', price: 3000 }
+    { id: 'comets', name: 'Кометы ☄️', desc: 'Хвосты в глубоком небе', price: 3000 },
+    { id: 'snow', name: 'Снег ❄️', desc: 'Тихо падает снежок', price: 1500 },
+    { id: 'petals', name: 'Лепестки 🌸', desc: 'Розовые лепестки в воздухе', price: 2100 },
+    { id: 'donateaurora', name: 'Золотая аврора ⭐', desc: 'Только из доната!', price: 0, exclusive: true }
 ];
 function ensureAnimBgs() {
     if (!playerData.ownedAnimBgs || !playerData.ownedAnimBgs.length) playerData.ownedAnimBgs = ['aurora'];
@@ -3248,7 +3264,7 @@ function bmApplyAnimBg() {
         ensureAnimBgs();
         const bg = document.querySelector('.bm-bg');
         if (!bg) return;
-        bg.classList.remove('bm-anim-aurora', 'bm-anim-stars', 'bm-anim-waves', 'bm-anim-nebula', 'bm-anim-rain', 'bm-anim-fireflies', 'bm-anim-comets', 'bm-anim-off');
+        bg.classList.remove('bm-anim-aurora', 'bm-anim-stars', 'bm-anim-waves', 'bm-anim-nebula', 'bm-anim-rain', 'bm-anim-fireflies', 'bm-anim-comets', 'bm-anim-snow', 'bm-anim-petals', 'bm-anim-donateaurora', 'bm-anim-off');
         const id = playerData.animBg || 'aurora';
         bg.classList.add(id === 'off' ? 'bm-anim-off' : 'bm-anim-' + id);
     } catch (e) {}
@@ -3258,7 +3274,7 @@ function renderAnimBgs() {
     if (!grid || typeof playerData === 'undefined') return;
     ensureAnimBgs();
     const active = playerData.animBg || 'aurora';
-    grid.innerHTML = ANIM_BGS.map(b => {
+    grid.innerHTML = ANIM_BGS.filter(b => !b.exclusive || playerData.ownedAnimBgs.includes(b.id)).map(b => {
         const owned = playerData.ownedAnimBgs.includes(b.id);
         const isActive = active === b.id;
         const btnText = isActive ? 'Вкл ✓' : owned ? 'Включить' : b.price + ' 💎';
@@ -3286,6 +3302,7 @@ function buyAnimBg(id) {
     ensureAnimBgs();
     const b = ANIM_BGS.find(x => x.id === id);
     if (!b) return;
+    if (b.exclusive) return showModalMessage('⭐ Фон из доната', 'Фон «' + b.name + '» не продаётся в магазине — он выдаётся за звёзды ⭐ в разделе доната!');
     if (playerData.ownedAnimBgs.includes(id)) { setAnimBg(id); return; }
     if (playerData.balance < b.price) return showModalMessage('Мало Bramiki', 'Нужно ' + b.price + ' Bramiki на фон «' + b.name + '»!');
     updateBalance(playerData.balance - b.price);
@@ -7186,11 +7203,11 @@ const BM_AD_COOLDOWN_MS = 60000; // пауза между наградами
 
 const STAR_PACKS = {
     pack400: { stars: 10, gems: 400, label: '400 💎', perks: [] },
-    pack2500: { stars: 50, gems: 2100, label: '2 100 💎', frame: 'f21', perks: ['🖼 рамка «Персик»'] },
-    pack8000: { stars: 150, gems: 8500, label: '8 500 💎', frame: 'f12', theme: 'forest', perks: ['🖼 рамка «Изумруд»', '🎨 тема «Изумрудный лес»'] },
-    premium: { stars: 199, gems: 1500, label: '👑 VIP+', vip: true, frame: 'vip', theme: 'midnight', perks: ['👑 VIP-навсегда', '🖼 рамка «VIP Gold»', '🎨 тема «Полночь»'] },
-    pack26000: { stars: 500, gems: 26666, label: '26 666 💎', frame: 'f8', theme: 'neon', animBg: 'nebula', perks: ['🖼 рамка «Космос»', '🎨 тема «Неон»', '🌌 фон «Туманность»'] },
-    pack60000: { stars: 1000, gems: 60000, label: '60 000 💎', vip: true, frame: 'f14', theme: 'void', animBg: 'comets', perks: ['👑 VIP', '🖼 рамка «Феникс»', '🎨 тема «Пустота»', '🌌 фон «Кометы»'] }
+    pack2500: { stars: 50, gems: 2100, label: '2 100 💎', frame: 'd1', perks: ['⭐ эксклюзивная рамка «Донат-звезда» — её нет в магазине!'] },
+    pack8000: { stars: 150, gems: 8500, label: '8 500 💎', frame: 'd2', theme: 'donatecity', perks: ['⭐ рамка «Комета доната» — только из доната!', '🎨 тема «Донат-Сити» — только из доната!'] },
+    premium: { stars: 199, gems: 1500, label: '👑 VIP+', vip: true, frame: 'd3', theme: 'donatecity', perks: ['👑 VIP-навсегда', '💗 рамка «Сердце доната» — только из доната!', '🎨 тема «Донат-Сити» — только из доната!'] },
+    pack26000: { stars: 500, gems: 26666, label: '26 666 💎', frame: 'd2', theme: 'donatecity', animBg: 'donateaurora', perks: ['⭐ рамка «Комета доната»', '🎨 тема «Донат-Сити»', '🌌 фон «Золотая аврора» — все три только из доната!'] },
+    pack60000: { stars: 1000, gems: 60000, label: '60 000 💎', vip: true, frame: 'd3', theme: 'donatecity', animBg: 'donateaurora', perks: ['👑 VIP', '💗 рамка «Сердце доната»', '🎨 тема «Донат-Сити»', '🌌 фон «Золотая аврора» — всё только из доната!'] }
 };
 const STAR_RATE = 40;
 function calcStarsGems(stars) {
@@ -10113,6 +10130,12 @@ function bmInit2048Swipe() {
             { id: "f34", price: 5400, style: "box-shadow: 0 0 16px 5px #ffd700, 0 0 28px 9px #9333ea;", name: "Монарх 👑", anim: "frameGold 4.4s ease-in-out infinite" },
             { id: "f35", price: 6600, style: "box-shadow: 0 0 18px 6px #e0e7ff;", name: "Полярная звезда ⭐", anim: "frameAngel 5s ease-in-out infinite" },
             { id: "f36", price: 1080, style: "box-shadow: 0 0 16px 5px #f59e0b;", name: "Мёд 🍯", anim: "framePulseGlow19 3s ease-in-out infinite" },
+            { id: "f37", price: 1320, style: "box-shadow: 0 0 16px 5px #f472b6;", name: "Бабл Гам 🫧", anim: "framePulseGlow19 3.2s ease-in-out infinite" },
+            { id: "f38", price: 2040, style: "box-shadow: 0 0 16px 5px #a78bfa;", name: "Лаванда 🪻", anim: "frameSirene 5.2s ease-in-out infinite" },
+            { id: "f39", price: 4800, style: "box-shadow: 0 0 20px 8px #f0abfc;", name: "Единорог 🦄", anim: "frameRainbow 6s ease-in-out infinite" },
+            { id: "f40", price: 1200, style: "box-shadow: 0 0 16px 5px #92400e;", name: "Шоколад 🍫", anim: "framePersik 4.4s ease-in-out infinite" },
+            { id: "f41", price: 2700, style: "box-shadow: 0 0 18px 7px #22c55e;", name: "Ёлка 🎄", anim: "frameMatrix 4.8s ease-in-out infinite" },
+            { id: "f42", price: 5400, style: "box-shadow: 0 0 18px 6px #38bdf8;", name: "Комета ☄️", anim: "frameBolt 4.6s ease-in-out infinite" },
             { id: "vip", price: 0, style: "box-shadow: 0 0 20px 8px #ffd700, 0 0 40px 15px #ff9f0a;", name: "VIP Gold ⭐", anim: "frameGold 4.4s ease-in-out infinite" }
         ];
 
@@ -10120,7 +10143,10 @@ function bmInit2048Swipe() {
             { id: "c1", style: "box-shadow: 0 0 15px 5px #ffd700, 0 0 30px 15px #ff4500;", name: "Корона 👑", anim: "frameGold 4.4s ease-in-out infinite" },
             { id: "c2", style: "box-shadow: 0 0 15px 5px #ff0000, 0 0 30px 15px #ff4500;", name: "Дракон 🐉", anim: "frameDemon 4.2s ease-in-out infinite" },
             { id: "c3", style: "box-shadow: 0 0 15px 5px #00ffff, 0 0 30px 15px #0000ff;", name: "Радуга 🌈", anim: "frameRainbow 6s ease-in-out infinite" },
-            { id: "c4", style: "box-shadow: 0 0 15px 5px #9400d3, 0 0 30px 15px #4b0082;", name: "Плазма ⚡", anim: "frameCosmos 6s ease-in-out infinite" }
+            { id: "c4", style: "box-shadow: 0 0 15px 5px #9400d3, 0 0 30px 15px #4b0082;", name: "Плазма ⚡", anim: "frameCosmos 6s ease-in-out infinite" },
+            { id: "d1", exclusive: true, style: "box-shadow: 0 0 18px 7px #ffd700, 0 0 34px 14px #ff9f0a;", name: "Донат-звезда ⭐", anim: "frameGold 4.4s ease-in-out infinite" },
+            { id: "d2", exclusive: true, style: "box-shadow: 0 0 18px 7px #38bdf8, 0 0 34px 14px #f0abfc;", name: "Комета доната ☄️", anim: "frameHueSpin 6s linear infinite" },
+            { id: "d3", exclusive: true, style: "box-shadow: 0 0 18px 7px #fb7185, 0 0 34px 14px #fda4af;", name: "Сердце доната 💗", anim: "framePulseGlow19 3s ease-in-out infinite" }
         ];
 
         function renderFrameSelector() {
@@ -10344,7 +10370,7 @@ function bmInit2048Swipe() {
             
             const success = Math.random() < 0.5;
             if (success) {
-                const randomCraft = craftFrames[Math.floor(Math.random() * craftFrames.length)];
+                const craftPool = craftFrames.filter(function (f) { return !f.exclusive; }); const randomCraft = craftPool[Math.floor(Math.random() * craftPool.length)];
                 if (!playerData.craftedFrames) playerData.craftedFrames = [];
                 playerData.craftedFrames.push(randomCraft.id);
                 playerData.activeFrame = randomCraft.id;
@@ -12087,7 +12113,7 @@ function bmInit2048Swipe() {
         'Блок Бласт': 'Block Blast', 'Одна линия': 'One Line', 'Бутылочки': 'Bottles', 'Мемори': 'Memory',
         'Сапёр': 'Minesweeper', 'Пятнашки': 'Sliding Puzzle', 'Угадай число': 'Guess the Number',
         'Камень-ножницы': 'Rock · Paper · Scissors', 'Кликер': 'Clicker',
-        'Кубик 3D': 'Dice 3D', 'Тоннель 3D': 'Tunnel 3D',
+        'Тоннель': 'Tunnel', '🛸 Тоннель': '🛸 Tunnel',
         '🐍 Змейка': '🐍 Snake', '🐱 Поймай кота': '🐱 Catch the Cat', '🚀 Уклонение': '🚀 Dodge',
         '⭐ Донат': '⭐ Donate', '🖼 Рамки': '🖼 Frames', '🎨 Темы': '🎨 Themes', '🎟 Прочее': '🎟 More',
         '⭐ Донат за Telegram Stars': '⭐ Donate with Telegram Stars', '⭐ Открыть меню доната': '⭐ Open donate menu',
@@ -12211,223 +12237,18 @@ function bmInit2048Swipe() {
     function bmNewBests() {
         try {
             const p = pd(); if (!p || !p.stats) return;
-            const d1 = el('diceBestMenu'), d2 = el('diceBestText'), t1 = el('tunnelBestMenu'), t2 = el('tunnelBestText');
-            if (d1) d1.innerText = p.stats.diceBest || 0;
-            if (d2) d2.innerText = p.stats.diceBest || 0;
+            const t1 = el('tunnelBestMenu'), t2 = el('tunnelBestText');
             if (t1) t1.innerText = p.stats.tunnelBest || 0;
             if (t2) t2.innerText = p.stats.tunnelBest || 0;
         } catch (e) {}
     }
 
-    // ---------- 🎲 Кубик 3D ----------
-    bmMakeScreen('diceGame',
-        '<button class="btn-back-arrow" onclick="showTab(\'gamesMenu\', this)">✕</button>' +
-        '<h3 style="margin:0;">🎲 Кубик 3D</h3>' +
-        '<div class="catch-hud"><div class="hud-pill">💎 ставка: <span id="diceBetText">10</span></div><div class="hud-pill">🏆 выигрыш: <span id="diceBestText">0</span> 💎</div></div>' +
-        '<div id="dice3dCtn" class="dice3d-ctn"></div>' +
-        '<div id="diceFallback" class="dice-fallback"><span id="diceFace1">⚄</span><span id="diceFace2">⚂</span></div>' +
-        '<div class="dice-choices" id="diceChoices">' +
-        '<button type="button" class="dice-choice" data-dchoice="under">Меньше 7<small>2–6 · платит ×2</small></button>' +
-        '<button type="button" class="dice-choice selected" data-dchoice="exact">Ровно 7<small>платит ×5</small></button>' +
-        '<button type="button" class="dice-choice" data-dchoice="over">Больше 7<small>8–12 · платит ×2</small></button></div>' +
-        '<div class="hilo-bets" id="diceBetPresets">' +
-        '<button type="button" class="hilo-preset dice-preset" data-bet="10">10</button>' +
-        '<button type="button" class="hilo-preset dice-preset" data-bet="25">25</button>' +
-        '<button type="button" class="hilo-preset dice-preset" data-bet="50">50</button>' +
-        '<button type="button" class="hilo-preset dice-preset" data-bet="100">100</button>' +
-        '<input type="number" id="diceBet" class="bet-input" value="10" min="1" step="1" style="width:84px;"></div>' +
-        '<div id="diceResult" class="slots-result-big">Выбери ставку и предсказание — сумма двух кубиков решит!</div>' +
-        '<button class="btn-main" id="diceRollBtn">🎲 Бросить кубики</button>');
-    let dice3d = null, diceBusy = false, diceChoice = 'exact';
-    const DICE_VALS = [1, 6, 2, 5, 3, 4];
-    const DICE_NORM = { 1: [1, 0, 0], 6: [-1, 0, 0], 2: [0, 1, 0], 5: [0, -1, 0], 3: [0, 0, 1], 4: [0, 0, -1] };
-    const DICE_FACES = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-    function bmDieTexture(THREE, n) {
-        const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256;
-        const g = cv.getContext('2d');
-        g.fillStyle = '#f8fafc'; g.fillRect(0, 0, 256, 256);
-        g.strokeStyle = '#cbd5e1'; g.lineWidth = 10; g.strokeRect(5, 5, 246, 246);
-        const P = { tl: [70, 70], tr: [186, 70], ml: [70, 128], c: [128, 128], mr: [186, 128], bl: [70, 186], br: [186, 186] };
-        const map = { 1: ['c'], 2: ['tl', 'br'], 3: ['tl', 'c', 'br'], 4: ['tl', 'tr', 'bl', 'br'], 5: ['tl', 'tr', 'c', 'bl', 'br'], 6: ['tl', 'tr', 'ml', 'mr', 'bl', 'br'] };
-        g.fillStyle = n === 1 ? '#e11d48' : '#334155';
-        (map[n] || []).forEach(function (k) {
-            g.beginPath(); g.arc(P[k][0], P[k][1], n === 1 ? 34 : 24, 0, Math.PI * 2); g.fill();
-        });
-        const tex = new THREE.CanvasTexture(cv);
-        return tex;
-    }
-    async function bmDiceInit() {
-        const ctn = el('dice3dCtn');
-        if (!ctn || dice3d) return;
-        let THREE = null;
-        try { if (window.pet3d && pet3d.THREE) THREE = pet3d.THREE; } catch (e) {}
-        if (!THREE) { try { THREE = await import('https://esm.sh/three@0.160.0'); } catch (e) { const f = el('diceFallback'); if (f) f.classList.add('on'); return; } }
-        try {
-            const W = ctn.clientWidth || 340, H = 205;
-            const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-            renderer.setPixelRatio((window.__bmLowFx ? 1 : Math.min(window.devicePixelRatio || 1, 2)));
-            renderer.setSize(W, H);
-            ctn.innerHTML = ''; ctn.appendChild(renderer.domElement);
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 50);
-            camera.position.set(0, 2.7, 4.7); camera.lookAt(0, 0.35, 0);
-            scene.add(new THREE.AmbientLight(0xffffff, 1.05));
-            const dl = new THREE.DirectionalLight(0xfff2dd, 1.7); dl.position.set(3, 5, 4); scene.add(dl);
-            const pl = new THREE.PointLight(0xa29bfe, 16, 16); pl.position.set(-3, 2, 3); scene.add(pl);
-            const ground = new THREE.Mesh(new THREE.CircleGeometry(2.7, 36), new THREE.MeshStandardMaterial({ color: 0x241a4d, roughness: 0.85 }));
-            ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; scene.add(ground);
-            const rim = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.045, 8, 48), new THREE.MeshStandardMaterial({ color: 0xffc93c, roughness: 0.35, metalness: 0.6, emissive: 0xff9f0a, emissiveIntensity: 0.35 }));
-            rim.rotation.x = Math.PI / 2; rim.position.y = 0.01; scene.add(rim);
-            const texByVal = {};
-            [1, 2, 3, 4, 5, 6].forEach(function (v) { texByVal[v] = bmDieTexture(THREE, v); });
-            const dice = [];
-            [-0.66, 0.66].forEach(function (x, i) {
-                const mats = DICE_VALS.map(function (v) { return new THREE.MeshStandardMaterial({ map: texByVal[v], roughness: 0.45 }); });
-                const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.98, 0.98), mats);
-                mesh.position.set(x, 0.5, 0);
-                mesh.rotation.set(0, i * Math.PI / 2, 0); // v19: кубики стоят ровно, без кривого крена
-                scene.add(mesh);
-                dice.push({ mesh: mesh, anim: null });
-            });
-            dice3d = { THREE: THREE, renderer: renderer, scene: scene, camera: camera, dice: dice };
-            requestAnimationFrame(bmDiceLoop);
-        } catch (e) { const f = el('diceFallback'); if (f) f.classList.add('on'); }
-    }
-    function bmDiceLoop(now) {
-        requestAnimationFrame(bmDiceLoop);
-        if (!dice3d) return;
-        const scr = el('diceGame');
-        if (!scr || scr.classList.contains('hidden')) return;
-        dice3d.dice.forEach(function (d) {
-            if (d.anim) {
-                const a = d.anim;
-                let p = (now - a.start) / a.dur;
-                if (p >= 1) { p = 1; d.mesh.quaternion.copy(a.to); d.anim = null; }
-                else if (p > 0) d.mesh.quaternion.slerpQuaternions(a.from, a.to, 1 - Math.pow(1 - p, 3));
-                const e = 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
-                d.mesh.position.y = 0.5 + Math.sin(e * Math.PI) * 0.55;
-                if (p >= 1) d.mesh.position.y = 0.5;
-            }
-        });
-        dice3d.renderer.render(dice3d.scene, dice3d.camera);
-    }
-    function bmDiceSpin3d(values) {
-        if (!dice3d) return false;
-        const THREE = dice3d.THREE;
-        const up = new THREE.Vector3(0, 1, 0);
-        dice3d.dice.forEach(function (d, i) {
-            const n = DICE_NORM[values[i]] || [0, 1, 0];
-            const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(n[0], n[1], n[2]), up);
-            const yaw = new THREE.Quaternion().setFromAxisAngle(up, Math.floor(Math.random() * 4) * Math.PI / 2); // v19: только кратные 90° — кубик ровный
-            q.premultiply(yaw);
-            const tumble = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6));
-            const from = d.mesh.quaternion.clone().multiply(tumble);
-            d.anim = { from: from, to: q, start: performance.now() + i * 170, dur: 1250 };
-        });
-        return true;
-    }
-    function bmDiceRoll() {
-        if (diceBusy) return;
-        const p = pd(); if (!p) return;
-        const betEl = el('diceBet');
-        let bet = betEl ? parseInt(betEl.value, 10) : 10;
-        if (isNaN(bet) || bet <= 0) { try { showModalMessage('Ошибка', 'Введи ставку!'); } catch (e) {} return; }
-        if (p.balance < bet) { try { showModalMessage('💎 Мало Bramiki', 'Не хватает на ставку ' + bet + ' 💎. У тебя: ' + Math.floor(p.balance || 0)); } catch (e) {} return; }
-        const a = 1 + Math.floor(Math.random() * 6);
-        const b = 1 + Math.floor(Math.random() * 6);
-        const sum = a + b;
-        diceBusy = true;
-        const btn = el('diceRollBtn'); if (btn) btn.disabled = true;
-        const res = el('diceResult');
-        if (res) { res.className = 'slots-result-big spinning'; res.innerText = '🎲 Кубики в воздухе… ставка ' + bet + ' 💎'; }
-        try { if (typeof updateBalance === 'function') updateBalance(p.balance - bet); if (typeof trackSpend === 'function') trackSpend(bet); } catch (e) {}
-        let has3d = false;
-        try { has3d = bmDiceSpin3d([a, b]); } catch (e) {}
-        let fbTimer = null;
-        if (!has3d) {
-            const fb = el('diceFallback');
-            if (fb) {
-                fb.classList.add('on', 'shaking');
-                let n = 0;
-                fbTimer = setInterval(function () {
-                    n++;
-                    const f1 = el('diceFace1'), f2 = el('diceFace2');
-                    if (f1) f1.innerText = DICE_FACES[1 + Math.floor(Math.random() * 6)];
-                    if (f2) f2.innerText = DICE_FACES[1 + Math.floor(Math.random() * 6)];
-                    if (n >= 11) { clearInterval(fbTimer); fb.classList.remove('shaking'); if (f1) f1.innerText = DICE_FACES[a]; if (f2) f2.innerText = DICE_FACES[b]; }
-                }, 95);
-            }
-        }
-        setTimeout(function () {
-            diceBusy = false;
-            if (btn) btn.disabled = false;
-            let mult = 0;
-            if (diceChoice === 'exact' && sum === 7) mult = 5;
-            else if (diceChoice === 'under' && sum < 7) mult = 2;
-            else if (diceChoice === 'over' && sum > 7) mult = 2;
-            const win = bet * mult;
-            const p2 = pd();
-            let best = 0;
-            try {
-                if (p2) {
-                    if (!p2.stats) p2.stats = {};
-                    if (win > 0 && typeof updateBalance === 'function') updateBalance(p2.balance + win);
-                    if (win > (p2.stats.diceBest || 0)) p2.stats.diceBest = win;
-                    best = p2.stats.diceBest || 0;
-                    p2.stats.gamesPlayed = (p2.stats.gamesPlayed || 0) + 1;
-                    if (typeof addXP === 'function') addXP(win > 0 ? 8 : 3);
-                    if (typeof progressTask === 'function') progressTask('games');
-                    p2.gameHistory.push({ game: 'Кубик 3D', score: win > 0 ? '+' + win : '-' + bet });
-                    if (p2.gameHistory.length > 20) p2.gameHistory.shift();
-                    if (typeof savePlayerData === 'function') savePlayerData();
-                }
-            } catch (e) {}
-            bmNewBests();
-            if (res) {
-                if (win > 0) {
-                    res.className = 'slots-result-big win';
-                    res.innerText = '🎉 ' + a + ' + ' + b + ' = ' + sum + ' — ты выиграл +' + win + ' 💎!';
-                    if (typeof celebrateReward === 'function') { try { celebrateReward(win); } catch (e) {} }
-                } else {
-                    res.className = 'slots-result-big lose';
-                    res.innerText = '🎲 ' + a + ' + ' + b + ' = ' + sum + ' — ты проиграл ' + bet + ' 💎';
-                }
-            }
-            try { const bt = el('diceBestText'); if (bt) bt.innerText = best; } catch (e) {}
-        }, has3d ? 1750 : 1300);
-    }
-    try {
-        document.querySelectorAll('#diceChoices .dice-choice').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                diceChoice = btn.dataset.dchoice;
-                document.querySelectorAll('#diceChoices .dice-choice').forEach(function (x) { x.classList.toggle('selected', x === btn); });
-            });
-        });
-        document.querySelectorAll('#diceBetPresets .dice-preset').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                const v = parseInt(btn.dataset.bet, 10);
-                const inp = el('diceBet'); if (inp) inp.value = v;
-                const t = el('diceBetText'); if (t) t.innerText = v;
-            });
-        });
-        const di = el('diceBet');
-        if (di) di.addEventListener('input', function () { const t = el('diceBetText'); if (t) t.innerText = di.value || 0; });
-        const rb2 = el('diceRollBtn');
-        if (rb2) rb2.addEventListener('click', bmDiceRoll);
-    } catch (e) {}
-    bmNewRules('diceGame', 'Бросаем два 3D-кубика 🎲. Предскажи сумму:<br>🔻 Меньше 7 (2–6) — платит ×2 · 🎯 Ровно 7 — платит ×5 · 🔺 Больше 7 (8–12) — платит ×2.<br>Выигрыш = ставка × выплаченный множитель. Кубики останавливаются честно — верхние грани покажут результат!');
-    bmAddCard(0, 'dice', '⚅', 'Кубик 3D', 'diceBestMenu', function () {
-        if (typeof showTab === 'function') showTab('diceGame', this);
-        bmDiceInit(); bmNewBests();
-    });
-
-    // ---------- 🛸 Тоннель 3D ----------
+    // ---------- 🛸 Тоннель ----------
     bmMakeScreen('tunnelGame',
         '<button class="btn-back-arrow" onclick="bmStopTunnel();showTab(\'gamesMenu\', this)">✕</button>' +
-        '<h3 style="margin:0;">🛸 Тоннель 3D</h3>' +
+        '<h3 style="margin:0;">🛸 Тоннель</h3>' +
         '<div class="catch-hud"><div class="hud-pill">⭐ счёт: <span id="tunnelScore">0</span></div><div class="hud-pill" id="tunnelLives">❤️❤️❤️</div><div class="hud-pill">🏆 рекорд: <span id="tunnelBestText">0</span></div></div>' +
         '<div id="tunnel3dCtn" class="tunnel-ctn"></div>' +
-        '<div id="tunnelFallback" class="slots-result-big lose" hidden>⚠️ 3D-графика недоступна на этом устройстве — попробуй другую игру 🙏</div>' +
         '<p class="game-hint">🛸 Как Subway в космосе: веди корабль пальцем ◀ ▶, свайп вверх — прыжок ⤒ через барьеры! Тапни по полю, чтобы стартовать. 🟢 Кольца = +10. Рестарт — в меню конца игры.</p>');
     let bmTunnel = null;
     function bmTunnelHud() {
@@ -12458,9 +12279,9 @@ function bmInit2048Swipe() {
             ctn.innerHTML = ''; ctn.appendChild(renderer.domElement);
             const scene = new THREE.Scene();
             scene.background = new THREE.Color(0x0b0620);
-            scene.fog = new THREE.Fog(0x0b0620, 10, 34);
-            const camera = new THREE.PerspectiveCamera(62, W / H, 0.1, 100);
-            camera.position.set(0, 1.7, 5.2); camera.lookAt(0, 0.55, -8);
+            scene.fog = new THREE.Fog(0x0b0620, 12, 42);
+            const camera = new THREE.PerspectiveCamera(66, W / H, 0.1, 100);
+            camera.position.set(0, 2.9, 5.9); camera.lookAt(0, 0.2, -11);
             scene.add(new THREE.AmbientLight(0xffffff, 1.0));
             const dl = new THREE.DirectionalLight(0xfff2dd, 1.6); dl.position.set(3, 5, 4); scene.add(dl);
             const pl = new THREE.PointLight(0xa29bfe, 20, 20); pl.position.set(0, 2.5, 2); scene.add(pl);
@@ -12477,13 +12298,13 @@ function bmInit2048Swipe() {
             const ringsDec = [];
             const ringMat = new THREE.MeshStandardMaterial({ color: 0x6c5ce7, roughness: 0.4, metalness: 0.3, emissive: 0x3b2a9e, emissiveIntensity: 1.25 });
             for (let i = 0; i < 7; i++) {
-                const ring = new THREE.Mesh(new THREE.TorusGeometry(3.3, 0.07, 10, 36), ringMat);
+                const ring = new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.07, 10, 40), ringMat);
                 ring.position.set(0, 0.7, -4 - i * 4.5);
                 scene.add(ring); ringsDec.push(ring);
             }
             const pillarMat = new THREE.MeshStandardMaterial({ color: 0x312e81, roughness: 0.6, emissive: 0x3730a3, emissiveIntensity: 0.8 });
             for (let i = 0; i < 6; i++) {
-                [-2.75, 2.75].forEach(function (px2) {
+                [-3.35, 3.35].forEach(function (px2) {
                     const pil = new THREE.Mesh(new THREE.BoxGeometry(0.26, 3.4, 0.26), pillarMat);
                     pil.position.set(px2, 0.7, -6 - i * 5);
                     scene.add(pil); ringsDec.push(pil);
@@ -12513,7 +12334,7 @@ function bmInit2048Swipe() {
             scene.add(ship);
             const flame = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.5, 10), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 }));
             flame.rotation.x = Math.PI / 2; flame.position.set(0, -0.05, 0.62); ship.add(flame);
-            [-0.85, 0.85].forEach(function (lx) {
+            [-1.05, 1.05].forEach(function (lx) {
                 const line = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 34), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.5 }));
                 line.position.set(lx, 0.02, -15); scene.add(line);
             });
@@ -12521,9 +12342,9 @@ function bmInit2048Swipe() {
             const bonusMat = new THREE.MeshStandardMaterial({ color: 0x2ee6a8, roughness: 0.3, emissive: 0x0b6e4a, emissiveIntensity: 0.9 });
             function spawnItem(it, z) {
                 it.lane = [-1, 0, 1][Math.floor(Math.random() * 3)];
-                if (it.bonus) { it.kind = 'bonus'; it.mesh.scale.set(1, 1, 1); it.mesh.position.set(it.lane * 1.7, 0.62, z); }
-                else if (Math.random() < 0.38) { it.kind = 'barrier'; it.mesh.scale.set(1.55, 0.5, 0.45); it.mesh.position.set(it.lane * 1.7, 0.3, z); }
-                else { it.kind = 'block'; it.mesh.scale.set(1, 1, 1); it.mesh.position.set(it.lane * 1.7, 0.62, z); }
+                if (it.bonus) { it.kind = 'bonus'; it.mesh.scale.set(1, 1, 1); it.mesh.position.set(it.lane * 2.1, 0.62, z); }
+                else if (Math.random() < 0.38) { it.kind = 'barrier'; it.mesh.scale.set(1.55, 0.5, 0.45); it.mesh.position.set(it.lane * 2.1, 0.3, z); }
+                else { it.kind = 'block'; it.mesh.scale.set(1, 1, 1); it.mesh.position.set(it.lane * 2.1, 0.62, z); }
                 it.mesh.visible = true;
                 it.passed = false;
             }
@@ -12547,16 +12368,19 @@ function bmInit2048Swipe() {
                 spawnItem(it, -8 - i * 5.5);
                 items.push(it);
             }
-            { const fbOk = el('tunnelFallback'); if (fbOk) fbOk.hidden = true; }
             bmTunnel = { THREE: THREE, renderer: renderer, scene: scene, camera: camera, ship: ship, flame: flame, items: items, ringsDec: ringsDec, stars: stars, spawn: spawnItem, running: false, score: 0, lives: 3, lane: 0, speed: 8, last: 0, shake: 0, jumpY: 0, vy: 0 };
             let dragX = null, dragY = null;
-            ctn.addEventListener('pointerdown', function (e) { dragX = e.clientX; dragY = e.clientY; });
+            function laneFromClientX(cx) { const r = ctn.getBoundingClientRect(); if (!r.width) return null; const fx = (cx - r.left) / r.width; return fx < 0.34 ? -1 : (fx > 0.66 ? 1 : 0); }
+            ctn.addEventListener('pointerdown', function (e) {
+                dragX = e.clientX; dragY = e.clientY;
+                if (bmTunnel && bmTunnel.running) { const ln = laneFromClientX(e.clientX); if (ln !== null) bmTunnel.lane = ln; }
+            });
             ctn.addEventListener('pointermove', function (e) {
                 if (dragX === null || !bmTunnel || !bmTunnel.running) return;
-                const dx = e.clientX - dragX, dy = e.clientY - (dragY || e.clientY);
+                const dy = e.clientY - (dragY || e.clientY);
                 if (dy < -42) { bmDoJump(); dragX = e.clientX; dragY = e.clientY; return; }
-                if (dx > 42) { bmTunnel.lane = 1; dragX = e.clientX; dragY = e.clientY; }
-                else if (dx < -42) { bmTunnel.lane = -1; dragX = e.clientX; dragY = e.clientY; }
+                const ln = laneFromClientX(e.clientX);
+                if (ln !== null) bmTunnel.lane = ln;
             });
             ctn.addEventListener('pointerup', function () { dragX = null; });
             ctn.addEventListener('pointercancel', function () { dragX = null; });
@@ -12577,7 +12401,7 @@ function bmInit2048Swipe() {
         if (!t.running) { t.renderer.render(t.scene, t.camera); return; }
         t.speed = Math.min(19, 8 + t.score * 0.015);
         t.score += dt * t.speed * 0.7;
-        const targetX = t.lane * 1.7;
+        const targetX = t.lane * 2.1;
         const dx = targetX - t.ship.position.x;
         t.ship.position.x += dx * (1 - Math.exp(-dt * 6.5)); // v19: плавный переезд между полосами, без рывков
         if (t.jumpY > 0 || t.vy > 0) {
@@ -12597,7 +12421,7 @@ function bmInit2048Swipe() {
             if (!it.bonus) it.mesh.rotation.y += dt * 1.6; else it.mesh.rotation.x += dt * 2.2;
             if (prevZ < 0.2 && it.mesh.position.z >= 0.2 && !it.passed) {
                 it.passed = true;
-                const hit = Math.abs(t.ship.position.x - it.lane * 1.7) < 0.78;
+                const hit = Math.abs(t.ship.position.x - it.lane * 2.1) < 0.95;
                 if (it.bonus && hit) {
                     t.score += 10;
                     bmTunnelFlash('rgba(46,230,168,.65)');
@@ -12639,7 +12463,7 @@ function bmInit2048Swipe() {
                 p.stats.gamesPlayed = (p.stats.gamesPlayed || 0) + 1;
                 if (typeof addXP === 'function') addXP(8);
                 if (!Array.isArray(p.gameHistory)) p.gameHistory = [];
-                p.gameHistory.push({ game: 'Тоннель 3D', score: finalScore });
+                p.gameHistory.push({ game: 'Тоннель', score: finalScore });
                 if (p.gameHistory.length > 20) p.gameHistory.shift();
                 if (typeof savePlayerData === 'function') savePlayerData();
             }
@@ -12647,7 +12471,7 @@ function bmInit2048Swipe() {
         bmTunnelHud(); bmNewBests();
         try {
             const sb = el('tunnelStartBtn'); if (sb) sb.innerText = '↻ Ещё раз';
-            showModalMessage('🛸 Тоннель 3D — игра окончена!', 'Счёт: ' + finalScore + (isRecord ? '\n🏆 Новый рекорд!' : '\n🏆 Рекорд: ' + ((pd() && pd().stats.tunnelBest) || 0)) + '\n+' + reward + ' 💎', 'startTunnel()');
+            showModalMessage('🛸 Тоннель — игра окончена!', 'Счёт: ' + finalScore + (isRecord ? '\n🏆 Новый рекорд!' : '\n🏆 Рекорд: ' + ((pd() && pd().stats.tunnelBest) || 0)) + '\n+' + reward + ' 💎', 'startTunnel()');
         } catch (e) {}
     }
     async function bmTunnelStart() {
@@ -12681,16 +12505,16 @@ function bmInit2048Swipe() {
             if (!bmTunnel || !bmTunnel.running) return;
             const scr = el('tunnelGame');
             if (!scr || scr.classList.contains('hidden')) return;
-            if (e.key === 'ArrowLeft') bmTunnel.lane = -1;
-            else if (e.key === 'ArrowRight') bmTunnel.lane = 1;
+            if (e.key === 'ArrowLeft') bmTunnel.lane = Math.max(-1, bmTunnel.lane - 1);
+            else if (e.key === 'ArrowRight') bmTunnel.lane = Math.min(1, bmTunnel.lane + 1);
             else if (e.key === 'ArrowUp' || e.key === ' ') { bmDoJump(); e.preventDefault(); }
         });
     } catch (e) {}
-    bmNewRules('tunnelGame', '🛸 Космический Subway: летишь по трём полосам — ◀ ▶ пальцем/свайпом/стрелками, переезд плавный.<br>⤒ ПРЫГАЙ (свайп вверх, ↑, пробел или кнопка) через низкие барьеры! Высокие блоки 🟥 — только сменой полосы.<br>🟢 Кольца = +10, барьер взят в прыжке = +5. ❤️❤️❤️ Три жизни, скорость растёт. Финиш = счёт/10 💎 (макс. 60).');
-    bmAddCard(1, 'tunnel', '🛸', 'Тоннель 3D', 'tunnelBestMenu', function () { bmTunnelStart(); });
+    bmNewRules('tunnelGame', '🛸 Космический Subway: летишь по трём полосам — ◀ ▶ пальцем/свайпом/стрелками, переезд плавный.<br>⤒ ПРЫГАЙ (свайп вверх, ↑ или пробел) через низкие барьеры! Высокие блоки 🟥 — только сменой полосы.<br>🟢 Кольца = +10, барьер взят в прыжке = +5. ❤️❤️❤️ Три жизни, скорость растёт. Финиш = счёт/10 💎 (макс. 60).');
+    bmAddCard(1, 'tunnel', '🛸', 'Тоннель', 'tunnelBestMenu', function () { bmTunnelStart(); });
 
     bmNewBests();
-    window.__bmV18 = { lang: function () { return bmLang; }, setLang: window.bmSetLang, dice: function () { return { busy: diceBusy, choice: diceChoice, has3d: !!dice3d }; }, tunnel: function () { return bmTunnel ? { running: bmTunnel.running, score: Math.floor(bmTunnel.score), lives: bmTunnel.lives } : null; } };
+    window.__bmV18 = { lang: function () { return bmLang; }, setLang: window.bmSetLang, tunnel: function () { return bmTunnel ? { running: bmTunnel.running, score: Math.floor(bmTunnel.score), lives: bmTunnel.lives, lane: bmTunnel.lane, x: bmTunnel.ship ? Math.round(bmTunnel.ship.position.x * 100) / 100 : null } : null; } };
 })();
 </script>
 
@@ -13362,7 +13186,7 @@ ctx.fillText('нажми «▶ ИГРАТЬ» — и держись!', W / 2, 23
 
 <style>
 /* ================= v20 ================= */
-.bm-info-i{position:absolute;top:10px;left:58px;z-index:11;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:linear-gradient(145deg,#5a4bcf,#3a2f7a);color:#fff;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:0}
+.bm-info-i{position:absolute;top:10px;right:10px;z-index:11;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:linear-gradient(145deg,#5a4bcf,#3a2f7a);color:#fff;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:0}
 .bm-info-i:active{transform:scale(.9)}
 #bmSideRulesBtn{display:none!important}
 #starsModal .custom-modal-content{max-width:384px;padding:14px 14px 12px}
@@ -13437,6 +13261,20 @@ body.bm-optimized .custom-modal,body.bm-optimized .info-modal{background:rgba(5,
 })();
 </script>
 
+<style>
+/* ================= v21: Тоннель чиним, донат-эксклюзивы, новый контент ================= */
+#tunnelGame .tunnel-ctn,#tunnelGame .tunnel-ctn canvas{touch-action:none}
+.anim-bg-preview.snow{background:linear-gradient(160deg,#20304d,#0e1830)}
+.anim-bg-preview.petals{background:linear-gradient(160deg,#3a1533,#1e0a24)}
+.anim-bg-preview.donateaurora{background:linear-gradient(160deg,#ffd700,#7c3aed 60%,#38bdf8)}
+.bm-bg.bm-anim-snow::after{content:'';position:absolute;inset:0;background-image:radial-gradient(2.6px 2.6px at 30px 40px,#fff,transparent),radial-gradient(2px 2px at 95px 105px,#e0f2fe,transparent),radial-gradient(1.6px 1.6px at 125px 22px,#fff,transparent),radial-gradient(2.2px 2.2px at 60px 135px,#f0f9ff,transparent);background-size:150px 150px;animation:bmSnowFall 5s linear infinite;pointer-events:none}
+@keyframes bmSnowFall{from{background-position:0 -150px}to{background-position:14px 0}}
+.bm-bg.bm-anim-petals::after{content:'';position:absolute;inset:0;background-image:radial-gradient(ellipse 8px 4.5px at 40px 60px,rgba(249,168,212,.95),transparent),radial-gradient(ellipse 6px 3.5px at 125px 135px,rgba(244,114,182,.85),transparent),radial-gradient(ellipse 7px 4px at 85px 25px,rgba(251,207,232,.9),transparent);background-size:185px 185px;animation:bmPetalDrift 8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bmPetalDrift{from{background-position:0 0}to{background-position:26px 48px}}
+.bm-bg.bm-anim-donateaurora::after{content:'';position:absolute;inset:-12%;background:radial-gradient(ellipse 60% 42% at 24% 18%,rgba(255,215,0,.36),transparent 65%),radial-gradient(ellipse 55% 40% at 80% 30%,rgba(255,170,40,.28),transparent 65%),radial-gradient(ellipse 50% 36% at 52% 82%,rgba(168,85,247,.26),transparent 65%);background-size:190% 190%,190% 190%,190% 190%;animation:bmGoldAurora 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bmGoldAurora{from{background-position:0% 0%,100% 20%,50% 100%}to{background-position:30% 15%,70% 0%,20% 80%}}
+.bm-bg.bm-anim-donateaurora::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1.8px 1.8px at 70px 60px,#ffe9a3,transparent),radial-gradient(1.4px 1.4px at 200px 140px,#fff3c4,transparent),radial-gradient(1.6px 1.6px at 35px 250px,#ffe9a3,transparent);background-size:290px 290px;pointer-events:none}
+</style>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
