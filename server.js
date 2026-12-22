@@ -108,6 +108,26 @@ function verifyInitData(initDataStr) {
   }
 }
 
+// ---------- Безопасность: сравнение секрета и лимит запросов ----------
+function safeEq(a, b) {
+  try {
+    const ba = Buffer.from(String(a || ''));
+    const bb = Buffer.from(String(b || ''));
+    if (ba.length !== bb.length) return false;
+    return crypto.timingSafeEqual(ba, bb);
+  } catch (e) { return false; }
+}
+const rateMap = new Map();
+function rateOk(key, max, windowMs) {
+  const now = Date.now();
+  const arr = (rateMap.get(key) || []).filter(function (t) { return now - t < windowMs; });
+  if (arr.length >= max) { rateMap.set(key, arr); return false; }
+  arr.push(now);
+  rateMap.set(key, arr);
+  return true;
+}
+function clientIp(req) { return (req.socket && req.socket.remoteAddress) || 'unknown'; }
+
 // ---------- HTTP helpers ----------
 function sendJson(res, code, obj) {
   const body = JSON.stringify(obj);
@@ -141,7 +161,7 @@ const server = http.createServer(async function (req, res) {
 
   // --- Webhook от Telegram: сюда приходит successful_payment ---
   if (req.method === 'POST' && url === '/webhook') {
-    if (WEBHOOK_SECRET && req.headers['x-telegram-bot-api-secret-token'] !== WEBHOOK_SECRET) {
+    if (WEBHOOK_SECRET && !safeEq(req.headers['x-telegram-bot-api-secret-token'], WEBHOOK_SECRET)) {
       return sendJson(res, 401, { ok: false, error: 'bad secret' });
     }
     const update = await readBody(req);
@@ -155,6 +175,7 @@ const server = http.createServer(async function (req, res) {
 
   // --- Игра спрашивает покупки игрока ---
   if (req.method === 'POST' && url === '/pending') {
+    if (!rateOk('ip:' + clientIp(req), 300, 60000)) return sendJson(res, 429, { purchases: [], error: 'too many requests' });
     const body = await readBody(req);
     const user = verifyInitData(body.initData);
     if (!user) return sendJson(res, 401, { purchases: [], error: 'bad initData' });
@@ -166,9 +187,11 @@ const server = http.createServer(async function (req, res) {
 
   // --- Игра просит создать инвойс для пака ---
   if (req.method === 'POST' && url === '/invoice') {
+    if (!rateOk('ip:' + clientIp(req), 300, 60000)) return sendJson(res, 429, { error: 'too many requests' });
     const body = await readBody(req);
     const user = verifyInitData(body.initData);
     if (!user) return sendJson(res, 401, { error: 'bad initData' });
+    if (!rateOk('inv:' + user.id, 10, 60000)) return sendJson(res, 429, { error: 'too many requests' });
     const packId = String(body.pack || '');
     const stars = packStars(packId);
     if (!stars) return sendJson(res, 400, { error: 'unknown pack' });
