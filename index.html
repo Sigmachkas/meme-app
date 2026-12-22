@@ -2012,7 +2012,6 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
 
     <!-- ЗАДАНИЯ -->
     <div id="tasksMenu" class="content hidden">
-        <h3 style="margin:0;">Ежедневные задания</h3>
         <div class="quest-tabs-bar">
             <button type="button" class="quest-tab active" data-qt="daily" onclick="switchQuestTab('daily',this)">📋 Ежедневные</button>
             <button type="button" class="quest-tab" data-qt="ach" onclick="switchQuestTab('ach',this)">🏆 Достижения</button>
@@ -2066,7 +2065,6 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
         </div>
         <div class="tasks-section" id="leaderboardList"></div>
         <button class="btn-main" id="battleBtn" onclick="startBattleForRating()">⚔️ Баттл</button>
-        <p id="battleHint" style="font-size:12px;color:#888;margin:6px 0 0;max-width:400px;"></p>
         <h3 style="margin:20px 0 0;">📜 Архив рекордов</h3>
         <div class="tasks-section" id="historyListProfile"></div>
     </div>
@@ -2189,7 +2187,7 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
         <div class="custom-modal-content settings-card-magic">
             <span class="custom-modal-close" onclick="closeSettings()">✕</span>
             <h2 id="settingsTitle" style="color: var(--gold); margin-bottom:2px;">⚙️ Настройки</h2>
-            <span class="version-badge">✦ BrosMemos · 21 «Тоннель починили»</span>
+            <span class="version-badge">✦ BrosMemos · 22 «Чисто и просто»</span>
             <div class="settings-list">
                 <label class="settings-row"><span class="set-ic">🎉</span><span class="set-txt"><b>Конфетти и салюты</b><small>яркие взрывы за награды</small></span><input type="checkbox" id="setConfetti" onchange="bmSaveSettings()"></label>
                 <label class="settings-row"><span class="set-ic">📳</span><span class="set-txt"><b>Вибрация</b><small>отклик на нажатия</small></span><input type="checkbox" id="setHaptics" onchange="bmSaveSettings()"></label>
@@ -2216,6 +2214,11 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
             </div>
             <div id="whatsNewBlock" class="whats-new-block" hidden>
                 <h4>✨ Что нового в BrosMemos</h4>
+                <div class="whats-new-ver">✦ 22 · «Чисто и просто»</div>
+                <ul>
+                    <li>🧹 В бонусах убрали лишнюю надпись над заданиями — чище и без бага</li>
+                    <li>⚔️ Батлы пока — заглушка «недоступны» (кнопка и подпись над ней упрощены); сделаем сервер — включим настоящие</li>
+                </ul>
                 <div class="whats-new-ver">✦ 21 · «Тоннель починили»</div>
                 <ul>
                     <li>ⓘ Кнопка правил теперь сверху справа — её сразу видно 👀</li>
@@ -3611,7 +3614,7 @@ function mpQueueBattle(game) {
     if (mpSearching) { showMiniToast('🔎 Уже ищем соперника…'); return; }
     mpEnsureSocket((ok) => {
         if (!ok) {
-            try { showModalMessage('👥 Игра с игроками', 'Онлайн-матчи сейчас недоступны (нужен сервер и второй игрок).\n\nВ сохранённой версии на Perchance соперники — реальные посетители. В отдельном HTML-файле для Telegram бота нужен свой сервер у владельца бота.'); } catch (e) {}
+            try { showModalMessage('⚔️ Батлы', 'Батлы пока недоступны 🚧'); } catch (e) {}
             return;
         }
         const search = { game: game, startedAt: Date.now(), timeout: null };
