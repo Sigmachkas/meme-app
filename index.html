@@ -2187,7 +2187,7 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
         <div class="custom-modal-content settings-card-magic">
             <span class="custom-modal-close" onclick="closeSettings()">✕</span>
             <h2 id="settingsTitle" style="color: var(--gold); margin-bottom:2px;">⚙️ Настройки</h2>
-            <span class="version-badge">✦ BrosMemos · 22 «Чисто и просто»</span>
+            <span class="version-badge">✦ BrosMemos · 24 «Сервер подключён»</span>
             <div class="settings-list">
                 <label class="settings-row"><span class="set-ic">🎉</span><span class="set-txt"><b>Конфетти и салюты</b><small>яркие взрывы за награды</small></span><input type="checkbox" id="setConfetti" onchange="bmSaveSettings()"></label>
                 <label class="settings-row"><span class="set-ic">📳</span><span class="set-txt"><b>Вибрация</b><small>отклик на нажатия</small></span><input type="checkbox" id="setHaptics" onchange="bmSaveSettings()"></label>
@@ -2214,6 +2214,15 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
             </div>
             <div id="whatsNewBlock" class="whats-new-block" hidden>
                 <h4>✨ Что нового в BrosMemos</h4>
+                <div class="whats-new-ver">✦ 24 · «Сервер подключён»</div>
+                <ul>
+                    <li>🖥 Донат теперь работает по-настоящему: оплатил звёздами — гемы и эксклюзивные приколюхи прилетели автоматически ⭐</li>
+                </ul>
+                <div class="whats-new-ver">✦ 23 · «Свой сервер»</div>
+                <ul>
+                    <li>🖥 Появился свой сервер оплат: гемы и приколюхи за звёзды выдаются автоматически после настоящей оплаты ⭐</li>
+                    <li>🔐 Токен бота живёт только на сервере — в файле игры его нет и быть не должно</li>
+                </ul>
                 <div class="whats-new-ver">✦ 22 · «Чисто и просто»</div>
                 <ul>
                     <li>🧹 В бонусах убрали лишнюю надпись над заданиями — чище и без бага</li>
@@ -7193,7 +7202,7 @@ window.__bmGames4 = {
 //  3) Тогда кнопка «Оплатить» вызовет tg.openInvoice(slug) — нативная оплата звёздами прямо в мини-аппе.
 // Альтернатива без ручных слагов: сервер бота с BM_PENDING_URL + endpoint /invoice (см. payStarsModal).
 // Токен бота в коде отсутствует и сюда НИКОГДА не пишется.
-const BM_PENDING_URL = '';
+const BM_PENDING_URL = 'https://meme-app-vqbg.onrender.com/pending'; // свой сервер оплат (server.js на Render)
 const BM_STAR_INVOICE_SLUGS = {
     pack30: '', pack180: '', pack400: '', pack1000: '', pack2500: '', pack3500: '', pack8000: '', premium: '', pack26000: '', pack60000: ''
 };
@@ -7327,7 +7336,14 @@ function payStarsModal() {
                 if (status === 'paid') {
                     closeStarsModal();
                     try { showMiniToast('⭐ Оплата прошла! Товар прилетит на баланс…'); } catch (e) {}
-                    if (typeof claimPendingPurchases === 'function') setTimeout(function () { claimPendingPurchases(); }, 1800);
+                    if (typeof claimPendingPurchases === 'function') {
+                        const tryClaim = function (n) {
+                            Promise.resolve(claimPendingPurchases()).then(function (st) {
+                                if ((st === 'empty' || st === 'loading') && n > 0) setTimeout(function () { tryClaim(n - 1); }, 4000);
+                            }).catch(function () { if (n > 0) setTimeout(function () { tryClaim(n - 1); }, 4000); });
+                        };
+                        setTimeout(function () { tryClaim(3); }, 1800);
+                    }
                 } else if (status === 'cancelled') {
                     try { showMiniToast('⭐ Оплата отменена'); } catch (e) {}
                 }
