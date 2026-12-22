@@ -1,10 +1,10 @@
 // ============================================================
 // BrosMemos — СВОЙ СЕРВЕР ОПЛАТ (Telegram Stars)
-// Один файл, без зависимостей. Нужен только Node.js >= 18.
+// Запуск: node server.js   (нужен Node.js >= 18, зависимости: pg — см. package.json)
 //
 // Что умеет:
 //   POST /webhook  — Telegram присылает сюда сообщение об оплате
-//                    (successful_payment). Сервер записывает покупку.
+//                    (successful_payment). Сервер записывает покупку в базу.
 //   POST /pending  — игра спрашивает: «что купил этот игрок?»
 //                    Проверяет подпись Telegram (initData) и отдаёт
 //                    список покупок игрока. Игра сама начисляет гемы
@@ -12,22 +12,19 @@
 //   POST /invoice  — игра просит создать инвойс для пака.
 //                    Сервер вызывает Bot API createInvoiceLink
 //                    и возвращает slug для tg.openInvoice().
-//   GET  /         — проверка «сервер жив».
+//   GET  /         — проверка «сервер жив» (+ сколько покупок в базе).
 //
-// КАК ЗАПУСТИТЬ (подробно — в чате у владельца):
-//   1) Создай бота у @BotFather, получи ТОКЕН.
-//   2) Поставь переменные окружения:
-//        BOT_TOKEN      — токен бота (ТОЛЬКО на сервере!)
-//        WEBHOOK_SECRET — любая длинная случайная строка
-//        PORT           — порт (на Render задаётся сам)
-//   3) Запусти:  node server.js
-//   4) Один раз укажи Telegram адрес вебхука:
-//        https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://ТВОЙ-СЕРВЕР/webhook&secret_token=<WEBHOOK_SECRET>&allowed_updates=["message"]
-//   5) В BrosMemos.html впиши:  const BM_PENDING_URL = 'https://ТВОЙ-СЕРВЕР/pending';
+// Переменные окружения:
+//   BOT_TOKEN      — токен бота от @BotFather (ТОЛЬКО на сервере!)
+//   WEBHOOK_SECRET — длинная случайная строка для проверки вебхука
+//   DATABASE_URL   — строка подключения к PostgreSQL (рекомендуется Neon)
+//   PORT           — порт (на Render задаётся автоматически)
+// Без DATABASE_URL сервер работает на локальном файле brosmemos-data.json
+// (удобно для проверки; на Render файл эфемерен — для продакшена нужна база).
 //
-// Хранение: файл brosmemos-data.json рядом с сервером.
-// На бесплатном Render файловая система эфемерна (сбрасывается при redeploy) —
-// для продакшена лучше подключить базу данных (следующий шаг при желании).
+// Подключение вебхука (один раз):
+//   https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://ТВОЙ-СЕРВЕР/webhook&secret_token=<WEBHOOK_SECRET>&allowed_updates=["message"]
+// В BrosMemos.html впиши:  const BM_PENDING_URL = 'https://ТВОЙ-СЕРВЕР/pending';
 // ============================================================
 
 const http = require('http');
@@ -37,6 +34,7 @@ const path = require('path');
 
 const BOT_TOKEN = process.env.BOT_TOKEN || '';
 const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
+const DATABASE_URL = process.env.DATABASE_URL || '';
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, 'brosmemos-data.json');
 
@@ -45,7 +43,7 @@ if (!BOT_TOKEN) {
   process.exit(1);
 }
 
-// ---------- Паки и цены в звёздах (должны совпадать с STAR_PACKS в игре) ----------
+// ---------- Паки и цены в звёздах (совпадают с STAR_PACKS в игре) ----------
 const PACKS = {
   pack400:   { stars: 10,   title: '400 гемов BrosMemos 💎' },
   pack2500:  { stars: 50,   title: '2 100 гемов + рамка «Донат-звезда» ⭐' },
@@ -63,26 +61,73 @@ function packStars(packId) {
   return 0;
 }
 
-// ---------- Хранилище покупок ----------
-let db = { purchases: [] };
-function loadDb() {
-  try {
-    if (fs.existsSync(DATA_FILE)) db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-    if (!Array.isArray(db.purchases)) db = { purchases: [] };
-  } catch (e) { console.error('Не удалось прочитать базу, начинаю с пустой:', e.message); db = { purchases: [] }; }
-}
-function saveDb() {
-  try { fs.writeFileSync(DATA_FILE, JSON.stringify(db)); }
-  catch (e) { console.error('Не удалось сохранить базу:', e.message); }
-}
-loadDb();
+// ============================================================
+// БАЗА ДАННЫХ: PostgreSQL (DATABASE_URL) или локальный файл
+// Таблица: purchases(charge PK, pack, user_id, ts)
+// ============================================================
+let pool = null;
+let jsonDb = { purchases: [] };
 
-function addPurchase(charge, pack, userId) {
-  if (!charge || db.purchases.some(p => p.charge === charge)) return false;
-  db.purchases.push({ charge: String(charge), pack: String(pack || ''), userId: Number(userId || 0), ts: Date.now() });
-  saveDb();
+function loadJsonDb() {
+  try {
+    if (fs.existsSync(DATA_FILE)) jsonDb = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+    if (!Array.isArray(jsonDb.purchases)) jsonDb = { purchases: [] };
+  } catch (e) { console.error('Не удалось прочитать файл базы, начинаю с пустой:', e.message); jsonDb = { purchases: [] }; }
+}
+function saveJsonDb() {
+  try { fs.writeFileSync(DATA_FILE, JSON.stringify(jsonDb)); }
+  catch (e) { console.error('Не удалось сохранить файл базы:', e.message); }
+}
+
+async function initDb() {
+  if (DATABASE_URL) {
+    const { Pool } = require('pg');
+    pool = new Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } });
+    pool.on('error', function (e) { console.error('Ошибка пула Postgres:', e.message); });
+    await pool.query('CREATE TABLE IF NOT EXISTS purchases (charge TEXT PRIMARY KEY, pack TEXT NOT NULL DEFAULT \'\', user_id BIGINT NOT NULL, ts BIGINT NOT NULL)');
+    await pool.query('CREATE INDEX IF NOT EXISTS idx_purchases_user ON purchases(user_id)');
+    const n = await countPurchases();
+    console.log('PostgreSQL подключён. Покупок в базе:', n);
+  } else {
+    loadJsonDb();
+    console.log('DATABASE_URL не задан — работаю на локальном файле базы (для продакшена подключи Postgres). Покупок в базе:', jsonDb.purchases.length);
+  }
+}
+
+async function addPurchase(charge, pack, userId) {
+  if (!charge) return false;
+  charge = String(charge); pack = String(pack || ''); userId = Number(userId || 0);
+  if (pool) {
+    const r = await pool.query(
+      'INSERT INTO purchases (charge, pack, user_id, ts) VALUES ($1,$2,$3,$4) ON CONFLICT (charge) DO NOTHING',
+      [charge, pack, userId, Date.now()]
+    );
+    if (r.rowCount > 0) console.log('Новая покупка:', pack, 'user', userId, 'charge', charge);
+    return r.rowCount > 0;
+  }
+  if (jsonDb.purchases.some(function (p) { return p.charge === charge; })) return false;
+  jsonDb.purchases.push({ charge: charge, pack: pack, userId: userId, ts: Date.now() });
+  saveJsonDb();
   console.log('Новая покупка:', pack, 'user', userId, 'charge', charge);
   return true;
+}
+
+async function getPurchases(userId) {
+  if (pool) {
+    const r = await pool.query('SELECT charge, pack FROM purchases WHERE user_id = $1 ORDER BY ts', [Number(userId)]);
+    return r.rows.map(function (row) { return { charge: row.charge, pack: row.pack }; });
+  }
+  return jsonDb.purchases
+    .filter(function (p) { return p.userId === Number(userId); })
+    .map(function (p) { return { charge: p.charge, pack: p.pack }; });
+}
+
+async function countPurchases() {
+  if (pool) {
+    const r = await pool.query('SELECT COUNT(*)::int AS n FROM purchases');
+    return r.rows[0].n;
+  }
+  return jsonDb.purchases.length;
 }
 
 // ---------- Проверка initData от Telegram (HMAC) ----------
@@ -155,8 +200,9 @@ const server = http.createServer(async function (req, res) {
   }
 
   if (req.method === 'GET' && url === '/') {
+    const n = await countPurchases().catch(function () { return -1; });
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('BrosMemos server OK. Покупок в базе: ' + db.purchases.length);
+    return res.end('BrosMemos server OK. Покупок в базе: ' + n);
   }
 
   // --- Webhook от Telegram: сюда приходит successful_payment ---
@@ -168,7 +214,8 @@ const server = http.createServer(async function (req, res) {
     const msg = update && update.message;
     const sp = msg && msg.successful_payment;
     if (sp) {
-      addPurchase(sp.telegram_payment_charge_id, sp.invoice_payload, msg.from && msg.from.id);
+      try { await addPurchase(sp.telegram_payment_charge_id, sp.invoice_payload, msg.from && msg.from.id); }
+      catch (e) { console.error('Ошибка записи покупки:', e.message); }
     }
     return sendJson(res, 200, { ok: true });
   }
@@ -179,9 +226,7 @@ const server = http.createServer(async function (req, res) {
     const body = await readBody(req);
     const user = verifyInitData(body.initData);
     if (!user) return sendJson(res, 401, { purchases: [], error: 'bad initData' });
-    const list = db.purchases
-      .filter(function (p) { return p.userId === Number(user.id); })
-      .map(function (p) { return { charge: p.charge, pack: p.pack }; });
+    const list = await getPurchases(user.id).catch(function (e) { console.error('Ошибка /pending:', e.message); return []; });
     return sendJson(res, 200, { purchases: list });
   }
 
@@ -221,6 +266,14 @@ const server = http.createServer(async function (req, res) {
   return sendJson(res, 404, { error: 'not found' });
 });
 
-server.listen(PORT, function () {
-  console.log('BrosMemos server слушает порт ' + PORT + '. Покупок в базе: ' + db.purchases.length);
-});
+initDb()
+  .then(function () {
+    server.listen(PORT, function () {
+      console.log('BrosMemos server слушает порт ' + PORT);
+    });
+  })
+  .catch(function (e) {
+    console.error('ОШИБКА подключения к базе (DATABASE_URL):', e.message);
+    console.error('Проверь строку подключения Neon и что переменная DATABASE_URL задана в Environment на Render.');
+    process.exit(1);
+  });
