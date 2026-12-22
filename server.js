@@ -1,0 +1,203 @@
+// ============================================================
+// BrosMemos — СВОЙ СЕРВЕР ОПЛАТ (Telegram Stars)
+// Один файл, без зависимостей. Нужен только Node.js >= 18.
+//
+// Что умеет:
+//   POST /webhook  — Telegram присылает сюда сообщение об оплате
+//                    (successful_payment). Сервер записывает покупку.
+//   POST /pending  — игра спрашивает: «что купил этот игрок?»
+//                    Проверяет подпись Telegram (initData) и отдаёт
+//                    список покупок игрока. Игра сама начисляет гемы
+//                    и приколюхи (рамки/темы/фоны/VIP).
+//   POST /invoice  — игра просит создать инвойс для пака.
+//                    Сервер вызывает Bot API createInvoiceLink
+//                    и возвращает slug для tg.openInvoice().
+//   GET  /         — проверка «сервер жив».
+//
+// КАК ЗАПУСТИТЬ (подробно — в чате у владельца):
+//   1) Создай бота у @BotFather, получи ТОКЕН.
+//   2) Поставь переменные окружения:
+//        BOT_TOKEN      — токен бота (ТОЛЬКО на сервере!)
+//        WEBHOOK_SECRET — любая длинная случайная строка
+//        PORT           — порт (на Render задаётся сам)
+//   3) Запусти:  node server.js
+//   4) Один раз укажи Telegram адрес вебхука:
+//        https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://ТВОЙ-СЕРВЕР/webhook&secret_token=<WEBHOOK_SECRET>&allowed_updates=["message"]
+//   5) В BrosMemos.html впиши:  const BM_PENDING_URL = 'https://ТВОЙ-СЕРВЕР/pending';
+//
+// Хранение: файл brosmemos-data.json рядом с сервером.
+// На бесплатном Render файловая система эфемерна (сбрасывается при redeploy) —
+// для продакшена лучше подключить базу данных (следующий шаг при желании).
+// ============================================================
+
+const http = require('http');
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
+const BOT_TOKEN = process.env.BOT_TOKEN || '';
+const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
+const PORT = parseInt(process.env.PORT || '3000', 10);
+const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, 'brosmemos-data.json');
+
+if (!BOT_TOKEN) {
+  console.error('ОШИБКА: не задан BOT_TOKEN в переменных окружения. Сервер без токена не запустится.');
+  process.exit(1);
+}
+
+// ---------- Паки и цены в звёздах (должны совпадать с STAR_PACKS в игре) ----------
+const PACKS = {
+  pack400:   { stars: 10,   title: '400 гемов BrosMemos 💎' },
+  pack2500:  { stars: 50,   title: '2 100 гемов + рамка «Донат-звезда» ⭐' },
+  pack8000:  { stars: 150,  title: '8 500 гемов + эксклюзивы доната ⭐' },
+  premium:   { stars: 199,  title: 'VIP+ BrosMemos 👑' },
+  pack26000: { stars: 500,  title: '26 666 гемов + эксклюзивы доната ⭐' },
+  pack60000: { stars: 1000, title: '60 000 гемов + VIP + эксклюзивы доната ⭐' }
+};
+function packStars(packId) {
+  if (PACKS[packId]) return PACKS[packId].stars;
+  if (typeof packId === 'string' && packId.indexOf('custom_') === 0) {
+    const n = parseInt(packId.slice(7), 10);
+    if (!isNaN(n)) return Math.max(1, Math.min(10000, n));
+  }
+  return 0;
+}
+
+// ---------- Хранилище покупок ----------
+let db = { purchases: [] };
+function loadDb() {
+  try {
+    if (fs.existsSync(DATA_FILE)) db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+    if (!Array.isArray(db.purchases)) db = { purchases: [] };
+  } catch (e) { console.error('Не удалось прочитать базу, начинаю с пустой:', e.message); db = { purchases: [] }; }
+}
+function saveDb() {
+  try { fs.writeFileSync(DATA_FILE, JSON.stringify(db)); }
+  catch (e) { console.error('Не удалось сохранить базу:', e.message); }
+}
+loadDb();
+
+function addPurchase(charge, pack, userId) {
+  if (!charge || db.purchases.some(p => p.charge === charge)) return false;
+  db.purchases.push({ charge: String(charge), pack: String(pack || ''), userId: Number(userId || 0), ts: Date.now() });
+  saveDb();
+  console.log('Новая покупка:', pack, 'user', userId, 'charge', charge);
+  return true;
+}
+
+// ---------- Проверка initData от Telegram (HMAC) ----------
+function verifyInitData(initDataStr) {
+  try {
+    const params = new URLSearchParams(initDataStr || '');
+    const hash = params.get('hash');
+    if (!hash) return null;
+    const entries = [];
+    params.forEach(function (v, k) { if (k !== 'hash') entries.push([k, v]); });
+    entries.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+    const checkString = entries.map(function (e) { return e[0] + '=' + e[1]; }).join('\n');
+    const secret = crypto.createHmac('sha256', 'WebAppData').update(BOT_TOKEN).digest();
+    const computed = crypto.createHmac('sha256', secret).update(checkString).digest('hex');
+    const a = Buffer.from(computed);
+    const b = Buffer.from(hash);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+    const user = JSON.parse(params.get('user') || '{}');
+    if (!user || !user.id) return null;
+    return user;
+  } catch (e) {
+    return null;
+  }
+}
+
+// ---------- HTTP helpers ----------
+function sendJson(res, code, obj) {
+  const body = JSON.stringify(obj);
+  res.writeHead(code, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST, GET, OPTIONS' });
+  res.end(body);
+}
+function readBody(req) {
+  return new Promise(function (resolve) {
+    let data = '';
+    req.on('data', function (c) { data += c; if (data.length > 1048576) req.destroy(); });
+    req.on('end', function () {
+      try { resolve(JSON.parse(data || '{}')); } catch (e) { resolve({}); }
+    });
+    req.on('error', function () { resolve({}); });
+  });
+}
+
+// ---------- Сервер ----------
+const server = http.createServer(async function (req, res) {
+  const url = (req.url || '/').split('?')[0];
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST, GET, OPTIONS' });
+    return res.end();
+  }
+
+  if (req.method === 'GET' && url === '/') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('BrosMemos server OK. Покупок в базе: ' + db.purchases.length);
+  }
+
+  // --- Webhook от Telegram: сюда приходит successful_payment ---
+  if (req.method === 'POST' && url === '/webhook') {
+    if (WEBHOOK_SECRET && req.headers['x-telegram-bot-api-secret-token'] !== WEBHOOK_SECRET) {
+      return sendJson(res, 401, { ok: false, error: 'bad secret' });
+    }
+    const update = await readBody(req);
+    const msg = update && update.message;
+    const sp = msg && msg.successful_payment;
+    if (sp) {
+      addPurchase(sp.telegram_payment_charge_id, sp.invoice_payload, msg.from && msg.from.id);
+    }
+    return sendJson(res, 200, { ok: true });
+  }
+
+  // --- Игра спрашивает покупки игрока ---
+  if (req.method === 'POST' && url === '/pending') {
+    const body = await readBody(req);
+    const user = verifyInitData(body.initData);
+    if (!user) return sendJson(res, 401, { purchases: [], error: 'bad initData' });
+    const list = db.purchases
+      .filter(function (p) { return p.userId === Number(user.id); })
+      .map(function (p) { return { charge: p.charge, pack: p.pack }; });
+    return sendJson(res, 200, { purchases: list });
+  }
+
+  // --- Игра просит создать инвойс для пака ---
+  if (req.method === 'POST' && url === '/invoice') {
+    const body = await readBody(req);
+    const user = verifyInitData(body.initData);
+    if (!user) return sendJson(res, 401, { error: 'bad initData' });
+    const packId = String(body.pack || '');
+    const stars = packStars(packId);
+    if (!stars) return sendJson(res, 400, { error: 'unknown pack' });
+    const title = (PACKS[packId] && PACKS[packId].title) || ('BrosMemos 💎 за ' + stars + ' ⭐');
+    try {
+      const r = await fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/createInvoiceLink', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: title,
+          description: 'BrosMemos: гемы и эксклюзивы за донат',
+          payload: packId,
+          currency: 'XTR',
+          prices: [{ label: title, amount: stars }]
+        })
+      });
+      const data = await r.json();
+      if (!data.ok || !data.result) return sendJson(res, 502, { error: 'telegram error', detail: data.description || '' });
+      const link = String(data.result);
+      const slug = link.indexOf('$') >= 0 ? link.slice(link.indexOf('$') + 1) : link.split('/').pop();
+      return sendJson(res, 200, { invoiceSlug: slug, url: link });
+    } catch (e) {
+      return sendJson(res, 502, { error: 'network', detail: String(e && e.message || e) });
+    }
+  }
+
+  return sendJson(res, 404, { error: 'not found' });
+});
+
+server.listen(PORT, function () {
+  console.log('BrosMemos server слушает порт ' + PORT + '. Покупок в базе: ' + db.purchases.length);
+});
