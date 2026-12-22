@@ -2187,7 +2187,7 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
         <div class="custom-modal-content settings-card-magic">
             <span class="custom-modal-close" onclick="closeSettings()">✕</span>
             <h2 id="settingsTitle" style="color: var(--gold); margin-bottom:2px;">⚙️ Настройки</h2>
-            <span class="version-badge">✦ BrosMemos · 24 «Сервер подключён»</span>
+            <span class="version-badge">✦ BrosMemos · 25 «Оплата открывается»</span>
             <div class="settings-list">
                 <label class="settings-row"><span class="set-ic">🎉</span><span class="set-txt"><b>Конфетти и салюты</b><small>яркие взрывы за награды</small></span><input type="checkbox" id="setConfetti" onchange="bmSaveSettings()"></label>
                 <label class="settings-row"><span class="set-ic">📳</span><span class="set-txt"><b>Вибрация</b><small>отклик на нажатия</small></span><input type="checkbox" id="setHaptics" onchange="bmSaveSettings()"></label>
@@ -2214,6 +2214,10 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
             </div>
             <div id="whatsNewBlock" class="whats-new-block" hidden>
                 <h4>✨ Что нового в BrosMemos</h4>
+                <div class="whats-new-ver">✦ 25 · «Оплата открывается»</div>
+                <ul>
+                    <li>⭐ Починили открытие оплаты звёздами: окно оплаты теперь открывается прямо из игры</li>
+                </ul>
                 <div class="whats-new-ver">✦ 24 · «Сервер подключён»</div>
                 <ul>
                     <li>🖥 Донат теперь работает по-настоящему: оплатил звёздами — гемы и эксклюзивные приколюхи прилетели автоматически ⭐</li>
@@ -7332,7 +7336,7 @@ function payStarsModal() {
         }
         if (!slug || !t || !t.openInvoice) return false;
         try {
-            t.openInvoice(slug, function (status) {
+            t.openInvoice('https://t.me/$' + slug, function (status) {
                 if (status === 'paid') {
                     closeStarsModal();
                     try { showMiniToast('⭐ Оплата прошла! Товар прилетит на баланс…'); } catch (e) {}
@@ -7346,6 +7350,10 @@ function payStarsModal() {
                     }
                 } else if (status === 'cancelled') {
                     try { showMiniToast('⭐ Оплата отменена'); } catch (e) {}
+                } else if (status === 'failed') {
+                    try { showMiniToast('❌ Telegram не провёл оплату. Проверь баланс звёзд и попробуй ещё раз.'); } catch (e) {}
+                } else if (status === 'pending') {
+                    try { showMiniToast('⏳ Оплата в обработке…'); } catch (e) {}
                 }
             });
             return true;
