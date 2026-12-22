@@ -225,8 +225,9 @@ const server = http.createServer(async function (req, res) {
     if (!rateOk('ip:' + clientIp(req), 300, 60000)) return sendJson(res, 429, { purchases: [], error: 'too many requests' });
     const body = await readBody(req);
     const user = verifyInitData(body.initData);
-    if (!user) return sendJson(res, 401, { purchases: [], error: 'bad initData' });
+    if (!user) { console.log('/pending: НЕВЕРНАЯ подпись initData (токен бота на сервере не совпадает с ботом игры?)'); return sendJson(res, 401, { purchases: [], error: 'bad initData' }); }
     const list = await getPurchases(user.id).catch(function (e) { console.error('Ошибка /pending:', e.message); return []; });
+    console.log('/pending: user', user.id, 'покупок:', list.length);
     return sendJson(res, 200, { purchases: list });
   }
 
@@ -235,7 +236,8 @@ const server = http.createServer(async function (req, res) {
     if (!rateOk('ip:' + clientIp(req), 300, 60000)) return sendJson(res, 429, { error: 'too many requests' });
     const body = await readBody(req);
     const user = verifyInitData(body.initData);
-    if (!user) return sendJson(res, 401, { error: 'bad initData' });
+    if (!user) { console.log('/invoice: НЕВЕРНАЯ подпись initData (токен бота на сервере не совпадает с ботом игры?)'); return sendJson(res, 401, { error: 'bad initData' }); }
+    console.log('/invoice: user', user.id, 'pack', body.pack);
     if (!rateOk('inv:' + user.id, 10, 60000)) return sendJson(res, 429, { error: 'too many requests' });
     const packId = String(body.pack || '');
     const stars = packStars(packId);
@@ -254,11 +256,13 @@ const server = http.createServer(async function (req, res) {
         })
       });
       const data = await r.json();
-      if (!data.ok || !data.result) return sendJson(res, 502, { error: 'telegram error', detail: data.description || '' });
+      if (!data.ok || !data.result) { console.log('/invoice: Telegram отклонил createInvoiceLink:', data.description || JSON.stringify(data)); return sendJson(res, 502, { error: 'telegram error', detail: data.description || '' }); }
+      console.log('/invoice: slug создан для user', user.id, 'pack', packId);
       const link = String(data.result);
       const slug = link.indexOf('$') >= 0 ? link.slice(link.indexOf('$') + 1) : link.split('/').pop();
       return sendJson(res, 200, { invoiceSlug: slug, url: link });
     } catch (e) {
+      console.log('/invoice: сетевой сбой к Telegram:', String(e && e.message || e));
       return sendJson(res, 502, { error: 'network', detail: String(e && e.message || e) });
     }
   }
