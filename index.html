@@ -2,18 +2,19 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BrosMemos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrosMemos — v28</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6c5ce7">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+    <script src="config.js"></script>
 </head>
 <body>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
         :root { 
-            --bg: #0f0f13; --card-bg: #1c1c24; --accent: #6c5ce7; --text: #fff; --gold: #ff9f0a; --danger: #ff3b30; --success: #4cd964; --nav-height: 70px;
+            --bg: #0f0f13; --card-bg: #1c1c24; --accent: #34d97b; --text: #fff; --gold: #ff9f0a; --danger: #ff3b30; --success: #4cd964; --nav-height: 70px;
             --shadow: 0 4px 15px rgba(0,0,0,0.5);
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -173,15 +174,15 @@
 
 /* ---------- Темы и переменные ---------- */
 :root {
-    --accent2: #a29bfe;
-    --bg1: #0d0d16;
-    --bg2: #171724;
-    --card-bg: rgba(32, 32, 48, 0.72);
+    --accent2: #a3e635;
+    --bg1: #06170d;
+    --bg2: #0c2b16;
+    --card-bg: rgba(10, 42, 22, 0.74);
     --border: rgba(255, 255, 255, 0.09);
     --glass: rgba(255, 255, 255, 0.055);
     --hue: 0deg;
     --sat: 1;
-    --ov1: rgba(108, 92, 231, 0.34);
+    --ov1: rgba(52, 217, 123, 0.34);
     --ov2: rgba(255, 159, 10, 0.15);
     --shadow-lg: 0 14px 38px rgba(0, 0, 0, 0.55);
 }
@@ -245,7 +246,7 @@ body {
 /* ---------- Шапка и навигация ---------- */
 .header {
     position: relative; z-index: 100;
-    background: rgba(20, 20, 32, 0.55);
+    background: rgba(6, 24, 13, 0.55);
     backdrop-filter: blur(14px) saturate(1.4);
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
     border-bottom: 1px solid var(--border);
@@ -264,7 +265,7 @@ body[data-theme="gold"] .header { background: rgba(30, 22, 4, 0.6); }
 }
 .user-avatar { box-shadow: 0 0 0 2px var(--accent), 0 0 16px var(--accent); }
 .nav {
-    background: rgba(20, 20, 32, 0.72);
+    background: rgba(6, 24, 13, 0.72);
     backdrop-filter: blur(16px) saturate(1.4);
     -webkit-backdrop-filter: blur(16px) saturate(1.4);
     border-top: 1px solid var(--border);
@@ -1506,7 +1507,7 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
     <!-- БОНУСЫ -->
     <div id="bonusTab" class="content hidden">
         <h3 style="margin:0;">🎁 Ежедневный бонус</h3>
-        <p style="font-size:13px;color:#aaa;margin:8px 0 0;max-width:400px;">Заходи каждый день и забирай Bramiki без конца: день 7, 14, 21… — джекпот <b style="color:var(--gold);">+777</b>, а после каждой недели награды растут! Пропустишь день — серия начнётся заново. VIP получает ×1.5 к бонусу.</p>
+        <p style="font-size:13px;color:#aaa;margin:8px 0 0;max-width:400px;">Заходи каждый день и забирай Bramiki без конца: день 7, 14, 21… — джекпот <b style="color:var(--gold);">+200</b>, а после каждой недели награды растут! Пропустишь день — серия начнётся заново. VIP получает ×1.5 к бонусу.</p>
         <div class="fortune-card">
             <div style="font-size:22px;">🔮</div>
             <div id="fortuneText" class="fortune-text">Загрузка предсказания…</div>
@@ -1523,7 +1524,7 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
             <div id="chestEmoji" class="chest-emoji">🎁</div>
             <p style="font-size:12px;color:#cfcfe0;margin:2px 0 0;">Шанс сорвать мем в коллекцию, монеты, помощь питомцу или джекпот до 2500 💎. Каждое 10-е открытие гарантирует мем!</p>
             <p id="chestStats" class="chest-stats"></p>
-            <button class="btn-main" id="chestBtn" onclick="openChest()" style="background:linear-gradient(135deg,#ff9f0a,#ff6b35);">🎁 Открыть за 75 💎</button>
+            <button class="btn-main" id="chestBtn" onclick="openChest()" style="background:linear-gradient(135deg,#ff9f0a,#ff6b35);">🎁 Открыть за 250 💎</button>
         </div>
     </div>
 
@@ -2086,7 +2087,7 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
                 <div class="stars-packs" id="starsPacks"></div>
                 <button type="button" class="btn-main stars-open-btn" onclick="openStarsModal()">⭐ Открыть меню доната</button>
                 <div class="stars-row">
-                    <button type="button" class="btn-main btn-small" onclick="rewardedAd()">📺 Реклама +40 💎</button>
+                    <button type="button" class="btn-main btn-small" onclick="rewardedAd()">📺 Реклама +10 💎</button>
                 </div>
                 <div class="stars-course">💱 Курс: <b>1 ⭐ = 40 💎</b><br><span>паки от 75 ⭐ — +17% бонус, от 150 ⭐ — +33% бонус</span></div>
             </div>
@@ -2103,7 +2104,7 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
 
         <div id="shopSec-themes" class="shop-sec" hidden>
             <h4 style="margin: 15px 0 5px;">🎨 Темы приложения</h4>
-            <p class="shop-sec-note">Перекрась весь BrosMemos: фон, кнопки и свечения сменятся мгновенно. Покупка остаётся навсегда.</p>
+            <p class="shop-sec-note">Перекрась весь BrosMemos: фон, кнопки и свечения сменятся мгновенно. Покупка остаётся навсегда. Базовые бесплатные — сверху: 🌿 Зелёная классика и 🌑 Графит.</p>
             <div class="theme-grid" id="themeGrid" style="max-width:400px;"></div>
             <h4 style="margin: 18px 0 5px;">🌌 Анимированные фоны</h4>
             <p class="shop-sec-note">Живые фоны за экраном. Включаются ещё и в Настройках ⚙️</p>
@@ -2187,7 +2188,7 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
         <div class="custom-modal-content settings-card-magic">
             <span class="custom-modal-close" onclick="closeSettings()">✕</span>
             <h2 id="settingsTitle" style="color: var(--gold); margin-bottom:2px;">⚙️ Настройки</h2>
-            <span class="version-badge">✦ BrosMemos · 25 «Оплата открывается»</span>
+            <span class="version-badge">✦ BrosMemos · 29 «Чище и красивее»</span>
             <div class="settings-list">
                 <label class="settings-row"><span class="set-ic">🎉</span><span class="set-txt"><b>Конфетти и салюты</b><small>яркие взрывы за награды</small></span><input type="checkbox" id="setConfetti" onchange="bmSaveSettings()"></label>
                 <label class="settings-row"><span class="set-ic">📳</span><span class="set-txt"><b>Вибрация</b><small>отклик на нажатия</small></span><input type="checkbox" id="setHaptics" onchange="bmSaveSettings()"></label>
@@ -2214,6 +2215,33 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
             </div>
             <div id="whatsNewBlock" class="whats-new-block" hidden>
                 <h4>✨ Что нового в BrosMemos</h4>
+                <div class="whats-new-ver">✦ 29 · «Чище и красивее»</div>
+                <ul>
+                    <li>🧹 Сезонный пропуск убран полностью — во вкладке «Бонусы» осталось только колесо удачи 🎡</li>
+                    <li>🎮 Исправили прыжок экранов в играх: контент больше не сдвигается вверх при входе</li>
+                    <li>🎡 Гача почище: стрелка колеса больше не перекрывает заголовок «Колесо Фортуны»</li>
+                    <li>🎨 В магазине тем бесплатные 🌿 Зелёная классика и 🌑 Графит теперь сверху, покупные — ниже</li>
+                    <li>✨ Этот блок теперь открывается прямо под кнопкой «Что нового»</li>
+                </ul>
+                <div class="whats-new-ver">✦ 28 · «Жёсткая экономика»</div>
+                <ul>
+                    <li>💸 Экономика намного жёстче: колесо 3–100 💎, реклама +10 💎, сундук 450 💎, награды миссий и лиги урезаны</li>
+                    <li>🔊 Звук и эффекты нажатия теперь настраиваются по отдельности в ⚙️ Настройках</li>
+                    <li>📱 Настройки удобно листаются на телефоне; ✨ кот, колесо гачи и слоты сияют ярче</li>
+                    <li>🤖 Помощник бота во вкладке «Бонусы» подскажет, что делать дальше</li>
+                </ul>
+                <div class="whats-new-ver">✦ 27 · «Кличка и уют»</div>
+                <ul>
+                    <li>🐱 Кличка кота: первая — бесплатно, появляется в подписи фото</li>
+                    <li>💞 Дружба: ласки, трюки и фото дают очки и награды до «Легенды»</li>
+                    <li>🏠 Уютная комната кота: декор от ковра до замка; в фотостудии +2 фона — 🚀 Космос и ❄️ Зима</li>
+                </ul>
+                <div class="whats-new-ver">✦ 26 · «Фотостудия кота»</div>
+                <ul>
+                    <li>📸 Фотостудия кота во вкладке «Питомец»: 6 фонов, 5 поз, галерея фото на устройстве</li>
+                    <li>🧣 Новый аксессуар «Шарф» (450 💎) в магазине кота</li>
+                    <li>💖 Награды за поглаживания: 10/25/50/100/200 ласк — до +730 💎 за всё время</li>
+                </ul>
                 <div class="whats-new-ver">✦ 25 · «Оплата открывается»</div>
                 <ul>
                     <li>⭐ Починили открытие оплаты звёздами: окно оплаты теперь открывается прямо из игры</li>
@@ -2426,7 +2454,7 @@ body[data-theme="owl"]{--accent:#6d84a8;--accent2:#93a9c9;--gold:#cbb98d;--bg1:#
 // только объявления. Обращения к playerData/rarities/showTab/... происходят внутри функций,
 // после того как основной скрипт выполнился.
 
-const BONUS_REWARDS = [30, 45, 60, 90, 120, 180, 450];
+const BONUS_REWARDS = [8, 12, 18, 25, 35, 50, 100];
 const BONUS_ICONS = ['🪙', '🪙', '💎', '💎', '🎁', '🎁', '👑'];
 const MEME_ICONS = ['🗑️', '🥱', '😐', '😄', '😂', '🤣', '🔥', '😬', '👽', '🤓', '🏅', '🛡️', '🪔', '🌑', '🌀', '🧠', '😇', '👑', '🥋', '🏆'];
 
@@ -3028,7 +3056,7 @@ function celebrateReward(reward, rarityIdx) {
 
 // ---------- СУНДУК УДАЧИ ----------
 let chestBusy = false;
-const CHEST_COST = 75;
+const CHEST_COST = 450;
 function weightedMemeIndex() {
     let all;
     try { all = rarities; } catch (e) { return 0; }
@@ -3051,13 +3079,13 @@ function renderChestCard() {
     if (btn) {
         const afford = playerData.balance >= CHEST_COST;
         btn.disabled = chestBusy || !afford;
-        btn.innerText = chestBusy ? 'Открывается…' : '🎁 Открыть за 75 💎';
+        btn.innerText = chestBusy ? 'Открывается…' : '🎁 Открыть за 250 💎';
         btn.style.opacity = (afford && !chestBusy) ? '1' : '0.55';
     }
 }
 function openChest() {
     if (chestBusy || typeof playerData === 'undefined') return;
-    if (playerData.balance < CHEST_COST) return showModalMessage('Мало Bramiki', 'Нужно 75 Bramiki для сундука!');
+    if (playerData.balance < CHEST_COST) return showModalMessage('Мало Bramiki', 'Нужно 450 Bramiki для сундука!');
     chestBusy = true;
     const em = bmEl('chestEmoji');
     if (em) em.classList.add('chest-shaking');
@@ -3177,7 +3205,7 @@ function claimFortune() {
 
 // ---------- ТЕМЫ ПРИЛОЖЕНИЯ ----------
 const THEMES = [
-    { id: 'default', name: 'Фиолет 🌆', desc: 'Классика BrosMemos', price: 0, preview: 'linear-gradient(135deg,#6c5ce7,#a29bfe)', bg: '' },
+    { id: 'default', name: 'Зелёная классика 🌿', desc: 'Зелёная классика BrosMemos', price: 0, preview: 'linear-gradient(135deg,#34d97b,#a3e635)', bg: '' },
     { id: 'sunset', name: 'Закат 🌇', desc: 'Тёплый оранжевый вечер', price: 480, preview: 'linear-gradient(135deg,#ff6b35,#ffb347)', bg: 'radial-gradient(ellipse 90% 55% at 15% -5%, rgba(255,107,53,.5), transparent 65%),radial-gradient(ellipse 80% 50% at 90% 105%, rgba(255,179,71,.35), transparent 60%),linear-gradient(180deg, rgba(43,18,21,.85), rgba(23,11,18,.92))' },
     { id: 'ocean', name: 'Океан 🌊', desc: 'Глубокий морской синий', price: 900, preview: 'linear-gradient(135deg,#0077b6,#48cae4)', bg: 'radial-gradient(ellipse 90% 55% at 15% -5%, rgba(0,180,216,.5), transparent 65%),radial-gradient(ellipse 80% 50% at 90% 105%, rgba(72,202,228,.32), transparent 60%),linear-gradient(180deg, rgba(6,24,38,.85), rgba(5,14,24,.92))' },
     { id: 'candy', name: 'Конфета 🍭', desc: 'Розово-фиолетовая сладость', price: 1500, preview: 'linear-gradient(135deg,#ff5d8f,#b388ff)', bg: 'radial-gradient(ellipse 90% 55% at 15% -5%, rgba(255,93,143,.48), transparent 65%),radial-gradient(ellipse 80% 50% at 90% 105%, rgba(179,136,255,.34), transparent 60%),linear-gradient(180deg, rgba(38,16,40,.85), rgba(22,10,28,.92))' },
@@ -3217,7 +3245,14 @@ function renderThemes() {
     if (!grid || typeof playerData === 'undefined') return;
     ensureThemes();
     const active = playerData.activeTheme || 'default';
-    grid.innerHTML = THEMES.filter(t => !t.exclusive || playerData.ownedThemes.includes(t.id)).map(t => {
+    const bmBaseOrder = { default: 0, graphite: 1 };
+    const bmOrderedThemes = THEMES.filter(t => !t.exclusive || playerData.ownedThemes.includes(t.id)).slice().sort(function (a, b) {
+        const ba = bmBaseOrder[a.id], bb = bmBaseOrder[b.id];
+        if (ba !== undefined || bb !== undefined) return (ba === undefined ? 99 : ba) - (bb === undefined ? 99 : bb);
+        if (!!a.exclusive !== !!b.exclusive) return a.exclusive ? 1 : -1;
+        return a.price - b.price;
+    });
+    grid.innerHTML = bmOrderedThemes.map(t => {
         const owned = playerData.ownedThemes.includes(t.id);
         const isActive = active === t.id;
         const btnText = isActive ? 'Надето ✓' : owned ? 'Надеть' : t.price + ' 💎';
@@ -3225,7 +3260,7 @@ function renderThemes() {
         return '<div class="theme-card ' + (isActive ? 'active' : '') + '">' +
             '<div class="theme-preview" style="background:' + t.preview + '"></div>' +
             '<div class="theme-name">' + t.name + '</div>' +
-            '<div class="theme-desc">' + t.desc + '</div>' +
+            '<div class="theme-desc">' + t.desc + '</div>' + (bmBaseOrder[t.id] !== undefined ? '<div><span class="bm-theme-base">БАЗА · бесплатно</span></div>' : '') +
             '<button class="btn-buy ' + (isActive ? 'owned' : '') + '" onclick="' + btnAction + '"' + (isActive ? ' disabled' : '') + '>' + btnText + '</button></div>';
     }).join('');
 }
@@ -4686,170 +4721,170 @@ function buildCat3D(THREE) {
     const flip = new THREE.Group(); flip.position.y = 1.0; cat.add(flip);
     const root = new THREE.Group(); root.position.y = -1.0; flip.add(root);
     const furMats = [], bellyMats = [];
-    function furMat(hex) { const m = new THREE.MeshStandardMaterial({ color: hex, flatShading: true, roughness: 0.85 }); furMats.push(m); return m; }
-    function bellyMat(hex) { const m = new THREE.MeshStandardMaterial({ color: hex, flatShading: true, roughness: 0.9 }); bellyMats.push(m); return m; }
+    function furMat(hex) { const m = new THREE.MeshStandardMaterial({ color: hex, flatShading: false, roughness: 0.85 }); furMats.push(m); return m; }
+    function bellyMat(hex) { const m = new THREE.MeshStandardMaterial({ color: hex, flatShading: false, roughness: 0.9 }); bellyMats.push(m); return m; }
     const st0 = pet3dStage(1);
     const fur = furMat(st0.fur), belly = bellyMat(st0.belly);
-    const pink = new THREE.MeshStandardMaterial({ color: 0xff8fab, flatShading: true, roughness: 0.7 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x2b2430, flatShading: true, roughness: 0.4 });
-    const white = new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true, roughness: 0.3 });
-    const red = new THREE.MeshStandardMaterial({ color: 0xe63946, flatShading: true, roughness: 0.6 });
-    const gold = new THREE.MeshStandardMaterial({ color: 0xffc93c, flatShading: true, roughness: 0.35, metalness: 0.55 });
+    const pink = new THREE.MeshStandardMaterial({ color: 0xff8fab, flatShading: false, roughness: 0.7 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x2b2430, flatShading: false, roughness: 0.4 });
+    const white = new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: false, roughness: 0.3 });
+    const red = new THREE.MeshStandardMaterial({ color: 0xe63946, flatShading: false, roughness: 0.6 });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xffc93c, flatShading: false, roughness: 0.35, metalness: 0.55 });
     const M = function (geo, mat, x, y, z) { const m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); return m; };
 
     // Тело
-    const body = M(new THREE.SphereGeometry(0.62, 8, 6), fur, 0, 0.72, 0);
+    const body = M(new THREE.SphereGeometry(0.62, 40, 28), fur, 0, 0.72, 0);
     body.scale.set(1, 0.88, 0.92); root.add(body);
-    const bel = M(new THREE.SphereGeometry(0.46, 8, 6), belly, 0, 0.62, 0.3);
+    const bel = M(new THREE.SphereGeometry(0.46, 40, 28), belly, 0, 0.62, 0.3);
     bel.scale.set(0.85, 0.8, 0.7); root.add(bel);
     // Лапы (передние — группами от плеча, чтобы махать лапой)
     const frontLegs = [];
     [[-0.34, 0.32], [0.34, 0.32], [-0.34, -0.34], [0.34, -0.34]].forEach(function (p, idx) {
         const legG = new THREE.Group(); legG.position.set(p[0], 0.52, p[1]); root.add(legG);
-        legG.add(M(new THREE.CylinderGeometry(0.13, 0.16, 0.52, 6), fur, 0, -0.24, 0));
-        const paw = M(new THREE.SphereGeometry(0.17, 7, 5), belly, 0, -0.43, 0.06); paw.scale.set(1, 0.6, 1.1); legG.add(paw);
+        legG.add(M(new THREE.CylinderGeometry(0.13, 0.16, 0.52, 20), fur, 0, -0.24, 0));
+        const paw = M(new THREE.SphereGeometry(0.17, 28, 20), belly, 0, -0.43, 0.06); paw.scale.set(1, 0.6, 1.1); legG.add(paw);
         if (idx < 2) frontLegs.push(legG);
     });
     // Голова
     const head = new THREE.Group(); head.position.set(0, 1.5, 0.22); root.add(head);
-    head.add(M(new THREE.SphereGeometry(0.62, 9, 7), fur, 0, 0, 0));
+    head.add(M(new THREE.SphereGeometry(0.62, 44, 32), fur, 0, 0, 0));
     // Грива льва (для lvl 21+)
-    const maneMat = new THREE.MeshStandardMaterial({ color: st0.mane, flatShading: true, roughness: 0.9 });
-    const mane = M(new THREE.SphereGeometry(0.82, 8, 6), maneMat, 0, -0.02, -0.18);
+    const maneMat = new THREE.MeshStandardMaterial({ color: st0.mane, flatShading: false, roughness: 0.9 });
+    const mane = M(new THREE.SphereGeometry(0.82, 40, 28), maneMat, 0, -0.02, -0.18);
     mane.visible = false; head.add(mane);
     // Уши + внутренние
     [-1, 1].forEach(function (s) {
-        const ear = M(new THREE.ConeGeometry(0.24, 0.5, 5), fur, s * 0.4, 0.58, 0);
+        const ear = M(new THREE.ConeGeometry(0.24, 0.5, 20), fur, s * 0.4, 0.58, 0);
         ear.rotation.z = -s * 0.18; head.add(ear);
-        const inner = M(new THREE.ConeGeometry(0.12, 0.28, 5), pink, s * 0.38, 0.54, 0.1);
+        const inner = M(new THREE.ConeGeometry(0.12, 0.28, 20), pink, s * 0.38, 0.54, 0.1);
         inner.rotation.z = -s * 0.18; head.add(inner);
     });
     // Мордочка
-    const muzzle = M(new THREE.SphereGeometry(0.3, 8, 6), belly, 0, -0.18, 0.48);
+    const muzzle = M(new THREE.SphereGeometry(0.3, 40, 28), belly, 0, -0.18, 0.48);
     muzzle.scale.set(1.15, 0.72, 0.8); head.add(muzzle);
-    const nose = M(new THREE.ConeGeometry(0.09, 0.12, 4), pink, 0, -0.05, 0.72);
+    const nose = M(new THREE.ConeGeometry(0.09, 0.12, 20), pink, 0, -0.05, 0.72);
     nose.rotation.x = Math.PI / 2; nose.rotation.z = Math.PI / 4; head.add(nose);
     // Глаза (+ блики)
     const eyes = [];
     [-1, 1].forEach(function (s) {
-        const e = M(new THREE.SphereGeometry(0.1, 7, 5), dark, s * 0.25, 0.1, 0.54); head.add(e); eyes.push(e);
-        head.add(M(new THREE.SphereGeometry(0.035, 6, 4), white, s * 0.25 + 0.03, 0.15, 0.62));
+        const e = M(new THREE.SphereGeometry(0.1, 28, 20), dark, s * 0.25, 0.1, 0.54); head.add(e); eyes.push(e);
+        head.add(M(new THREE.SphereGeometry(0.035, 20, 14), white, s * 0.25 + 0.03, 0.15, 0.62));
     });
     // Усы
     [-1, 1].forEach(function (s) {
         [0, 1, 2].forEach(function (i) {
-            const w = M(new THREE.CylinderGeometry(0.012, 0.012, 0.55, 4), white, s * 0.55, -0.12 - i * 0.07, 0.55);
+            const w = M(new THREE.CylinderGeometry(0.012, 0.012, 0.55, 20), white, s * 0.55, -0.12 - i * 0.07, 0.55);
             w.rotation.z = Math.PI / 2 + s * (-0.12 + i * 0.14); w.rotation.y = s * 0.35; head.add(w);
         });
     });
     // Ошейник + колокольчик
-    const collar = M(new THREE.TorusGeometry(0.42, 0.07, 6, 14), red, 0, -0.52, 0.05);
+    const collar = M(new THREE.TorusGeometry(0.42, 0.07, 6, 36), red, 0, -0.52, 0.05);
     collar.rotation.x = Math.PI / 2 - 0.25; head.add(collar);
-    head.add(M(new THREE.SphereGeometry(0.11, 7, 5), gold, 0, -0.68, 0.42));
+    head.add(M(new THREE.SphereGeometry(0.11, 28, 20), gold, 0, -0.68, 0.42));
     // Хвост (сегменты вверх)
     const tail = new THREE.Group(); tail.position.set(0.2, 0.85, -0.55); root.add(tail);
     let tp = tail;
     for (let i = 0; i < 3; i++) {
         const seg = new THREE.Group(); seg.position.set(0, i === 0 ? 0 : 0.34, i === 0 ? 0 : -0.08); tp.add(seg);
-        seg.add(M(new THREE.CylinderGeometry(0.11 - i * 0.015, 0.13 - i * 0.015, 0.38, 6), fur, 0, 0.17, 0));
+        seg.add(M(new THREE.CylinderGeometry(0.11 - i * 0.015, 0.13 - i * 0.015, 0.38, 20), fur, 0, 0.17, 0));
         tp = seg; if (i === 2) tp.add(M(new THREE.SphereGeometry(0.11, 6, 5), belly, 0, 0.4, 0));
     }
     // ---------- Аксессуары ----------
     const acc = {};
     // 🎉 Колпак
     const party = new THREE.Group(); party.position.set(0.1, 0.62, 0); party.rotation.z = 0.16;
-    party.add(M(new THREE.ConeGeometry(0.3, 0.62, 8), pink, 0, 0.28, 0));
-    party.add(M(new THREE.SphereGeometry(0.13, 7, 5), white, 0, 0.62, 0));
+    party.add(M(new THREE.ConeGeometry(0.3, 0.62, 32), pink, 0, 0.28, 0));
+    party.add(M(new THREE.SphereGeometry(0.13, 28, 20), white, 0, 0.62, 0));
     head.add(party); acc.party = party;
     // 🎀 Бантик у правого уха
     const bow = new THREE.Group(); bow.position.set(0.46, 0.62, 0.18); bow.rotation.z = -0.4;
     [-1, 1].forEach(function (s) {
-        const wing = M(new THREE.ConeGeometry(0.16, 0.34, 4), red, s * 0.19, 0, 0);
+        const wing = M(new THREE.ConeGeometry(0.16, 0.34, 20), red, s * 0.19, 0, 0);
         wing.rotation.z = s * Math.PI / 2; wing.scale.set(1, 1, 0.5); bow.add(wing);
     });
-    bow.add(M(new THREE.SphereGeometry(0.09, 7, 5), gold, 0, 0, 0.02));
+    bow.add(M(new THREE.SphereGeometry(0.09, 28, 20), gold, 0, 0, 0.02));
     head.add(bow); acc.bow = bow;
     // 🕶 Очки
     const glasses = new THREE.Group();
     [-1, 1].forEach(function (s) {
-        const lens = M(new THREE.TorusGeometry(0.17, 0.035, 6, 14), dark, s * 0.25, 0.1, 0.6); glasses.add(lens);
-        const glass = M(new THREE.CircleGeometry(0.16, 14), new THREE.MeshStandardMaterial({ color: 0x223044, transparent: true, opacity: 0.85, roughness: 0.2 }), s * 0.25, 0.1, 0.6);
+        const lens = M(new THREE.TorusGeometry(0.17, 0.035, 6, 36), dark, s * 0.25, 0.1, 0.6); glasses.add(lens);
+        const glass = M(new THREE.CircleGeometry(0.16, 32), new THREE.MeshStandardMaterial({ color: 0x223044, transparent: true, opacity: 0.85, roughness: 0.2 }), s * 0.25, 0.1, 0.6);
         glasses.add(glass);
     });
     glasses.add(M(new THREE.BoxGeometry(0.22, 0.05, 0.05), dark, 0, 0.14, 0.6));
     head.add(glasses); acc.glasses = glasses;
     // 👑 Корона
     const crown = new THREE.Group(); crown.position.set(0, 0.66, 0);
-    crown.add(M(new THREE.CylinderGeometry(0.34, 0.38, 0.24, 8), gold, 0, 0.1, 0));
+    crown.add(M(new THREE.CylinderGeometry(0.34, 0.38, 0.24, 24), gold, 0, 0.1, 0));
     for (let i = 0; i < 5; i++) {
         const a = (i / 5) * Math.PI * 2;
-        crown.add(M(new THREE.ConeGeometry(0.09, 0.24, 4), gold, Math.cos(a) * 0.3, 0.32, Math.sin(a) * 0.3));
-        crown.add(M(new THREE.SphereGeometry(0.045, 6, 4), [red, pink, white, dark, gold][i], Math.cos(a) * 0.36, 0.1, Math.sin(a) * 0.36));
+        crown.add(M(new THREE.ConeGeometry(0.09, 0.24, 20), gold, Math.cos(a) * 0.3, 0.32, Math.sin(a) * 0.3));
+        crown.add(M(new THREE.SphereGeometry(0.045, 20, 14), [red, pink, white, dark, gold][i], Math.cos(a) * 0.36, 0.1, Math.sin(a) * 0.36));
     }
     head.add(crown); acc.crown = crown;
     // 🌸 Цветочек у левого уха
     const flower = new THREE.Group(); flower.position.set(-0.5, 0.62, 0.16); flower.rotation.z = 0.3;
-    const petalMat = new THREE.MeshStandardMaterial({ color: 0xff8fab, flatShading: true, roughness: 0.6 });
+    const petalMat = new THREE.MeshStandardMaterial({ color: 0xff8fab, flatShading: false, roughness: 0.6 });
     for (let i = 0; i < 5; i++) {
         const a = (i / 5) * Math.PI * 2;
-        const petal = M(new THREE.SphereGeometry(0.12, 7, 5), petalMat, Math.cos(a) * 0.18, Math.sin(a) * 0.18, 0);
+        const petal = M(new THREE.SphereGeometry(0.12, 28, 20), petalMat, Math.cos(a) * 0.18, Math.sin(a) * 0.18, 0);
         petal.scale.set(1, 1, 0.55); flower.add(petal);
     }
-    flower.add(M(new THREE.SphereGeometry(0.1, 7, 5), gold, 0, 0, 0.05));
+    flower.add(M(new THREE.SphereGeometry(0.1, 28, 20), gold, 0, 0, 0.05));
     head.add(flower); acc.flower = flower;
     // 🎩 Цилиндр
-    const blackMat = new THREE.MeshStandardMaterial({ color: 0x23202e, flatShading: true, roughness: 0.5 });
+    const blackMat = new THREE.MeshStandardMaterial({ color: 0x23202e, flatShading: false, roughness: 0.5 });
     const tophat = new THREE.Group(); tophat.position.set(0.14, 0.66, 0); tophat.rotation.z = 0.14;
-    tophat.add(M(new THREE.CylinderGeometry(0.44, 0.44, 0.05, 14), blackMat, 0, 0, 0));
-    tophat.add(M(new THREE.CylinderGeometry(0.27, 0.3, 0.44, 12), blackMat, 0, 0.24, 0));
-    tophat.add(M(new THREE.CylinderGeometry(0.305, 0.315, 0.12, 12), red, 0, 0.1, 0));
+    tophat.add(M(new THREE.CylinderGeometry(0.44, 0.44, 0.05, 42), blackMat, 0, 0, 0));
+    tophat.add(M(new THREE.CylinderGeometry(0.27, 0.3, 0.44, 36), blackMat, 0, 0.24, 0));
+    tophat.add(M(new THREE.CylinderGeometry(0.305, 0.315, 0.12, 36), red, 0, 0.1, 0));
     head.add(tophat); acc.tophat = tophat;
     // 🧢 Кепка
-    const capMat = new THREE.MeshStandardMaterial({ color: 0x2470c9, flatShading: true, roughness: 0.7 });
+    const capMat = new THREE.MeshStandardMaterial({ color: 0x2470c9, flatShading: false, roughness: 0.7 });
     const cap = new THREE.Group(); cap.position.set(0.08, 0.58, 0.02); cap.rotation.z = 0.1;
     const capTop = M(new THREE.SphereGeometry(0.42, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), capMat, 0, 0.02, 0);
     capTop.scale.set(1, 0.75, 1); cap.add(capTop);
     const brim = M(new THREE.SphereGeometry(0.3, 10, 6), capMat, 0, -0.02, 0.42);
     brim.scale.set(1.15, 0.18, 0.85); cap.add(brim);
-    cap.add(M(new THREE.SphereGeometry(0.07, 7, 5), white, 0, 0.34, 0));
+    cap.add(M(new THREE.SphereGeometry(0.07, 28, 20), white, 0, 0.34, 0));
     head.add(cap); acc.cap = cap;
     // 🎧 Наушники
-    const headphoneMat = new THREE.MeshStandardMaterial({ color: 0xff5d8f, flatShading: true, roughness: 0.5 });
+    const headphoneMat = new THREE.MeshStandardMaterial({ color: 0xff5d8f, flatShading: false, roughness: 0.5 });
     const headphones = new THREE.Group();
     const band = M(new THREE.TorusGeometry(0.66, 0.07, 6, 16, Math.PI), headphoneMat, 0, 0.08, 0.02);
     headphones.add(band);
     [-1, 1].forEach(function (s) {
-        const cup = M(new THREE.CylinderGeometry(0.17, 0.19, 0.14, 10), headphoneMat, s * 0.66, 0.06, 0.02);
+        const cup = M(new THREE.CylinderGeometry(0.17, 0.19, 0.14, 30), headphoneMat, s * 0.66, 0.06, 0.02);
         cup.rotation.z = Math.PI / 2; headphones.add(cup);
-        headphones.add(M(new THREE.SphereGeometry(0.07, 7, 5), gold, s * 0.74, 0.06, 0.02));
+        headphones.add(M(new THREE.SphereGeometry(0.07, 28, 20), gold, s * 0.74, 0.06, 0.02));
     });
     head.add(headphones); acc.headphones = headphones;
     // 🦋 Бабочка у уха
     const butterfly = new THREE.Group(); butterfly.position.set(0.52, 0.66, 0.3); butterfly.rotation.set(-0.3, 0.4, -0.5);
-    const wingMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, flatShading: true, roughness: 0.5, emissive: 0x7c3aed, emissiveIntensity: 0.25 });
-    const wingMat2 = new THREE.MeshStandardMaterial({ color: 0xff8fab, flatShading: true, roughness: 0.5 });
+    const wingMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, flatShading: false, roughness: 0.5, emissive: 0x7c3aed, emissiveIntensity: 0.25 });
+    const wingMat2 = new THREE.MeshStandardMaterial({ color: 0xff8fab, flatShading: false, roughness: 0.5 });
     [-1, 1].forEach(function (s) {
-        const w1 = M(new THREE.SphereGeometry(0.16, 8, 6), wingMat, s * 0.17, 0.1, 0);
+        const w1 = M(new THREE.SphereGeometry(0.16, 40, 28), wingMat, s * 0.17, 0.1, 0);
         w1.scale.set(1, 0.75, 0.28); w1.rotation.z = s * 0.5; butterfly.add(w1);
-        const w2 = M(new THREE.SphereGeometry(0.12, 8, 6), wingMat2, s * 0.13, -0.1, 0);
+        const w2 = M(new THREE.SphereGeometry(0.12, 40, 28), wingMat2, s * 0.13, -0.1, 0);
         w2.scale.set(1, 0.75, 0.28); w2.rotation.z = -s * 0.5; butterfly.add(w2);
     });
-    const bbody = M(new THREE.CylinderGeometry(0.045, 0.045, 0.34, 6), dark, 0, 0, 0.02);
+    const bbody = M(new THREE.CylinderGeometry(0.045, 0.045, 0.34, 20), dark, 0, 0, 0.02);
     butterfly.add(bbody);
     head.add(butterfly); acc.butterfly = butterfly;
     // 🍓 Клубничка
     const strawberry = new THREE.Group(); strawberry.position.set(-0.3, 0.72, 0.22); strawberry.rotation.z = 0.25;
-    const berryMat = new THREE.MeshStandardMaterial({ color: 0xe63946, flatShading: true, roughness: 0.45 });
-    const berry = M(new THREE.ConeGeometry(0.24, 0.42, 9), berryMat, 0, -0.12, 0);
+    const berryMat = new THREE.MeshStandardMaterial({ color: 0xe63946, flatShading: false, roughness: 0.45 });
+    const berry = M(new THREE.ConeGeometry(0.24, 0.42, 36), berryMat, 0, -0.12, 0);
     berry.rotation.x = Math.PI; strawberry.add(berry);
-    const leafMat = new THREE.MeshStandardMaterial({ color: 0x2ecc71, flatShading: true, roughness: 0.6 });
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x2ecc71, flatShading: false, roughness: 0.6 });
     for (let i = 0; i < 4; i++) {
         const a = (i / 4) * Math.PI * 2;
-        const leaf = M(new THREE.ConeGeometry(0.07, 0.2, 4), leafMat, Math.cos(a) * 0.13, 0.14, Math.sin(a) * 0.13);
+        const leaf = M(new THREE.ConeGeometry(0.07, 0.2, 20), leafMat, Math.cos(a) * 0.13, 0.14, Math.sin(a) * 0.13);
         leaf.rotation.set(Math.sin(a) * 0.7, 0, -Math.cos(a) * 0.7); strawberry.add(leaf);
     }
     [[-0.08, -0.05, 0.15], [0.07, -0.14, 0.14], [0, -0.24, 0.11]].forEach(function (p) {
-        strawberry.add(M(new THREE.SphereGeometry(0.028, 6, 4), white, p[0], p[1], p[2]));
+        strawberry.add(M(new THREE.SphereGeometry(0.028, 20, 14), white, p[0], p[1], p[2]));
     });
     head.add(strawberry); acc.strawberry = strawberry;
     // ⭐ Звезда
@@ -4862,26 +4897,75 @@ function buildCat3D(THREE) {
     }
     starShape.closePath();
     const starMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape, { depth: 0.09, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 1 }),
-        new THREE.MeshStandardMaterial({ color: 0xffd60a, flatShading: true, roughness: 0.3, metalness: 0.4, emissive: 0xff9f0a, emissiveIntensity: 0.45 }));
+        new THREE.MeshStandardMaterial({ color: 0xffd60a, flatShading: false, roughness: 0.3, metalness: 0.4, emissive: 0xff9f0a, emissiveIntensity: 0.45 }));
     const star = new THREE.Group(); star.position.set(0.05, 0.78, 0.1); star.rotation.z = 0.18;
     starMesh.position.z = -0.045; star.add(starMesh);
     head.add(star); acc.star = star;
     // 🚀 Ракета
     const rocket = new THREE.Group(); rocket.position.set(0.3, 0.72, -0.05); rocket.rotation.z = -0.35;
-    const rocketBodyMat = new THREE.MeshStandardMaterial({ color: 0xf5f5f5, flatShading: true, roughness: 0.4, metalness: 0.3 });
-    rocket.add(M(new THREE.CylinderGeometry(0.13, 0.15, 0.42, 9), rocketBodyMat, 0, 0, 0));
-    rocket.add(M(new THREE.ConeGeometry(0.14, 0.22, 9), red, 0, 0.32, 0));
-    const win = M(new THREE.CylinderGeometry(0.065, 0.065, 0.04, 10), new THREE.MeshStandardMaterial({ color: 0x38bdf8, flatShading: true, roughness: 0.2, metalness: 0.4 }), 0, 0.08, 0.13);
+    const rocketBodyMat = new THREE.MeshStandardMaterial({ color: 0xf5f5f5, flatShading: false, roughness: 0.4, metalness: 0.3 });
+    rocket.add(M(new THREE.CylinderGeometry(0.13, 0.15, 0.42, 27), rocketBodyMat, 0, 0, 0));
+    rocket.add(M(new THREE.ConeGeometry(0.14, 0.22, 36), red, 0, 0.32, 0));
+    const win = M(new THREE.CylinderGeometry(0.065, 0.065, 0.04, 30), new THREE.MeshStandardMaterial({ color: 0x38bdf8, flatShading: false, roughness: 0.2, metalness: 0.4 }), 0, 0.08, 0.13);
     win.rotation.x = Math.PI / 2; rocket.add(win);
     for (let i = 0; i < 3; i++) {
         const a = (i / 3) * Math.PI * 2 + 0.5;
         const fin = M(new THREE.BoxGeometry(0.03, 0.2, 0.16), red, Math.cos(a) * 0.16, -0.2, Math.sin(a) * 0.16);
         fin.rotation.y = -a; rocket.add(fin);
     }
-    const flame = M(new THREE.ConeGeometry(0.07, 0.2, 7), new THREE.MeshStandardMaterial({ color: 0xff9f0a, emissive: 0xff7b00, emissiveIntensity: 0.9, flatShading: true }), 0, -0.31, 0);
+    const flame = M(new THREE.ConeGeometry(0.07, 0.2, 28), new THREE.MeshStandardMaterial({ color: 0xff9f0a, emissive: 0xff7b00, emissiveIntensity: 0.9, flatShading: false }), 0, -0.31, 0);
     flame.rotation.x = Math.PI; rocket.add(flame);
     head.add(rocket); acc.rocket = rocket;
-    return { cat: cat, flip: flip, frontLegs: frontLegs, head: head, tail: tail, eyes: eyes, mane: mane, maneMat: maneMat, acc: acc, furMats: furMats, bellyMats: bellyMats };
+        // --- v20 HQ-детализация: пальцы, подушечки, когти, кольца глаз, пучки на ушах ---
+    try {
+        (typeof frontLegs !== "undefined" ? frontLegs : []).forEach(function (legG) {
+            [-0.09, 0, 0.09].forEach(function (off) {
+                const toe = M(new THREE.SphereGeometry(0.07, 20, 14), belly, off, -0.46, 0.17); toe.scale.set(1, 0.8, 1); legG.add(toe);
+                const bean = M(new THREE.SphereGeometry(0.045, 16, 12), pink, off, -0.47, 0.18); bean.scale.set(1, 0.55, 0.8); legG.add(bean);
+                const claw2 = M(new THREE.ConeGeometry(0.028, 0.1, 12), white, off, -0.5, 0.23); claw2.rotation.x = Math.PI / 2 + 0.4; legG.add(claw2);
+            });
+        });
+        [-1, 1].forEach(function (s) {
+            const ring = M(new THREE.TorusGeometry(0.105, 0.05, 14, 28), gold, s * 0.25, 0.1, 0.56); ring.scale.set(1, 1.15, 0.6); head.add(ring);
+            const tuft = M(new THREE.ConeGeometry(0.055, 0.2, 12), belly, s * 0.4, 0.8, 0.02); tuft.rotation.z = -s * 0.2; head.add(tuft);
+        });
+        [[-0.32, -0.3], [0.32, -0.3]].forEach(function (p) {
+            const cheek = M(new THREE.SphereGeometry(0.2, 28, 20), belly, p[0], p[1], 0.44); cheek.scale.set(1, 0.75, 0.7); head.add(cheek);
+        });
+    } catch (e) {}
+    // --- v24 HQ-детализация 2: радужки и зрачки, брови, улыбка, точки усов, полоски, кольца хвоста ---
+    try {
+        const irisMat = new THREE.MeshStandardMaterial({ color: 0x2ecc71, emissive: 0x1db954, emissiveIntensity: 0.35, flatShading: false, roughness: 0.35 });
+        [-1, 1].forEach(function (s) {
+            const iris = M(new THREE.SphereGeometry(0.058, 24, 18), irisMat, s * 0.25, 0.1, 0.615); iris.scale.set(1, 1, 0.45); head.add(iris);
+            const pupil = M(new THREE.SphereGeometry(0.03, 18, 14), dark, s * 0.25, 0.1, 0.64); pupil.scale.set(0.55, 1.35, 0.4); head.add(pupil);
+            const brow = M(new THREE.BoxGeometry(0.16, 0.035, 0.03), dark, s * 0.25, 0.27, 0.55); brow.rotation.z = s * -0.25; brow.rotation.x = -0.35; head.add(brow);
+            const lid = M(new THREE.TorusGeometry(0.105, 0.022, 8, 20, Math.PI), dark, s * 0.25, 0.155, 0.58); lid.rotation.z = 0; head.add(lid);
+            [-0.07, 0.07].forEach(function (dy) {
+                head.add(M(new THREE.SphereGeometry(0.016, 10, 8), dark, s * 0.17, -0.14 + dy, 0.685));
+            });
+            const tuft2 = M(new THREE.ConeGeometry(0.045, 0.16, 10), belly, s * 0.47, 0.78, 0.02); tuft2.rotation.z = -s * 0.45; head.add(tuft2);
+            const tuft3 = M(new THREE.ConeGeometry(0.04, 0.14, 10), belly, s * 0.33, 0.79, 0.02); tuft3.rotation.z = -s * 0.05; head.add(tuft3);
+            [-0.45, -0.28].forEach(function (yy) {
+                const fluff = M(new THREE.ConeGeometry(0.09, 0.22, 12), belly, s * 0.55, yy, 0.3); fluff.rotation.z = s * 2.5; fluff.scale.set(1, 1, 0.7); head.add(fluff);
+            });
+        });
+        [-0.14, 0, 0.14].forEach(function (xx) {
+            const stripe = M(new THREE.BoxGeometry(0.055, 0.17, 0.035), dark, xx, 0.36, 0.5 - Math.abs(xx) * 0.18); stripe.rotation.x = -0.55; head.add(stripe);
+        });
+        const noseShine = M(new THREE.SphereGeometry(0.028, 12, 10), white, 0.035, -0.02, 0.75); noseShine.scale.set(1, 0.7, 0.5); head.add(noseShine);
+        const mouth = M(new THREE.TorusGeometry(0.095, 0.018, 8, 20, Math.PI), dark, 0, -0.22, 0.66); mouth.rotation.z = Math.PI; head.add(mouth);
+        const tongue = M(new THREE.SphereGeometry(0.07, 16, 12), pink, 0, -0.295, 0.6); tongue.scale.set(1.2, 0.5, 0.6); head.add(tongue);
+        head.add(M(new THREE.SphereGeometry(0.045, 14, 10), white, 0.03, -0.64, 0.5));
+        [[0.17, 0], [0.51, -0.08], [0.85, -0.16]].forEach(function (p, i) {
+            const ring = M(new THREE.TorusGeometry(0.125 - i * 0.015, 0.032, 10, 24), i % 2 ? belly : dark, p[0] * 0, p[1], p[2]);
+            ring.position.set(0, p[1], p[2]); ring.rotation.x = Math.PI / 2; tail.add(ring);
+        });
+        [-0.18, 0.02, 0.22].forEach(function (zz) {
+            const bs = M(new THREE.BoxGeometry(0.09, 0.035, 0.3), dark, 0, 1.24, zz); bs.rotation.x = zz * 0.6; root.add(bs);
+        });
+    } catch (e) {}
+return { cat: cat, flip: flip, frontLegs: frontLegs, head: head, tail: tail, eyes: eyes, mane: mane, maneMat: maneMat, acc: acc, furMats: furMats, bellyMats: bellyMats };
 }
 
 async function initPet3DScene() {
@@ -4916,7 +5000,7 @@ async function initPet3DScene() {
         const sparkles = [];
         for (let i = 0; i < 14; i++) {
             const s = new THREE.Mesh(new THREE.OctahedronGeometry(0.07 + Math.random() * 0.05),
-                new THREE.MeshStandardMaterial({ color: sparkleCols[i % sparkleCols.length], flatShading: true, roughness: 0.3, metalness: 0.3, emissive: sparkleCols[i % sparkleCols.length], emissiveIntensity: 0.25 }));
+                new THREE.MeshStandardMaterial({ color: sparkleCols[i % sparkleCols.length], flatShading: false, roughness: 0.3, metalness: 0.3, emissive: sparkleCols[i % sparkleCols.length], emissiveIntensity: 0.25 }));
             const a = (i / 14) * Math.PI * 2;
             s.position.set(Math.cos(a) * (1.6 + Math.random() * 0.5), 0.6 + Math.random() * 1.9, Math.sin(a) * (1.6 + Math.random() * 0.5));
             s.userData.ph = Math.random() * Math.PI * 2;
@@ -7206,16 +7290,16 @@ window.__bmGames4 = {
 //  3) Тогда кнопка «Оплатить» вызовет tg.openInvoice(slug) — нативная оплата звёздами прямо в мини-аппе.
 // Альтернатива без ручных слагов: сервер бота с BM_PENDING_URL + endpoint /invoice (см. payStarsModal).
 // Токен бота в коде отсутствует и сюда НИКОГДА не пишется.
-const BM_PENDING_URL = 'https://meme-app-vqbg.onrender.com/pending'; // свой сервер оплат (server.js на Render)
+const BM_PENDING_URL = (window.BM_CONFIG && window.BM_CONFIG.pendingUrl) || 'https://meme-app-vqbg.onrender.com/pending'; // свой сервер оплат (server.js на Render)
 const BM_STAR_INVOICE_SLUGS = {
     pack30: '', pack180: '', pack400: '', pack1000: '', pack2500: '', pack3500: '', pack8000: '', premium: '', pack26000: '', pack60000: ''
 };
 
 // Реклама (rewarded): подключение Adsgram — см. инструкцию владельцу в rewardedAd() ниже.
 // Впиши Block ID из кабинета Adsgram (https://adsgram.ai) — и кнопка «Реклама» в магазине заработает.
-const BM_ADGRAM_BLOCK_ID = ''; // напр. '12345'
-const BM_AD_REWARD = 40; // 💎 за один просмотр
-const BM_AD_COOLDOWN_MS = 60000; // пауза между наградами
+const BM_ADGRAM_BLOCK_ID = (window.BM_CONFIG && window.BM_CONFIG.adgramBlockId) || ''; // Block ID из Adsgram — в config.js
+const BM_AD_REWARD = 10; // 💎 за один просмотр
+const BM_AD_COOLDOWN_MS = 120000; // пауза между наградами
 
 const STAR_PACKS = {
     pack400: { stars: 10, gems: 400, label: '400 💎', perks: [] },
@@ -7322,7 +7406,7 @@ function starsPayNotConfigured(sel) {
 function payStarsModal() {
     const sel = updateStarsModalSummary();
     if (!sel.stars || sel.stars < 1) {
-        try { showModalMessage('⭐ Минимум 5 звёзд', 'Введи свою сумму от 1 до 10 000 ⭐ или выбери пак выше.'); } catch (e) {}
+        try { showModalMessage('⭐ Минимум 1 звезда', 'Введи свою сумму от 1 до 10 000 ⭐ или выбери пак выше.'); } catch (e) {}
         return;
     }
     const t = bmTgApp();
@@ -7379,7 +7463,7 @@ function payStarsModal() {
 // КАК ПОДКЛЮЧИТЬ РЕКЛАМУ (инструкция владельцу):
 //  1) Зайди на https://adsgram.ai, зарегистрируйся и создай rewarded-блок для своего мини-аппа (телеграм-бот нужен).
 //  2) Скопируй Block ID блока и впиши его в BM_ADGRAM_BLOCK_ID выше (строка вида '123456').
-//  3) Всё: кнопка «📺 Реклама +40 💎» в магазине покажет ролик Adsgram, а после просмотра начислит BM_AD_REWARD.
+//  3) Всё: кнопка «📺 Реклама +10 💎» в магазине покажет ролик Adsgram, а после просмотра начислит BM_AD_REWARD.
 //     SDK подгружается сам (script ниже ставится один раз при первом нажатии), кулдаун — BM_AD_COOLDOWN_MS.
 // Альтернатива без Adsgram: свой сервер (BM_PENDING_URL) может сам показывать рекламу и начислять — тогда помощь тут не нужна.
 let bmAdBusy = false;
@@ -7389,7 +7473,7 @@ function bmGrantAdReward() {
         if (typeof updateBalance === 'function') updateBalance(playerData.balance + BM_AD_REWARD);
         if (typeof savePlayerData === 'function') savePlayerData();
         if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 45);
-        showModalMessage('📺 Реклама +40 💎', 'Спасибо за просмотр!\n+' + BM_AD_REWARD + ' Bramiki начислено 💎');
+        showModalMessage('📺 Реклама +10 💎', 'Спасибо за просмотр!\n+' + BM_AD_REWARD + ' Bramiki начислено 💎');
     } catch (e) {}
 }
 function bmShowAdGram() {
@@ -7435,7 +7519,7 @@ function showMonetizeInfo() {
     try {
         showModalMessage('⭐ Донат и реклама',
             '⭐ Донат — в Магазине на вкладке «Донат»: выбираешь пак и платишь звёздами Telegram прямо в приложении. В паках от 50⭐ есть приколюхи: рамки, темы, фоны и VIP 🎁\n' +
-            '📺 Реклама: посмотри короткий ролик и получи +40 💎.\n' +
+            '📺 Реклама: посмотри короткий ролик и получи +10 💎.\n' +
             '👑 VIP+ за ⭐199: скидки, ×1.5 к наградам и эксклюзивные рамки.\n\n' +
             'Если кнопка оплаты пишет «пока не настроен» — загляни позже, совсем скоро включим!');
     } catch (e) {}
@@ -12144,7 +12228,7 @@ function bmInit2048Swipe() {
         '🐍 Змейка': '🐍 Snake', '🐱 Поймай кота': '🐱 Catch the Cat', '🚀 Уклонение': '🚀 Dodge',
         '⭐ Донат': '⭐ Donate', '🖼 Рамки': '🖼 Frames', '🎨 Темы': '🎨 Themes', '🎟 Прочее': '🎟 More',
         '⭐ Донат за Telegram Stars': '⭐ Donate with Telegram Stars', '⭐ Открыть меню доната': '⭐ Open donate menu',
-        '📺 Реклама +40 💎': '📺 Watch ad +40 💎',
+        '📺 Реклама +10 💎': '📺 Watch ad +10 💎',
         '⚙️ Настройки': '⚙️ Settings', 'Конфетти и салюты': 'Confetti & Fireworks', 'яркие взрывы за награды': 'bright bursts for rewards',
         'Вибрация': 'Vibration', 'отклик на нажатия': 'feedback on taps', 'Спокойные анимации': 'Calm Animations',
         'без лишнего вращения': 'no extra spinning', 'Анимированный фон': 'Animated Background',
@@ -13303,5 +13387,1912 @@ body.bm-optimized .custom-modal,body.bm-optimized .info-modal{background:rgba(5,
 .bm-bg.bm-anim-donateaurora::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1.8px 1.8px at 70px 60px,#ffe9a3,transparent),radial-gradient(1.4px 1.4px at 200px 140px,#fff3c4,transparent),radial-gradient(1.6px 1.6px at 35px 250px,#ffe9a3,transparent);background-size:290px 290px;pointer-events:none}
 </style>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<style>
+/* BrosMemos v20: сезонный пропуск и колесо удачи */
+.bm-season-card{position:relative;overflow:hidden;width:100%;max-width:400px;margin-top:14px;padding:16px;border-radius:20px;background:linear-gradient(140deg,var(--ov1),transparent 55%),var(--card-bg);border:1px solid var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.4);backdrop-filter:blur(10px)}
+.bm-s-title{font-size:16px;font-weight:900;text-align:center}
+.bm-s-prog{text-align:center;color:var(--gold);font-weight:700;font-size:13px;margin-top:4px}
+.bm-s-rewards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.bm-s-chip{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:14px;padding:8px 10px;text-align:center;font-size:11px;color:#cfd2e8;min-width:64px}
+.bm-s-chip.open{border-color:var(--gold);box-shadow:0 0 12px rgba(255,159,10,.35);color:#fff}
+.bm-s-chip.done{border-color:var(--success);opacity:.75}
+.bm-s-claim{display:block;margin:6px auto 0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:8px;padding:5px 12px;font-weight:800;font-size:11px;cursor:pointer}
+.bm-s-claim:active{transform:scale(.94)}
+.bm-s-note{font-size:11px;color:#a9acc4;text-align:center;margin:8px 0 0}
+#bmWheelEmoji{display:inline-block;font-size:56px;line-height:1.2;transition:transform 1s cubic-bezier(.17,.67,.12,.99);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+</style>
+<script>
+// BrosMemos v20: сезонный пропуск, колесо удачи, оффлайн-доход, автосейв, лимит рекламы, синхронизация дублей id.
+(function () {
+    'use strict';
+    var LS20 = 'brosmemos_v20_seen';
+    function pd() { return (typeof playerData !== 'undefined' && playerData) ? playerData : null; }
+    function save() { try { if (typeof savePlayerData === 'function') savePlayerData(); } catch (e) {} }
+    function ensure() {
+        var p = pd(); if (!p) return null;
+        if (!p.bmSeason || typeof p.bmSeason !== 'object') p.bmSeason = { claimed: [], wheelAt: 0, lastSeenAt: 0, adsDay: '', adsCount: 0, lastLevel: 0 };
+        if (!Array.isArray(p.bmSeason.claimed)) p.bmSeason.claimed = [];
+        return p.bmSeason;
+    }
+    function grant(gems, why) {
+        var p = pd(); if (!p || !(gems > 0)) return;
+        try {
+            if (typeof updateBalance === 'function') updateBalance(p.balance + gems);
+            else p.balance += gems;
+        } catch (e) { p.balance += gems; }
+        save();
+        try { if (typeof showMiniToast === 'function') showMiniToast(why + ' +' + gems + ' 💎'); } catch (e) {}
+    }
+    setInterval(function () { var s = ensure(); if (s) s.lastSeenAt = Date.now(); save(); }, 10000);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { var s = ensure(); if (s) s.lastSeenAt = Date.now(); save(); } });
+    window.addEventListener('beforeunload', save);
+    var DUP_IDS = ['tetrisScore', 'score2048', 'clickCount', 'clickValue', 'autoIncome', 'bClickInfo'];
+    setInterval(function () {
+        DUP_IDS.forEach(function (id) {
+            var all = document.querySelectorAll('[id="' + id + '"]');
+            if (all.length > 1) {
+                var v = all[0].innerHTML;
+                for (var i = 1; i < all.length; i++) if (all[i].innerHTML !== v) all[i].innerHTML = v;
+            }
+        });
+    }, 300);
+    var ADS_DAY_CAP = 5;
+    try {
+        var origGrant = window.bmGrantAdReward;
+        if (typeof origGrant === 'function') {
+            window.bmGrantAdReward = function () {
+                var s = ensure();
+                if (s) {
+                    var today = new Date().toDateString();
+                    if (s.adsDay !== today) { s.adsDay = today; s.adsCount = 0; }
+                    s.adsCount++;
+                }
+                save();
+                return origGrant.apply(this, arguments);
+            };
+        }
+        var origRewarded = window.rewardedAd;
+        if (typeof origRewarded === 'function') {
+            window.rewardedAd = function () {
+                var s = ensure(), today = new Date().toDateString();
+                if (s && s.adsDay === today && s.adsCount >= ADS_DAY_CAP) {
+                    try { showModalMessage('📺 Реклама', 'Дневной лимит рекламы исчерпан (' + ADS_DAY_CAP + ' шт). Загляни завтра! 💎'); } catch (e) {}
+                    return;
+                }
+                return origRewarded.apply(this, arguments);
+            };
+        }
+    } catch (e) {}
+    function offlineGrant() {
+        var s = ensure(), p = pd(); if (!s || !p) return;
+        var now = Date.now();
+        if (s.lastSeenAt && now - s.lastSeenAt > 120000) {
+            var mins = Math.floor((now - s.lastSeenAt) / 60000);
+            var gems = Math.min(Math.floor(mins * 0.25), 90);
+            if (gems > 0) {
+                grant(gems, '💤 Пока тебя не было');
+                setTimeout(function () { try { if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight * 0.3, 40); } catch (e) {} }, 600);
+            }
+        }
+        s.lastSeenAt = now; save();
+    }
+    setInterval(function () {
+        var s = ensure(), p = pd(); if (!s || !p) return;
+        var lvl = p.playerLevel || 1;
+        if (!s.lastLevel) { s.lastLevel = lvl; save(); return; }
+        if (lvl > s.lastLevel) {
+            // v29: сезонный пропуск удалён владельцем — за уровень больше ничего не начисляется,
+            // только синхронизируем lastLevel, чтобы старые сейвы не ловили ретроактивных начислений.
+            s.lastLevel = lvl; save();
+        }
+    }, 4000);
+    function seasonReward(lv) { return 10 + lv * 10; }
+    window.claimSeasonReward = function (lv) {
+        // v29: сезонный пропуск удалён — функция сохранена как безопасная заглушка для старых вызовов.
+        return;
+    };
+    function renderSeasonPass() {
+        // v29: сезонного пропуска больше нет. Имя сохранено (его дёргают интервалы v20/v28 и шов __bmV20):
+        // теперь функция только обновляет кнопку колеса удачи.
+        try { updateWheelBtn(); } catch (e) {}
+    }
+    var WHEEL_MS = 6 * 3600 * 1000;
+    var WHEEL_TABLE = [[3, 50], [5, 25], [10, 12], [20, 8], [50, 4], [100, 1]];
+    function wheelLeftMs() {
+        var s = ensure(); if (!s) return 0;
+        return Math.max(0, (s.wheelAt || 0) + WHEEL_MS - Date.now());
+    }
+    function updateWheelBtn() {
+        var btn = document.getElementById('bmWheelBtn'); if (!btn) return;
+        var left = wheelLeftMs();
+        if (left > 0) {
+            var mins = Math.ceil(left / 60000);
+            btn.textContent = '🎡 Колесо через ' + (mins >= 60 ? Math.floor(mins / 60) + ' ч ' + (mins % 60) + ' мин' : mins + ' мин');
+            btn.disabled = true;
+        } else {
+            btn.textContent = '🎡 Крутить колесо удачи';
+            btn.disabled = false;
+        }
+    }
+    window.spinWheel20 = function () {
+        var s = ensure(); if (!s || wheelLeftMs() > 0) return;
+        var emoji = document.getElementById('bmWheelEmoji');
+        var btn = document.getElementById('bmWheelBtn');
+        if (btn) btn.disabled = true;
+        var roll = Math.random() * 100, acc = 0, prize = 10;
+        for (var i = 0; i < WHEEL_TABLE.length; i++) { acc += WHEEL_TABLE[i][1]; if (roll < acc) { prize = WHEEL_TABLE[i][0]; break; } }
+        if (emoji) { emoji.style.transform = 'rotate(' + (1440 + Math.floor(Math.random() * 360)) + 'deg)'; }
+        s.wheelAt = Date.now(); save();
+        setTimeout(function () {
+            if (emoji) emoji.style.transform = 'rotate(0deg)';
+            grant(prize, '🎡 Колесо удачи');
+            try { if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 55); } catch (e) {}
+            updateWheelBtn();
+        }, 1050);
+    };
+    function mountSeasonCard() {
+        if (document.getElementById('bmSeasonCard')) return;
+        var host = document.getElementById('bonusTab') || document.querySelector('.content');
+        if (!host) return;
+        var card = document.createElement('div');
+        card.id = 'bmSeasonCard';
+        card.className = 'bm-season-card';
+        card.innerHTML =
+            '<div class="bm-s-title">🎡 Колесо удачи</div>' +
+            '<div style="text-align:center;"><span id="bmWheelEmoji">🎡</span></div>' +
+            '<button type="button" id="bmWheelBtn" class="btn-main" onclick="spinWheel20()">🎡 Крутить колесо удачи</button>' +
+            '<p class="bm-s-note">Колесо — бесплатно раз в 6 часов. Призы: 3–100 💎. Крути и забирай Bramiki!</p>';
+        host.appendChild(card);
+        renderSeasonPass();
+    }
+    setInterval(function () {
+        if (!document.getElementById('bmSeasonCard')) mountSeasonCard();
+        else updateWheelBtn();
+    }, 3000);
+    function init20() {
+        ensure();
+        offlineGrant();
+        mountSeasonCard();
+        renderSeasonPass();
+        try {
+            if (!localStorage.getItem(LS20)) {
+                localStorage.setItem(LS20, '1');
+                setTimeout(function () {
+                    try {
+                        if (typeof showModalMessage === 'function') {
+                            showModalMessage('🎉 BrosMemos v20!', 'Что нового:\n\n🎡 Колесо удачи — приз каждые 6 часов\n💤 Оффлайн-доход: гемы копятся, пока тебя нет\n🐱 Кот стал детализированным: пальцы, когти, глаза с радужкой\n📺 Реклама: +10 💎, лимит 5 в день\n\nЗагляни во вкладку «Бонусы»! 🎁');
+                        }
+                    } catch (e) {}
+                }, 1600);
+            }
+        } catch (e) {}
+    }
+    if (document.readyState !== 'loading') init20();
+    else document.addEventListener('DOMContentLoaded', init20);
+    window.__bmV20 = { mountSeasonCard: mountSeasonCard, renderSeasonPass: renderSeasonPass, offlineGrant: offlineGrant };
+})();
+</script>
+<style>
+/* BrosMemos v21: дизайн-полировка (UI/UX Pro Max приоритеты 1,2,5,6,7) + карточка миссий/марафона.
+   Только существующие семантические токены тем (--accent/--accent2/--gold/--card-bg/--border/--success): новых цветов не вводим. */
+body{font-family:ui-rounded,'Segoe UI',system-ui,-apple-system,sans-serif}
+button:focus-visible,.game-btn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav{height:auto;min-height:calc(var(--nav-height) + env(safe-area-inset-bottom,0px));padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+.nav button{min-height:44px;min-width:44px}
+.btn-main{min-height:48px}
+.bm-v21-card{position:relative;overflow:hidden;width:100%;max-width:400px;margin-top:14px;padding:16px;border-radius:20px;background:linear-gradient(140deg,var(--ov2),transparent 55%),var(--card-bg);border:1px solid var(--border);box-shadow:var(--shadow-lg);backdrop-filter:blur(10px);animation:bmV21In .45s cubic-bezier(.22,1,.36,1)}
+@keyframes bmV21In{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bm-v21-title{font-size:16px;font-weight:900;text-align:center}
+.bm-v21-sub{font-size:12.5px;color:#cfd2e8;text-align:center;margin:6px 0 0;line-height:1.5}
+.bm-v21-row{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-top:10px}
+.bm-v21-row-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff;line-height:1.45}
+.bm-v21-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.bm-v21-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s ease}
+.bm-v21-claim{min-height:44px;padding:10px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.bm-v21-claim:active{transform:scale(.94)}
+.bm-v21-claim[disabled]{opacity:.45;box-shadow:none;cursor:default}
+.bm-v21-sound{position:absolute;top:10px;right:10px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.06);color:#fff;font-size:17px;cursor:pointer}
+.bm-v21-note{font-size:11.5px;color:#a9acc4;text-align:center;margin:10px 0 0;line-height:1.5}
+.balance.bm-v21-pulse{animation:bmV21Pulse .35s ease}
+@keyframes bmV21Pulse{40%{transform:scale(1.13)}}
+@media (prefers-reduced-motion:reduce){.bm-blob,.bm-v21-card,.content.visible{animation:none!important}.bm-v21-fill{transition:none}}
+</style>
+<script>
+// BrosMemos v21: миссии дня (суточный прогресс), недельный марафон заработанных Bramiki, звук и вибрация, пульс баланса.
+// Не дублирует существующее: lifetime-квесты QUESTS, дневной бонус claimDailyBonus и сезон v20 остаются как есть.
+(function () {
+    'use strict';
+    var LS21 = 'brosmemos_v21_seen';
+    var LS_SOUND = 'bmV21_sound';
+    function pd() { return (typeof playerData !== 'undefined' && playerData) ? playerData : null; }
+    function save() { try { if (typeof savePlayerData === 'function') savePlayerData(); } catch (e) {} }
+    function dayKey(ts) { var d = new Date(ts || Date.now()); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+    function sameDay(a, b) { return dayKey(a) === dayKey(b); }
+    function ensure21() {
+        var p = pd(); if (!p) return null;
+        if (!p.bmV21 || typeof p.bmV21 !== 'object') p.bmV21 = { day: '', earnedToday: 0, tabsToday: {}, missionsClaimed: {}, weekStart: Date.now(), weekEarned: 0, weekClaimed: [] };
+        var s = p.bmV21, today = dayKey();
+        if (s.day !== today) { s.day = today; s.earnedToday = 0; s.tabsToday = {}; s.missionsClaimed = {}; }
+        if (!s.tabsToday || typeof s.tabsToday !== 'object') s.tabsToday = {};
+        if (!s.missionsClaimed || typeof s.missionsClaimed !== 'object') s.missionsClaimed = {};
+        if (!Array.isArray(s.weekClaimed)) s.weekClaimed = [];
+        if (!s.weekStart || Date.now() - s.weekStart >= 7 * 86400000) { s.weekStart = Date.now(); s.weekEarned = 0; s.weekClaimed = []; }
+        return s;
+    }
+    function soundOn() { try { return localStorage.getItem(LS_SOUND) !== '0'; } catch (e) { return true; } }
+    var actx = null, lastClickAt = 0;
+    function tone(freq, delay, dur, type, vol) {
+        try {
+            if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; actx = new AC(); }
+            if (actx.state === 'suspended') actx.resume();
+            var t = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+            o.type = type || 'triangle'; o.frequency.value = freq;
+            g.gain.setValueAtTime(vol || 0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+        } catch (e) {}
+    }
+    function clickSound() { var n = Date.now(); if (n - lastClickAt < 70) return; lastClickAt = n; tone(640, 0, 0.06, 'triangle', 0.045); }
+    function coinSound() { tone(880, 0, 0.09, 'sine', 0.07); tone(1318, 0.08, 0.14, 'sine', 0.07); }
+    function winSound() { tone(659, 0, 0.1, 'triangle', 0.08); tone(880, 0.09, 0.1, 'triangle', 0.08); tone(1318, 0.18, 0.2, 'triangle', 0.08); }
+    function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 20); } catch (e) {} }
+    function grant21(gems, why) {
+        var p = pd(); if (!p || !(gems > 0)) return;
+        try { if (typeof updateBalance === 'function') updateBalance(p.balance + gems); else p.balance += gems; }
+        catch (e) { p.balance += gems; }
+        save();
+        try { if (typeof showMiniToast === 'function') showMiniToast(why + ' +' + gems + ' 💎'); } catch (e) {}
+        if (soundOn()) winSound();
+        vibrate(25);
+        try { if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 45); } catch (e) {}
+    }
+    var POOL = [
+        { id: 'earn', reward: 25 },
+        { id: 'tabs', reward: 18 },
+        { id: 'wheel', reward: 22 },
+        { id: 'pet', reward: 12 },
+        { id: 'games', reward: 12 },
+        { id: 'shop', reward: 12 }
+    ];
+    function missionsToday() {
+        var d = Math.floor(Date.now() / 86400000), out = [];
+        [d % 6, (d + 2) % 6, (d + 4) % 6].forEach(function (i) { out.push(POOL[i]); });
+        return out;
+    }
+    function missionInfo(m) {
+        var s = ensure21(), p = pd(), earnTarget = [900, 1400, 2100][Math.floor(Date.now() / 86400000) % 3];
+        if (!s || !p) return { title: '', prog: 0, target: 1 };
+        if (m.id === 'earn') return { title: 'Заработай сегодня ' + earnTarget + ' Bramiki', prog: Math.min(s.earnedToday || 0, earnTarget), target: earnTarget };
+        if (m.id === 'tabs') return { title: 'Загляни в 3 разных раздела', prog: Math.min(Object.keys(s.tabsToday).length, 3), target: 3 };
+        if (m.id === 'wheel') {
+            var wt = (p.bmSeason && p.bmSeason.wheelAt) || 0;
+            return { title: 'Крути колесо удачи', prog: (wt && sameDay(wt, Date.now())) ? 1 : 0, target: 1 };
+        }
+        if (m.id === 'pet') return { title: 'Открывай вкладку питомца', prog: s.tabsToday.petTab ? 1 : 0, target: 1 };
+        if (m.id === 'games') return { title: 'Загляни в меню игр', prog: s.tabsToday.gamesMenu ? 1 : 0, target: 1 };
+        return { title: 'Загляни в магазин', prog: s.tabsToday.shop ? 1 : 0, target: 1 };
+    }
+    window.claimMission21 = function (id) {
+        var s = ensure21(); if (!s) return;
+        var m = null; missionsToday().forEach(function (x) { if (x.id === id) m = x; });
+        if (!m || s.missionsClaimed[id]) return;
+        var info = missionInfo(m);
+        if (info.prog < info.target) return;
+        s.missionsClaimed[id] = 1; save();
+        grant21(m.reward, '🎯 Миссия дня');
+        render21();
+    };
+    var MILESTONES = [[900, 50], [2700, 100], [7000, 200], [14000, 350]];
+    window.claimMarathon21 = function (idx) {
+        var s = ensure21(); if (!s) return;
+        var ms = MILESTONES[idx]; if (!ms) return;
+        if ((s.weekEarned || 0) < ms[0] || s.weekClaimed.indexOf(idx) >= 0) return;
+        s.weekClaimed.push(idx); save();
+        grant21(ms[1], '🏃 Марафон недели · ' + ms[0] + ' Bramiki');
+        render21();
+    };
+    window.toggleSound21 = function () {
+        var on = !soundOn();
+        try { localStorage.setItem(LS_SOUND, on ? '1' : '0'); } catch (e) {}
+        var btn = document.getElementById('bmV21SoundBtn');
+        if (btn) { btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-label', on ? 'Выключить звук' : 'Включить звук'); }
+        if (on) coinSound();
+        try { if (typeof showMiniToast === 'function') showMiniToast(on ? '🔊 Звук включён' : '🔇 Звук выключен'); } catch (e) {}
+    };
+    function render21() {
+        var s = ensure21(), mh = document.getElementById('bmV21Missions'), wh = document.getElementById('bmV21Marathon'), wsub = document.getElementById('bmV21WeekSub');
+        if (!s || !mh || !wh) return;
+        var html = '';
+        missionsToday().forEach(function (m) {
+            var info = missionInfo(m), claimed = !!s.missionsClaimed[m.id], done = info.prog >= info.target;
+            var pct = Math.min(100, Math.round(100 * info.prog / info.target));
+            html += '<div class="bm-v21-row"><div class="bm-v21-row-top"><span>' + info.title + '</span><span style="color:var(--gold);white-space:nowrap;">' + info.prog + '/' + info.target + '</span></div>';
+            html += '<div class="bm-v21-bar"><div class="bm-v21-fill" style="width:' + pct + '%"></div></div>';
+            html += '<div style="text-align:right;margin-top:8px;">';
+            if (claimed) html += '<button type="button" class="bm-v21-claim" disabled aria-label="Миссия уже выполнена">✓ Забрано</button>';
+            else if (done) html += '<button type="button" class="bm-v21-claim" onclick="claimMission21(\'' + m.id + '\')" aria-label="Забрать награду за миссию">Забрать +' + m.reward + ' 💎</button>';
+            else html += '<button type="button" class="bm-v21-claim" disabled aria-label="Миссия ещё не выполнена">+' + m.reward + ' 💎</button>';
+            html += '</div></div>';
+        });
+        mh.innerHTML = html;
+        var daysLeft = Math.max(1, 7 - Math.floor((Date.now() - (s.weekStart || Date.now())) / 86400000));
+        if (wsub) wsub.textContent = 'Заработано за неделю: ' + Math.floor(s.weekEarned || 0) + ' Bramiki · осталось дней: ' + daysLeft;
+        var whHtml = '';
+        MILESTONES.forEach(function (ms, i) {
+            var claimed = s.weekClaimed.indexOf(i) >= 0, done = (s.weekEarned || 0) >= ms[0];
+            var pct = Math.min(100, Math.round(100 * (s.weekEarned || 0) / ms[0]));
+            whHtml += '<div class="bm-v21-row"><div class="bm-v21-row-top"><span>Заработай ' + ms[0] + ' Bramiki</span><span style="color:var(--gold);white-space:nowrap;">+' + ms[1] + ' 💎</span></div>';
+            whHtml += '<div class="bm-v21-bar"><div class="bm-v21-fill" style="width:' + pct + '%"></div></div>';
+            whHtml += '<div style="text-align:right;margin-top:8px;">';
+            if (claimed) whHtml += '<button type="button" class="bm-v21-claim" disabled aria-label="Награда марафона уже забрана">✓ Забрано</button>';
+            else if (done) whHtml += '<button type="button" class="bm-v21-claim" onclick="claimMarathon21(' + i + ')" aria-label="Забрать награду марафона">Забрать +' + ms[1] + ' 💎</button>';
+            else whHtml += '<button type="button" class="bm-v21-claim" disabled aria-label="Ещё не заработано">+' + ms[1] + ' 💎</button>';
+            whHtml += '</div></div>';
+        });
+        wh.innerHTML = whHtml;
+    }
+    function mount21() {
+        if (document.getElementById('bmV21Card')) return;
+        var host = document.getElementById('bonusTab') || document.querySelector('.content');
+        if (!host) return;
+        var card = document.createElement('div');
+        card.id = 'bmV21Card';
+        card.className = 'bm-v21-card';
+        card.setAttribute('role', 'region');
+        card.setAttribute('aria-label', 'Миссии дня и марафон недели');
+        card.innerHTML =
+            '<button type="button" id="bmV21SoundBtn" class="bm-v21-sound" onclick="toggleSound21()" aria-label="Выключить звук">' + (soundOn() ? '🔊' : '🔇') + '</button>' +
+            '<div class="bm-v21-title">🎯 Миссии дня</div>' +
+            '<p class="bm-v21-sub">Три задания на сегодня. Прогресс считается сам, обновляется в полночь.</p>' +
+            '<div id="bmV21Missions"></div>' +
+            '<div class="bm-v21-title" style="margin-top:16px;">🏃 Марафон недели</div>' +
+            '<p class="bm-v21-sub" id="bmV21WeekSub"></p>' +
+            '<div id="bmV21Marathon"></div>' +
+            '<p class="bm-v21-note">Марафон идёт 7 дней. В зачёт идёт только заработанное, траты прогресс не снижают.</p>';
+        host.appendChild(card);
+        render21();
+    }
+    var lastBal = null;
+    setInterval(function () {
+        var s = ensure21(), p = pd(); if (!s || !p) return;
+        var bal = p.balance || 0;
+        if (lastBal === null) { lastBal = bal; return; }
+        var delta = bal - lastBal; lastBal = bal;
+        if (delta > 0) {
+            s.earnedToday = (s.earnedToday || 0) + delta;
+            s.weekEarned = (s.weekEarned || 0) + delta;
+            save();
+            var bel = document.querySelector('.balance');
+            if (bel) { bel.classList.remove('bm-v21-pulse'); void bel.offsetWidth; bel.classList.add('bm-v21-pulse'); }
+            if (delta >= 50 && soundOn()) coinSound();
+        }
+    }, 1500);
+    document.addEventListener('pointerdown', function (e) {
+        if (!soundOn()) return;
+        try { if (e.target && e.target.closest && e.target.closest('button, .game-btn')) clickSound(); } catch (err) {}
+    }, { passive: true });
+    setInterval(function () {
+        if (!document.getElementById('bmV21Card')) mount21();
+        else render21();
+    }, 3000);
+    function init21() {
+        ensure21();
+        try { var p0 = pd(); if (p0) lastBal = p0.balance || 0; } catch (e) {}
+        try {
+            var origShow = window.showTab;
+            if (typeof origShow === 'function') {
+                window.showTab = function (tab, btn) {
+                    try { var s = ensure21(); if (s && tab) { s.tabsToday[tab] = 1; save(); } } catch (e) {}
+                    return origShow.apply(this, arguments);
+                };
+            }
+        } catch (e) {}
+        mount21();
+        render21();
+        try {
+            if (!localStorage.getItem(LS21)) {
+                localStorage.setItem(LS21, '1');
+                setTimeout(function () {
+                    try {
+                        if (typeof showModalMessage === 'function') showModalMessage('🎉 BrosMemos v21!', 'Что нового:\n\n🎯 Миссии дня — 3 задания каждый день (вкладка «Бонусы»)\n🏃 Марафон недели — награды за заработанные Bramiki\n🔊 Звуки и вибрация — кнопка в карточке миссий\n✨ Обновлённый вид: удобнее кнопки, безопасные зоны на телефонах\n\nЗагляни во вкладку «Бонусы»! 🎁');
+                    } catch (e) {}
+                }, 2400);
+            }
+        } catch (e) {}
+    }
+    if (document.readyState !== 'loading') init21();
+    else document.addEventListener('DOMContentLoaded', init21);
+    window.__bmV21 = { ensure21: ensure21, render21: render21, mount21: mount21, getState: function () { return ensure21(); } };
+})();
+</script>
+<style>
+/* BrosMemos v22: стоки валюты (лотерея с отрицательным матожиданием, фабрика). Стили — классы v21, цвета — токены темы. */
+.bm-v22-result{font-size:12.5px;color:var(--gold);text-align:center;min-height:18px;margin-top:8px;font-weight:700;line-height:1.5}
+</style>
+<script>
+// BrosMemos v22: хардкор-экономика. Лотерея: билет 100 💎, матожидание ~60 💎 (дом всегда в плюсе).
+// Фабрика: уровни 0-10, цена 150+250*ур., доход 40*ур. каждые 6 часов — окупается не сразу.
+(function () {
+    'use strict';
+    var LS22 = 'brosmemos_v22_seen';
+    var LOTTERY_COST = 150;
+    var LOTTERY_TABLE = [[0, 55], [40, 25], [90, 12], [200, 6], [500, 2]];
+    var FACTORY_MS = 6 * 3600 * 1000;
+    var FACTORY_MAX = 10;
+    var lastLotteryText = '';
+    function pd() { return (typeof playerData !== 'undefined' && playerData) ? playerData : null; }
+    function save() { try { if (typeof savePlayerData === 'function') savePlayerData(); } catch (e) {} }
+    function ensure22() {
+        var p = pd(); if (!p) return null;
+        if (!p.bmV22 || typeof p.bmV22 !== 'object') p.bmV22 = { factoryLevel: 0, factoryAt: 0, tickets: 0 };
+        if (typeof p.bmV22.factoryLevel !== 'number') p.bmV22.factoryLevel = 0;
+        if (typeof p.bmV22.factoryAt !== 'number') p.bmV22.factoryAt = 0;
+        if (typeof p.bmV22.tickets !== 'number') p.bmV22.tickets = 0;
+        return p.bmV22;
+    }
+    function setBalance(v) {
+        var p = pd(); if (!p) return;
+        try { if (typeof updateBalance === 'function') updateBalance(v); else p.balance = v; }
+        catch (e) { p.balance = v; }
+        save();
+    }
+    function toast(t) { try { if (typeof showMiniToast === 'function') showMiniToast(t); } catch (e) {} }
+    function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 20); } catch (e) {} }
+    function factoryCost(lv) { return 200 + lv * 300; }
+    function factoryIncome(lv) { return lv * 25; }
+    window.buyLottery22 = function () {
+        var s = ensure22(), p = pd(); if (!s || !p) return;
+        if ((p.balance || 0) < LOTTERY_COST) { toast('🎲 Мало Bramiki: билет стоит ' + LOTTERY_COST + ' 💎'); vibrate(40); return; }
+        setBalance(p.balance - LOTTERY_COST);
+        s.tickets++; save();
+        var roll = Math.random() * 100, acc = 0, prize = 0;
+        for (var i = 0; i < LOTTERY_TABLE.length; i++) { acc += LOTTERY_TABLE[i][1]; if (roll < acc) { prize = LOTTERY_TABLE[i][0]; break; } }
+        if (prize > 0) {
+            setBalance((pd().balance || 0) + prize);
+            lastLotteryText = '🎲 Выигрыш +' + prize + ' 💎 (билет стоил ' + LOTTERY_COST + ' 💎)';
+            toast('🎲 Лотерея: +' + prize + ' 💎');
+            vibrate(30);
+            if (prize >= 300) { try { if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 55); } catch (e) {} }
+        } else {
+            lastLotteryText = '🎲 Пустой билет (−' + LOTTERY_COST + ' 💎)';
+            toast('🎲 Лотерея: пусто. Ещё раз?');
+            vibrate(60);
+        }
+        render22();
+    };
+    window.buyFactory22 = function () {
+        var s = ensure22(), p = pd(); if (!s || !p) return;
+        if (s.factoryLevel >= FACTORY_MAX) { toast('🏭 Фабрика уже максимального уровня'); return; }
+        var cost = factoryCost(s.factoryLevel);
+        if ((p.balance || 0) < cost) { toast('🏭 Мало Bramiki: нужно ' + cost + ' 💎'); vibrate(40); return; }
+        setBalance(p.balance - cost);
+        s.factoryLevel++; save();
+        toast('🏭 Фабрика: уровень ' + s.factoryLevel + ' (доход ' + factoryIncome(s.factoryLevel) + ' 💎 / 6 ч)');
+        vibrate(25);
+        render22();
+    };
+    window.collectFactory22 = function () {
+        var s = ensure22(), p = pd(); if (!s || !p) return;
+        if (!s.factoryLevel) { toast('🏭 Сначала купи фабрику ниже'); return; }
+        var left = (s.factoryAt || 0) + FACTORY_MS - Date.now();
+        if (left > 0) { toast('🏭 Фабрика будет готова через ' + Math.ceil(left / 60000) + ' мин'); return; }
+        var amt = factoryIncome(s.factoryLevel);
+        s.factoryAt = Date.now(); save();
+        setBalance((pd().balance || 0) + amt);
+        toast('🏭 Фабрика: +' + amt + ' 💎');
+        vibrate(25);
+        render22();
+    };
+    function render22() {
+        var s = ensure22(); if (!s) return;
+        var host = document.getElementById('bmV22Body'); if (!host) return;
+        var p = pd(), bal = p ? (p.balance || 0) : 0;
+        var lv = s.factoryLevel || 0;
+        var leftMs = Math.max(0, (s.factoryAt || 0) + FACTORY_MS - Date.now());
+        var collectReady = lv > 0 && leftMs <= 0;
+        var html = '';
+        html += '<div class="bm-v21-row"><div class="bm-v21-row-top"><span>🎲 Лотерея · билет ' + LOTTERY_COST + ' 💎</span><span style="color:var(--gold);white-space:nowrap;">билетов: ' + (s.tickets || 0) + '</span></div>';
+        html += '<div class="bm-v22-result" id="bmV22LotteryResult">' + lastLotteryText + '</div>';
+        html += '<div style="text-align:right;"><button type="button" class="bm-v21-claim" onclick="buyLottery22()" aria-label="Купить лотерейный билет за 150 Bramiki">🎲 Купить билет · ' + LOTTERY_COST + ' 💎</button></div></div>';
+        html += '<div class="bm-v21-row"><div class="bm-v21-row-top"><span>🏭 Фабрика Bramiki</span><span style="color:var(--gold);white-space:nowrap;">ур. ' + lv + '/' + FACTORY_MAX + '</span></div>';
+        html += '<p class="bm-v21-sub" style="text-align:left;margin-top:6px;">Уровень даёт ' + factoryIncome(lv) + ' 💎 каждые 6 часов. Прокачка дорогая и окупается медленно — это сток валюты, а не печатный станок.</p>';
+        html += '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">';
+        if (lv >= FACTORY_MAX) html += '<button type="button" class="bm-v21-claim" disabled aria-label="Фабрика максимального уровня">✓ Макс. уровень</button>';
+        else html += '<button type="button" class="bm-v21-claim" onclick="buyFactory22()" aria-label="Улучшить фабрику">Улучшить · ' + factoryCost(lv) + ' 💎</button>';
+        if (!lv) html += '<button type="button" class="bm-v21-claim" disabled aria-label="Фабрика ещё не куплена">Собрать</button>';
+        else if (collectReady) html += '<button type="button" class="bm-v21-claim" onclick="collectFactory22()" aria-label="Собрать доход фабрики">Собрать +' + factoryIncome(lv) + ' 💎</button>';
+        else html += '<button type="button" class="bm-v21-claim" disabled aria-label="Фабрика ещё не готова">Готова через ' + Math.ceil(leftMs / 60000) + ' мин</button>';
+        html += '</div></div>';
+        host.innerHTML = html;
+    }
+    function mount22() {
+        if (document.getElementById('bmV22Card')) return;
+        var host = document.getElementById('bonusTab') || document.querySelector('.content');
+        if (!host) return;
+        var card = document.createElement('div');
+        card.id = 'bmV22Card';
+        card.className = 'bm-v21-card';
+        card.setAttribute('role', 'region');
+        card.setAttribute('aria-label', 'Лотерея и фабрика Bramiki');
+        card.innerHTML =
+            '<div class="bm-v21-title">🎲 Лотерея и 🏭 фабрика</div>' +
+            '<p class="bm-v21-sub">Bramiki теперь зарабатываются труднее: награды ниже, сундук дороже. Лотерея и фабрика — куда тратить с умом (и где дом всегда в плюсе).</p>' +
+            '<div id="bmV22Body"></div>' +
+            '<p class="bm-v21-note">Лотерея: шанс 55% — пустой билет, джекпот 500 💎 — 2%. Фабрика: уровень 10 стоит суммарно 15 500 💎 и даёт 250 💎 каждые 6 часов.</p>';
+        host.appendChild(card);
+        render22();
+    }
+    setInterval(function () {
+        if (!document.getElementById('bmV22Card')) mount22();
+        else render22();
+    }, 3000);
+    function init22() {
+        ensure22();
+        mount22();
+        render22();
+        try {
+            if (!localStorage.getItem(LS22)) {
+                localStorage.setItem(LS22, '1');
+                setTimeout(function () {
+                    try {
+                        if (typeof showModalMessage === 'function') showModalMessage('🎉 BrosMemos v22!', 'Что нового:\n\n🌿 Зелёная тема по умолчанию\n💸 Экономика жёстче: награды ниже, сундук 250 💎, реклама +15 💎\n🎲 Лотерея и 🏭 фабрика во вкладке «Бонусы»\n\nBramiki теперь зарабатываются труднее — трать с умом! 🎁');
+                    } catch (e) {}
+                }, 3200);
+            }
+        } catch (e) {}
+    }
+    if (document.readyState !== 'loading') init22();
+    else document.addEventListener('DOMContentLoaded', init22);
+    window.__bmV22 = { ensure22: ensure22, render22: render22, mount22: mount22, getState: function () { return ensure22(); } };
+})();
+</script>
+<style>
+/* BrosMemos v24: живые эффекты (искры, перелив заголовков, блик кнопок) + карточки лиги. Цвета — токены темы. */
+.bm-v24-sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bm-v24-spark{position:absolute;border-radius:50%;opacity:0;box-shadow:0 0 7px rgba(163,230,53,.8);animation:bmV24Float linear infinite}
+@keyframes bmV24Float{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}80%{opacity:.55}100%{transform:translate(34px,-108vh);opacity:0}}
+.content h3{background-size:200% 100%;animation:bmV24Grad 7s ease-in-out infinite alternate}
+@keyframes bmV24Grad{from{background-position:0% 0}to{background-position:100% 0}}
+.btn-main::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn-main:hover::after{left:135%}
+@media (prefers-reduced-motion:reduce){.bm-v24-spark,.content h3{animation:none!important}.btn-main::after{display:none}}
+</style>
+<script>
+// BrosMemos v24: лига недели + задания недели (долгий ретеншн), генеративная фоновая музыка (WebAudio, без файлов),
+// искры в фоне. Магазинные «Приколы» v23 удалены по просьбе владельца.
+(function () {
+    'use strict';
+    var LS24 = 'brosmemos_v24_seen';
+    var LS_MUSIC = 'bmV24_music';
+    function pd() { return (typeof playerData !== 'undefined' && playerData) ? playerData : null; }
+    function save() { try { if (typeof savePlayerData === 'function') savePlayerData(); } catch (e) {} }
+    function toast(t) { try { if (typeof showMiniToast === 'function') showMiniToast(t); } catch (e) {} }
+    function setBalance(v) {
+        var p = pd(); if (!p) return;
+        try { if (typeof updateBalance === 'function') updateBalance(v); else p.balance = v; }
+        catch (e) { p.balance = v; }
+        save();
+    }
+    function grant24(gems, why) {
+        var p = pd(); if (!p || !(gems > 0)) return;
+        setBalance((p.balance || 0) + gems);
+        toast(why + ' +' + gems + ' 💎');
+        try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
+        if (gems >= 250) { try { if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 50); } catch (e) {} }
+    }
+    function ensure24() {
+        var p = pd(); if (!p) return null;
+        if (!p.bmV24 || typeof p.bmV24 !== 'object') p.bmV24 = { weekStart: Date.now(), weekEarned: 0, wheelSpins: 0, petVisits: 0, gamesVisits: 0, leagueClaimed: [], questsClaimed: {} };
+        var s = p.bmV24;
+        if (!s.weekStart || Date.now() - s.weekStart >= 7 * 86400000) {
+            s.weekStart = Date.now(); s.weekEarned = 0; s.wheelSpins = 0; s.petVisits = 0; s.gamesVisits = 0; s.leagueClaimed = []; s.questsClaimed = {};
+        }
+        if (!Array.isArray(s.leagueClaimed)) s.leagueClaimed = [];
+        if (!s.questsClaimed || typeof s.questsClaimed !== 'object') s.questsClaimed = {};
+        return s;
+    }
+    var TIERS = [[0, '🥉 Бронза', 0], [900, '🥈 Серебро', 75], [2700, '🥇 Золото', 175], [6500, '💠 Платина', 350], [14000, '👑 Легенда', 750]];
+    var QUESTS24 = [
+        { id: 'earn', title: 'Заработай на неделе 4000 💎', target: 4000, reward: 150 },
+        { id: 'wheel', title: 'Крути колесо удачи 4 раза', target: 4, reward: 100 },
+        { id: 'pet', title: 'Заходи к питомцу 8 раз', target: 8, reward: 75 },
+        { id: 'games', title: 'Заходи в меню игр 12 раз', target: 12, reward: 75 }
+    ];
+    function questProg(s, id) {
+        if (id === 'earn') return Math.min(s.weekEarned || 0, 4000);
+        if (id === 'wheel') return Math.min(s.wheelSpins || 0, 4);
+        if (id === 'pet') return Math.min(s.petVisits || 0, 8);
+        return Math.min(s.gamesVisits || 0, 12);
+    }
+    window.claimLeague24 = function (idx) {
+        var s = ensure24(), t = TIERS[idx]; if (!s || !t) return;
+        if ((s.weekEarned || 0) < t[0] || s.leagueClaimed.indexOf(idx) >= 0 || !t[2]) return;
+        s.leagueClaimed.push(idx); save();
+        grant24(t[2], '🏆 Лига: ' + t[1]);
+        render24();
+    };
+    window.claimQuest24 = function (id) {
+        var s = ensure24(); if (!s) return;
+        var q = null; QUESTS24.forEach(function (x) { if (x.id === id) q = x; });
+        if (!q || s.questsClaimed[id] || questProg(s, id) < q.target) return;
+        s.questsClaimed[id] = 1; save();
+        grant24(q.reward, '📅 Задание недели');
+        render24();
+    };
+    function currentTierIdx(earned) { var c = 0; TIERS.forEach(function (t, i) { if (earned >= t[0]) c = i; }); return c; }
+    function render24() {
+        var s = ensure24(); if (!s) return;
+        var lh = document.getElementById('bmV24League'), qh = document.getElementById('bmV24Quests'), lsub = document.getElementById('bmV24LeagueSub');
+        if (!lh || !qh) return;
+        var earned = Math.floor(s.weekEarned || 0), ci = currentTierIdx(earned);
+        if (lsub) lsub.textContent = 'Заработано на этой неделе: ' + earned + ' 💎 · твоя лига: ' + TIERS[ci][1];
+        var html = '';
+        TIERS.forEach(function (t, i) {
+            if (!t[2]) return;
+            var claimed = s.leagueClaimed.indexOf(i) >= 0, reached = earned >= t[0];
+            var pct = t[0] ? Math.min(100, Math.round(100 * earned / t[0])) : 100;
+            html += '<div class="bm-v21-row"><div class="bm-v21-row-top"><span>' + t[1] + ' · от ' + t[0] + ' 💎</span><span style="color:var(--gold);white-space:nowrap;">+' + t[2] + ' 💎</span></div>';
+            html += '<div class="bm-v21-bar"><div class="bm-v21-fill" style="width:' + pct + '%"></div></div>';
+            html += '<div style="text-align:right;margin-top:8px;">';
+            if (claimed) html += '<button type="button" class="bm-v21-claim" disabled aria-label="Награда лиги уже забрана">✓ Забрано</button>';
+            else if (reached) html += '<button type="button" class="bm-v21-claim" onclick="claimLeague24(' + i + ')" aria-label="Забрать награду лиги">Забрать +' + t[2] + ' 💎</button>';
+            else html += '<button type="button" class="bm-v21-claim" disabled aria-label="Лига ещё не достигнута">+' + t[2] + ' 💎</button>';
+            html += '</div></div>';
+        });
+        lh.innerHTML = html;
+        var qhtml = '';
+        QUESTS24.forEach(function (q) {
+            var prog = questProg(s, q.id), claimed = !!s.questsClaimed[q.id], done = prog >= q.target;
+            var pct = Math.min(100, Math.round(100 * prog / q.target));
+            qhtml += '<div class="bm-v21-row"><div class="bm-v21-row-top"><span>' + q.title + '</span><span style="color:var(--gold);white-space:nowrap;">' + prog + '/' + q.target + '</span></div>';
+            qhtml += '<div class="bm-v21-bar"><div class="bm-v21-fill" style="width:' + pct + '%"></div></div>';
+            qhtml += '<div style="text-align:right;margin-top:8px;">';
+            if (claimed) qhtml += '<button type="button" class="bm-v21-claim" disabled aria-label="Задание уже выполнено">✓ Забрано</button>';
+            else if (done) qhtml += '<button type="button" class="bm-v21-claim" onclick="claimQuest24(\'' + q.id + '\')" aria-label="Забрать награду за задание недели">Забрать +' + q.reward + ' 💎</button>';
+            else qhtml += '<button type="button" class="bm-v21-claim" disabled aria-label="Задание ещё не выполнено">+' + q.reward + ' 💎</button>';
+            qhtml += '</div></div>';
+        });
+        qh.innerHTML = qhtml;
+    }
+    function mount24() {
+        if (document.getElementById('bmV24Card')) return;
+        var host = document.getElementById('bonusTab') || document.querySelector('.content');
+        if (!host) return;
+        var card = document.createElement('div');
+        card.id = 'bmV24Card';
+        card.className = 'bm-v21-card';
+        card.setAttribute('role', 'region');
+        card.setAttribute('aria-label', 'Лига недели и задания недели');
+        card.innerHTML =
+            '<div class="bm-v21-title">🏆 Лига недели</div>' +
+            '<p class="bm-v21-sub" id="bmV24LeagueSub"></p>' +
+            '<div id="bmV24League"></div>' +
+            '<div class="bm-v21-title" style="margin-top:16px;">📅 Задания недели</div>' +
+            '<p class="bm-v21-sub">Новые задания каждые 7 дней. Прогресс считается сам.</p>' +
+            '<div id="bmV24Quests"></div>' +
+            '<p class="bm-v21-note">Лига и задания обновляются каждые 7 дней. Прогресс заработанного не снижается от трат.</p>';
+        host.appendChild(card);
+        render24();
+    }
+    // ---------- Искры в фоне ----------
+    function spawnParticles() {
+        try {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var bg = document.querySelector('.bm-bg');
+            if (!bg || bg.querySelector('.bm-v24-sparks')) return;
+            var wrap = document.createElement('div');
+            wrap.className = 'bm-v24-sparks';
+            for (var i = 0; i < 22; i++) {
+                var sp = document.createElement('span');
+                sp.className = 'bm-v24-spark';
+                var sz = 3 + Math.random() * 4;
+                sp.style.left = (Math.random() * 98) + '%';
+                sp.style.bottom = (-2 - Math.random() * 8) + '%';
+                sp.style.width = sz + 'px'; sp.style.height = sz + 'px';
+                sp.style.animationDuration = (9 + Math.random() * 11) + 's';
+                sp.style.animationDelay = (-Math.random() * 18) + 's';
+                sp.style.background = i % 3 === 0 ? 'rgba(163,230,53,.9)' : (i % 3 === 1 ? 'rgba(52,217,123,.9)' : 'rgba(255,209,102,.85)');
+                wrap.appendChild(sp);
+            }
+            bg.appendChild(wrap);
+        } catch (e) {}
+    }
+    setInterval(spawnParticles, 5000);
+    // ---------- Счётчики недели ----------
+    var lastBal24 = null;
+    setInterval(function () {
+        var s = ensure24(), p = pd(); if (!s || !p) return;
+        var bal = p.balance || 0;
+        if (lastBal24 === null) { lastBal24 = bal; return; }
+        var delta = bal - lastBal24; lastBal24 = bal;
+        if (delta > 0) { s.weekEarned = (s.weekEarned || 0) + delta; save(); }
+    }, 1500);
+    setInterval(function () {
+        if (!document.getElementById('bmV24Card')) mount24();
+        else render24();
+    }, 3000);
+    function init24() {
+        ensure24();
+        try { var p0 = pd(); if (p0) lastBal24 = p0.balance || 0; } catch (e) {}
+        try {
+            var origShow = window.showTab;
+            if (typeof origShow === 'function') {
+                window.showTab = function (tab, btn) {
+                    try {
+                        var s = ensure24();
+                        if (s && tab === 'petTab') { s.petVisits = (s.petVisits || 0) + 1; save(); }
+                        if (s && tab === 'gamesMenu') { s.gamesVisits = (s.gamesVisits || 0) + 1; save(); }
+                    } catch (e) {}
+                    return origShow.apply(this, arguments);
+                };
+            }
+        } catch (e) {}
+        try {
+            var origSpin = window.spinWheel20;
+            if (typeof origSpin === 'function') {
+                window.spinWheel20 = function () {
+                    var p = pd(), before = p && p.bmSeason ? (p.bmSeason.wheelAt || 0) : 0;
+                    var r = origSpin.apply(this, arguments);
+                    try {
+                        var p2 = pd(), after = p2 && p2.bmSeason ? (p2.bmSeason.wheelAt || 0) : 0;
+                        if (after && after !== before) { var s = ensure24(); if (s) { s.wheelSpins = (s.wheelSpins || 0) + 1; save(); } }
+                    } catch (e) {}
+                    return r;
+                };
+            }
+        } catch (e) {}
+        spawnParticles();
+        mount24();
+        render24();
+        try {
+            if (!localStorage.getItem(LS24)) {
+                localStorage.setItem(LS24, '1');
+                setTimeout(function () {
+                    try {
+                        if (typeof showModalMessage === 'function') showModalMessage('🎉 BrosMemos v24!', 'Что нового:\n\n🏆 Лига недели — награды за заработанное за 7 дней\n📅 Задания недели — новые цели каждую неделю\n🐱 Кот стал ещё детальнее, в фоне летают искры\n\nЗагляни во вкладку «Бонусы»! 🎁');
+                    } catch (e) {}
+                }, 4800);
+            }
+        } catch (e) {}
+    }
+    if (document.readyState !== 'loading') init24();
+    else document.addEventListener('DOMContentLoaded', init24);
+    window.__bmV24 = { ensure24: ensure24, render24: render24, mount24: mount24 };
+})();
+</script>
+<style>
+/* BrosMemos v25: эффекты нажатия (рябь по кнопкам) и их полное отключение одной галочкой в Настройках. */
+.bm-v25-ripple-host{position:relative!important;overflow:hidden!important}
+.bm-v25-ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5) 0%,rgba(163,230,53,.32) 45%,transparent 70%);transform:translate(-50%,-50%) scale(0);animation:bmV25Ripple .55s ease-out forwards;pointer-events:none}
+@keyframes bmV25Ripple{to{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+body.bm-v25-no-press button:active,body.bm-v25-no-press .game-btn:active,body.bm-v25-no-press .bm-v21-claim:active{transform:none!important}
+body.bm-v25-no-press .btn-main::after{display:none!important}
+body.bm-v25-no-press .balance.bm-v21-pulse{animation:none!important}
+body.bm-v25-no-press .bm-v25-ripple{display:none!important}
+@media (prefers-reduced-motion:reduce){.bm-v25-ripple{animation:none;opacity:0}}
+</style>
+<script>
+// BrosMemos v25: галочка «Эффекты нажатия» в ⚙️ Настройках. Выкл = нет ряби, нет press-анимаций,
+// нет блика кнопок и нет пульса баланса. Звук кликов управляется отдельно кнопкой 🔊 и галочкой в настройках (v28).
+// Фоновая мелодия удалена целиком в v25 по просьбе владельца.
+(function () {
+    'use strict';
+    var LS_PRESS = 'bmV25_press';
+    function pressOn() { try { return localStorage.getItem(LS_PRESS) !== '0'; } catch (e) { return true; } }
+    function applyPressClass() { try { document.body.classList.toggle('bm-v25-no-press', !pressOn()); } catch (e) {} }
+    window.__bmV25SetPress = function (on) {
+        try { localStorage.setItem(LS_PRESS, on ? '1' : '0'); } catch (e) {}
+        // v28: звук здесь больше не трогаем — только кнопка 🔊 в миссиях и галочка «Звук кликов» в настройках.
+        applyPressClass();
+        var cb = document.getElementById('bmV25PressToggle');
+        if (cb && cb.checked !== on) cb.checked = on;
+    };
+    function mountSettings25() {
+        try {
+            var list = document.querySelector('#settingsModal .settings-list');
+            if (!list || list.querySelector('#bmV25PressRow')) return;
+            var lab = document.createElement('label');
+            lab.className = 'settings-row';
+            lab.id = 'bmV25PressRow';
+            lab.innerHTML = '<span class="set-ic">🎛️</span><span class="set-txt"><b>Эффекты нажатия</b><small>рябь и анимации при тапах по кнопкам</small></span><input type="checkbox" id="bmV25PressToggle" onchange="window.__bmV25SetPress(this.checked)">';
+            list.appendChild(lab);
+            var cb = lab.querySelector('input');
+            if (cb) cb.checked = pressOn();
+        } catch (e) {}
+    }
+    setInterval(mountSettings25, 1500);
+    document.addEventListener('pointerdown', function (e) {
+        try {
+            if (!pressOn()) return;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var t = (e.target && e.target.closest) ? e.target.closest('button,.game-btn,.bm-v21-claim') : null;
+            if (!t) return;
+            t.classList.add('bm-v25-ripple-host');
+            var r = t.getBoundingClientRect();
+            if (!r.width) return;
+            var sp = document.createElement('span');
+            sp.className = 'bm-v25-ripple';
+            var d = Math.max(r.width, r.height);
+            sp.style.width = d + 'px'; sp.style.height = d + 'px';
+            sp.style.left = (e.clientX - r.left) + 'px';
+            sp.style.top = (e.clientY - r.top) + 'px';
+            t.appendChild(sp);
+            setTimeout(function () { try { sp.remove(); } catch (err) {} }, 600);
+        } catch (err) {}
+    }, { passive: true });
+    function init25() { applyPressClass(); mountSettings25(); }
+    if (document.readyState !== 'loading') init25();
+    else document.addEventListener('DOMContentLoaded', init25);
+    window.__bmV25 = { pressOn: pressOn, mountSettings25: mountSettings25 };
+})();
+</script>
+<style>
+/* BrosMemos v26: фотостудия кота (фоны/позы/галерея), сердечки поглаживаний, свечение карточки питомца. Цвета — токены темы. */
+.bm-v26-card{margin-top:12px}
+.bm-v26-label{font-size:12.5px;font-weight:800;color:var(--gold);margin:10px 0 6px;text-align:left}
+.bm-v26-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bm-v26-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card-bg);color:var(--text,#fff);font-weight:700;font-size:13px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.bm-v26-chip:active{transform:scale(.96)}
+.bm-v26-chip.active{border-color:var(--accent);background:linear-gradient(135deg,var(--ov1),transparent),var(--card-bg);box-shadow:0 0 0 1px var(--accent) inset}
+.bm-v26-dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);flex-shrink:0}
+.bm-v26-gallery{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.bm-v26-gallery img{width:72px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--border);cursor:pointer;background:rgba(255,255,255,.06)}
+.bm-v26-gallery img:active{transform:scale(.96)}
+.bm-v26-heart{position:absolute;font-size:22px;pointer-events:none;animation:bmV26HeartUp 1.5s ease-out forwards;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+@keyframes bmV26HeartUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-84px) scale(1.15) rotate(10deg);opacity:0}}
+#pet3dWrap.bm-v26-glow::after{content:"";position:absolute;inset:-40% -20% auto -20%;height:70%;background:radial-gradient(ellipse at 50% 40%,var(--ov1),transparent 65%);opacity:.55;pointer-events:none;animation:bmV26Glow 6s ease-in-out infinite alternate}
+@keyframes bmV26Glow{from{opacity:.35}to{opacity:.7}}
+body.bm-v25-no-press #pet3dWrap.bm-v26-glow::after{animation:none;opacity:.4}
+body.bm-v25-no-press .bm-v26-heart{display:none}
+@media (prefers-reduced-motion:reduce){.bm-v26-heart{display:none}#pet3dWrap.bm-v26-glow::after{animation:none;opacity:.4}.bm-v26-chip{transition:none}}
+</style>
+<script>
+// BrosMemos v26: «Фотостудия кота» во вкладке «Питомец» — фоны и позы для фото (позы = существующие трюки performTrick),
+// композитинг снимка на 2D-канвасе с рамкой/подписью, скачивание и галерея на устройстве (localStorage, только миниатюры JPEG).
+// Плюс: аксессуар «Шарф» (🧣 450 💎) в магазине кота + 3D-меш на живом коте; награды за поглаживания (обёртка patPet,
+// считает только удачные — по смене petPatAt); сердечки гаснут вместе с галочкой «Эффекты нажатия» (v25).
+// Музыка и магазин «Приколы» НЕ возвращаются (удалены по просьбе владельца в v25/v24).
+(function () {
+    'use strict';
+    var LS26 = 'brosmemos_v26_seen';
+    var LS_PHOTOS = 'bmV26_photos';
+    var BGS26 = [
+        { id: 'lug',    name: '🌿 Луг',      css: 'linear-gradient(180deg,#8ed8ff,#d9f7c4 55%,#57b25e)' },
+        { id: 'zakat',  name: '🌇 Закат',    css: 'linear-gradient(180deg,#ffd29d,#ff5d8f 60%,#7b2ff7)' },
+        { id: 'noch',   name: '🌙 Ночь',     css: 'linear-gradient(180deg,#0b1026,#2b3a67)' },
+        { id: 'more',   name: '🌊 Море',     css: 'linear-gradient(180deg,#7fe0ff,#0a6ebd)' },
+        { id: 'candy',  name: '🍬 Конфетти', css: 'linear-gradient(135deg,#ffb3d9,#a3e635)' },
+        { id: 'kosmos',  name: '🚀 Космос',  css: 'linear-gradient(180deg,#0b0033,#2a0a5e 60%,#7b2ff7)' },
+        { id: 'zima',    name: '❄️ Зима',    css: 'linear-gradient(180deg,#9fd4ff,#ffffff 72%,#eaf6ff)' },
+        { id: 'studio', name: '📷 Студия',   css: 'radial-gradient(circle at 50% 35%,#ffffff,#d7dee8)' }
+    ];
+    var POSES26 = [
+        { id: 'normal', name: '😸 Обычная', trick: null,    delay: 60 },
+        { id: 'jump',   name: '🐾 Прыжок',  trick: 'jump',  delay: 300 },
+        { id: 'paw',    name: '👋 Лапа',    trick: 'paw',   delay: 650 },
+        { id: 'bow',    name: '🙇 Поклон',  trick: 'bow',   delay: 520 },
+        { id: 'sleep',  name: '💤 Сон',     trick: 'sleep', delay: 700 }
+    ];
+    var PAT_MILESTONES26 = [[10, 15], [25, 25], [50, 50], [100, 100], [200, 175]];
+    function pd() { return (typeof playerData !== 'undefined' && playerData) ? playerData : null; }
+    function save() { try { if (typeof savePlayerData === 'function') savePlayerData(); } catch (e) {} }
+    function toast(t) { try { if (typeof showMiniToast === 'function') showMiniToast(t); } catch (e) {} }
+    function setBalance(v) {
+        var p = pd(); if (!p) return;
+        try { if (typeof updateBalance === 'function') updateBalance(v); else p.balance = v; }
+        catch (e) { p.balance = v; }
+        save();
+    }
+    function grant26(gems, why) {
+        var p = pd(); if (!p || !(gems > 0)) return;
+        setBalance((p.balance || 0) + gems);
+        toast(why + ' +' + gems + ' 💎');
+        try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
+        if (gems >= 100) { try { if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 45); } catch (e) {} }
+    }
+    function ensure26() {
+        var p = pd(); if (!p) return null;
+        if (!p.bmV26 || typeof p.bmV26 !== 'object') p.bmV26 = { pats: 0, patMilestones: {}, photoBg: 'lug', photoPose: 'normal', photosTaken: 0 };
+        var s = p.bmV26;
+        if (typeof s.pats !== 'number') s.pats = 0;
+        if (!s.patMilestones || typeof s.patMilestones !== 'object') s.patMilestones = {};
+        if (!s.photoBg) s.photoBg = 'lug';
+        if (!s.photoPose) s.photoPose = 'normal';
+        if (typeof s.photosTaken !== 'number') s.photosTaken = 0;
+        return s;
+    }
+    function effectsOff26() {
+        try { if (document.body && document.body.classList.contains('bm-v25-no-press')) return true; } catch (e) {}
+        try { return localStorage.getItem('bmV25_press') === '0'; } catch (e) { return false; }
+    }
+    function reducedMotion26() {
+        try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+    }
+    // ---------- Галерея фото (localStorage, только миниатюры) ----------
+    function loadPhotos26() {
+        try { var a = JSON.parse(localStorage.getItem(LS_PHOTOS) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function savePhotos26(a) {
+        try { localStorage.setItem(LS_PHOTOS, JSON.stringify(a)); return true; }
+        catch (e) {
+            try { a.pop(); localStorage.setItem(LS_PHOTOS, JSON.stringify(a)); return true; } catch (e2) { return false; }
+        }
+    }
+    // ---------- Аксессуар «Шарф»: запись в каталог + 3D-меш на живом коте ----------
+    function registerScarf26() {
+        try {
+            if (typeof PET_ACCESSORIES === 'undefined' || !Array.isArray(PET_ACCESSORIES)) return;
+            var has = false;
+            PET_ACCESSORIES.forEach(function (a) { if (a.id === 'scarf') has = true; });
+            if (!has) PET_ACCESSORIES.push({ id: 'scarf', name: '🧣 Шарф', price: 450, icon: '🧣' });
+        } catch (e) {}
+    }
+    function livePet3d26() {
+        try { return (typeof pet3d !== 'undefined' && pet3d) ? pet3d : null; } catch (e) { return null; }
+    }
+    function buildScarf26() {
+        var p3d = livePet3d26();
+        if (!p3d || !p3d.head || !p3d.THREE || !p3d.acc) return false;
+        if (p3d.acc.scarf) { syncScarf26(p3d); return true; }
+        try {
+            var THREE = p3d.THREE;
+            var green = new THREE.MeshStandardMaterial({ color: 0x2fbf71, flatShading: false, roughness: 0.85 });
+            var darkGreen = new THREE.MeshStandardMaterial({ color: 0x1e9e57, flatShading: false, roughness: 0.85 });
+            var cream = new THREE.MeshStandardMaterial({ color: 0xfff3df, flatShading: false, roughness: 0.8 });
+            function M(geo, mat, x, y, z) { var m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); return m; }
+            var g = new THREE.Group();
+            var ring = M(new THREE.TorusGeometry(0.45, 0.095, 14, 36), green, 0, -0.46, 0.06);
+            ring.rotation.x = Math.PI / 2 - 0.3; g.add(ring);
+            var knot = M(new THREE.SphereGeometry(0.11, 20, 14), darkGreen, -0.26, -0.6, 0.4); g.add(knot);
+            var hang = new THREE.Group(); hang.position.set(-0.3, -0.62, 0.38); hang.rotation.z = 0.18; g.add(hang);
+            hang.add(M(new THREE.BoxGeometry(0.2, 0.52, 0.07), green, 0, -0.26, 0));
+            [-0.16, -0.36].forEach(function (yy) { hang.add(M(new THREE.BoxGeometry(0.21, 0.07, 0.075), cream, 0, yy, 0)); });
+            [-0.075, -0.025, 0.025, 0.075].forEach(function (xx) {
+                var fr = M(new THREE.ConeGeometry(0.03, 0.13, 10), cream, xx, -0.58, 0);
+                fr.rotation.x = Math.PI; hang.add(fr);
+            });
+            var back = M(new THREE.BoxGeometry(0.18, 0.34, 0.07), darkGreen, 0.3, -0.68, -0.34);
+            back.rotation.x = 0.35; g.add(back);
+            p3d.head.add(g);
+            p3d.acc.scarf = g;
+            syncScarf26(p3d);
+            return true;
+        } catch (e) { return false; }
+    }
+    function syncScarf26(p3d) {
+        try {
+            var p = pd(); if (!p3d || !p3d.acc || !p3d.acc.scarf) return;
+            p3d.acc.scarf.visible = !!(p && p.petAccessory === 'scarf');
+        } catch (e) {}
+    }
+    // ---------- Сердечки при поглаживании ----------
+    function spawnHearts26() {
+        try {
+            if (effectsOff26() || reducedMotion26()) return;
+            var host = document.getElementById('pet3dCtn') || document.getElementById('pet3dWrap');
+            if (!host) return;
+            var icons = ['💖', '💕', '✨', '💗'];
+            for (var i = 0; i < 7; i++) {
+                var sp = document.createElement('span');
+                sp.className = 'bm-v26-heart';
+                sp.innerText = icons[i % icons.length];
+                sp.style.left = (18 + Math.random() * 64) + '%';
+                sp.style.bottom = '26%';
+                sp.style.animationDelay = (i * 0.07) + 's';
+                host.appendChild(sp);
+                (function (el) { setTimeout(function () { try { el.remove(); } catch (e) {} }, 1900); })(sp);
+            }
+        } catch (e) {}
+    }
+    function renderPatLine26() {
+        var el = document.getElementById('bmV26PatLine'); if (!el) return;
+        var s = ensure26(); if (!s) return;
+        var next = null;
+        PAT_MILESTONES26.forEach(function (m) { if (!next && !s.patMilestones[m[0]]) next = m; });
+        el.textContent = '💖 Поглаживаний всего: ' + s.pats + (next
+            ? ' · следующая награда +' + next[1] + ' 💎 на отметке ' + next[0] + ' ласк'
+            : ' · все награды за ласки получены 🎉');
+    }
+    // ---------- Фотостудия: рендер карточки ----------
+    function render26() {
+        var s = ensure26(); if (!s) return;
+        var bgRow = document.getElementById('bmV26BgRow'), poseRow = document.getElementById('bmV26PoseRow'), gal = document.getElementById('bmV26Gallery');
+        if (bgRow) {
+            bgRow.innerHTML = BGS26.map(function (b) {
+                return '<button type="button" class="bm-v26-chip' + (s.photoBg === b.id ? ' active' : '') + '" onclick="setPhotoBg26(\'' + b.id + '\')" aria-label="Фон фото: ' + b.name + '"><span class="bm-v26-dot" style="background:' + b.css + ';"></span>' + b.name + '</button>';
+            }).join('');
+        }
+        if (poseRow) {
+            poseRow.innerHTML = POSES26.map(function (p) {
+                return '<button type="button" class="bm-v26-chip' + (s.photoPose === p.id ? ' active' : '') + '" onclick="setPhotoPose26(\'' + p.id + '\')" aria-label="Поза кота для фото: ' + p.name + '">' + p.name + '</button>';
+            }).join('');
+        }
+        renderPatLine26();
+        if (gal) {
+            var photos = loadPhotos26();
+            gal.innerHTML = photos.length
+                ? photos.map(function (u, i) { return '<img src="' + u + '" alt="Фото кота ' + (i + 1) + '" onclick="openPhoto26(' + i + ')" aria-label="Открыть фото кота ' + (i + 1) + '">'; }).join('')
+                : '<span class="bm-v21-sub" style="margin:0;">Пока нет фото — сделай первое! 📸</span>';
+        }
+    }
+    window.setPhotoBg26 = function (id) {
+        var s = ensure26(); if (!s) return;
+        s.photoBg = id; save(); render26();
+    };
+    window.setPhotoPose26 = function (id) {
+        var s = ensure26(); if (!s) return;
+        s.photoPose = id; save(); render26();
+    };
+    window.openPhoto26 = function (i) {
+        var photos = loadPhotos26(), url = photos[i];
+        if (!url) return;
+        try {
+            if (typeof showModalMessage === 'function') showModalMessage('📸 Фото кота', '');
+            var t = document.getElementById('customModalText');
+            if (t) t.innerHTML = '<img src="' + url + '" style="width:auto;max-width:100%;max-height:290px;display:block;margin:0 auto 10px;border-radius:14px;">Красавчик! 😸<br><a href="' + url + '" download="brosmemos-cat.jpg" style="display:inline-block;margin-top:8px;background:var(--accent);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;text-decoration:none;">⬇ Скачать фото</a>';
+        } catch (e) {}
+    };
+    // ---------- Композитинг фото: фон + живой 3D-кот + рамка и подпись ----------
+    function drawBg26(c, W, H, id) {
+        var g;
+        function lin(a, b, cc) { g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); if (b) g.addColorStop(0.55, b); g.addColorStop(1, cc); }
+        function circle(x, y, r, fill) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = fill; c.fill(); }
+        function hill(x, y, rx, ry, fill) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill(); }
+        if (id === 'zakat') {
+            lin('#ffd29d', '#ff5d8f', '#7b2ff7'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+            circle(W * 0.5, H * 0.6, W * 0.07, '#fff1c9');
+            hill(W * 0.12, H * 1.02, W * 0.62, H * 0.3, '#5b2a86');
+            hill(W * 0.92, H * 1.05, W * 0.55, H * 0.24, '#3b1d5e');
+        } else if (id === 'noch') {
+            lin('#070b1e', '#16244d', '#22315e'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+            for (var i = 0; i < 90; i++) { c.globalAlpha = 0.35 + Math.random() * 0.65; circle(Math.random() * W, Math.random() * H * 0.75, 1 + Math.random() * 2.2, '#ffffff'); }
+            c.globalAlpha = 1;
+            circle(W * 0.8, H * 0.18, W * 0.045, '#f5f3ce');
+            circle(W * 0.78, H * 0.165, W * 0.006, '#ddd8a8'); circle(W * 0.815, H * 0.195, W * 0.004, '#ddd8a8');
+            hill(W * 0.15, H * 1.04, W * 0.65, H * 0.22, '#131c38');
+        } else if (id === 'more') {
+            lin('#8fe6ff', '#37b6e8', '#0a6ebd'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+            circle(W * 0.84, H * 0.15, W * 0.05, '#fff3b0');
+            c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = Math.max(3, W * 0.006);
+            for (var r = 0; r < 4; r++) {
+                var y = H * (0.72 + r * 0.07);
+                c.beginPath();
+                for (var x = -W * 0.05; x <= W * 1.05; x += W * 0.05) { c.arc(x, y, W * 0.025, Math.PI, 0); }
+                c.stroke();
+            }
+        } else if (id === 'candy') {
+            g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ffb3d9'); g.addColorStop(0.5, '#ffd6a5'); g.addColorStop(1, '#a3e635');
+            c.fillStyle = g; c.fillRect(0, 0, W, H);
+            var cols = ['#ffffff', '#ff5d8f', '#34d97b', '#53d8ff', '#ffb52e', '#7b2ff7'];
+            for (var k = 0; k < 60; k++) {
+                c.save(); c.translate(Math.random() * W, Math.random() * H); c.rotate(Math.random() * Math.PI);
+                c.fillStyle = cols[k % cols.length]; c.globalAlpha = 0.75;
+                c.fillRect(-W * 0.012, -H * 0.005, W * 0.024, H * 0.01); c.restore();
+            }
+            c.globalAlpha = 1;
+        } else if (id === 'kosmos') {
+            lin('#0b0033', '#2a0a5e', '#7b2ff7'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+            for (var i2 = 0; i2 < 70; i2++) { c.globalAlpha = 0.3 + Math.random() * 0.7; circle(Math.random() * W, Math.random() * H * 0.8, 1 + Math.random() * 2.2, '#ffffff'); }
+            c.globalAlpha = 1;
+            circle(W * 0.78, H * 0.24, W * 0.055, '#b388ff');
+            c.strokeStyle = '#ffd6a5'; c.lineWidth = Math.max(4, W * 0.008);
+            c.beginPath(); c.ellipse(W * 0.78, H * 0.24, W * 0.115, H * 0.045, -0.35, 0, Math.PI * 2); c.stroke();
+            c.save(); c.translate(W * 0.17, H * 0.2); c.rotate(-0.5);
+            c.fillStyle = '#ff9f0a'; c.beginPath(); c.moveTo(-13, 30); c.lineTo(0, 58); c.lineTo(13, 30); c.closePath(); c.fill();
+            c.fillStyle = '#f5f5f5'; c.fillRect(-14, -28, 28, 60);
+            c.fillStyle = '#e63946'; c.beginPath(); c.moveTo(-14, -28); c.lineTo(0, -52); c.lineTo(14, -28); c.closePath(); c.fill();
+            c.fillStyle = '#e63946'; c.beginPath(); c.moveTo(-14, 12); c.lineTo(-30, 34); c.lineTo(-14, 32); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(14, 12); c.lineTo(30, 34); c.lineTo(14, 32); c.closePath(); c.fill();
+            circle(0, -6, 8, '#38bdf8');
+            c.restore();
+        } else if (id === 'zima') {
+            lin('#9fd4ff', '#d8efff', '#ffffff'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+            for (var i3 = 0; i3 < 85; i3++) { c.globalAlpha = 0.5 + Math.random() * 0.5; circle(Math.random() * W, Math.random() * H * 0.85, 1.6 + Math.random() * 3.4, '#ffffff'); }
+            c.globalAlpha = 1;
+            hill(W * 0.5, H * 1.08, W * 0.75, H * 0.24, '#ffffff');
+            function pine(x, y, s) {
+                c.fillStyle = '#6b4f1d'; c.fillRect(x - 5 * s, y - 18 * s, 10 * s, 18 * s);
+                c.fillStyle = '#1e7d46';
+                [[52, 0], [40, 26], [27, 50]].forEach(function (t) { c.beginPath(); c.moveTo(x - t[0] * s, y - 18 * s - t[1] * s); c.lineTo(x + t[0] * s, y - 18 * s - t[1] * s); c.lineTo(x, y - 18 * s - (t[1] + 34) * s); c.closePath(); c.fill(); });
+                c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(x - 9 * s, y - 18 * s - 72 * s); c.lineTo(x + 9 * s, y - 18 * s - 72 * s); c.lineTo(x, y - 18 * s - 84 * s); c.closePath(); c.fill();
+            }
+            pine(W * 0.09, H * 0.99, 1); pine(W * 0.9, H * 1.0, 1.3); pine(W * 0.21, H * 1.01, 0.65); pine(W * 0.79, H * 1.01, 0.8);
+        } else if (id === 'studio') {
+            g = c.createRadialGradient(W * 0.5, H * 0.32, W * 0.1, W * 0.5, H * 0.5, W * 0.85);
+            g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#ccd6e2');
+            c.fillStyle = g; c.fillRect(0, 0, W, H);
+            hill(W * 0.5, H * 0.97, W * 0.42, H * 0.09, 'rgba(60,70,90,.16)');
+        } else { // lug (по умолчанию)
+            lin('#7ecbff', '#c9f2d4', '#57b25e'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+            circle(W * 0.82, H * 0.16, W * 0.05, '#fff3b0');
+            hill(W * 0.08, H * 1.03, W * 0.6, H * 0.28, '#3e9e4f');
+            hill(W * 0.95, H * 1.06, W * 0.55, H * 0.22, '#57b25e');
+            var fc = ['#ffffff', '#ffd60a', '#ff8fab'];
+            for (var f = 0; f < 16; f++) circle(Math.random() * W, H * 0.8 + Math.random() * H * 0.18, 3 + Math.random() * 4, fc[f % fc.length]);
+        }
+    }
+    function composite26() {
+        var p3d = livePet3d26();
+        if (!p3d || !p3d.renderer || !p3d.renderer.domElement) { toast('3D ещё загружается…'); return null; }
+        var s = ensure26();
+        var src = p3d.renderer.domElement;
+        var W = 880, barH = 76, H = 700;
+        var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        var c = cv.getContext('2d');
+        try { drawBg26(c, W, H, s ? s.photoBg : 'lug'); } catch (e) { c.fillStyle = '#34d97b'; c.fillRect(0, 0, W, H); }
+        var ih = Math.round((H - barH) * src.height / Math.max(1, src.width));
+        var iy = Math.max(0, Math.round(((H - barH) - ih) / 2));
+        try { c.drawImage(src, 0, iy, W, ih); } catch (e) {}
+        c.fillStyle = 'rgba(20,22,31,.94)'; c.fillRect(0, H - barH, W, barH);
+        c.fillStyle = '#ffffff'; c.font = '700 34px Arial, sans-serif'; c.textBaseline = 'middle';
+        var nm27 = ''; try { var pp27 = (typeof playerData !== 'undefined' && playerData) ? playerData : null; if (pp27 && pp27.bmV27 && pp27.bmV27.name) nm27 = ' • ' + pp27.bmV27.name; } catch (e) {}
+        c.fillText('BrosMemos' + nm27 + ' 🐱', 28, H - barH / 2);
+        c.fillStyle = '#cfd2e8'; c.font = '400 26px Arial, sans-serif'; c.textAlign = 'right';
+        try { c.fillText(new Date().toLocaleDateString('ru-RU'), W - 28, H - barH / 2); } catch (e) {}
+        c.textAlign = 'left';
+        c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 12; c.strokeRect(6, 6, W - 12, H - 12);
+        return cv;
+    }
+    window.takePhoto26 = function () {
+        var p3d = livePet3d26();
+        if (!p3d || !p3d.renderer) { toast('3D ещё загружается…'); return; }
+        var s = ensure26(); if (!s) return;
+        var pose = null;
+        POSES26.forEach(function (p) { if (p.id === s.photoPose) pose = p; });
+        if (!pose) pose = POSES26[0];
+        try { if (pose.trick && typeof performTrick === 'function') performTrick(pose.trick); } catch (e) {}
+        setTimeout(function () {
+            var cv = composite26();
+            if (!cv) return;
+            try {
+                s.photosTaken = (s.photosTaken || 0) + 1; save();
+                var full = cv.toDataURL('image/png');
+                var th = document.createElement('canvas');
+                th.width = 360; th.height = Math.round(360 * cv.height / cv.width);
+                th.getContext('2d').drawImage(cv, 0, 0, th.width, th.height);
+                var photos = loadPhotos26();
+                photos.unshift(th.toDataURL('image/jpeg', 0.72));
+                while (photos.length > 6) photos.pop();
+                savePhotos26(photos);
+                render26();
+                if (typeof showModalMessage === 'function') showModalMessage('📸 Фото кота', '');
+                var t = document.getElementById('customModalText');
+                if (t) t.innerHTML = '<img src="' + full + '" style="width:auto;max-width:100%;max-height:290px;display:block;margin:0 auto 10px;border-radius:14px;">Красавец! 😸 Фото уже в галерее ниже.<br><a href="' + full + '" download="brosmemos-cat.png" style="display:inline-block;margin-top:8px;background:var(--accent);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;text-decoration:none;">⬇ Скачать фото</a>';
+            } catch (e) { toast('Не удалось сделать фото 😿'); }
+        }, pose.delay);
+    };
+    // ---------- Карточка фотостудии во вкладке «Питомец» ----------
+    function mount26() {
+        if (document.getElementById('bmV26Card')) return;
+        var wrap = document.getElementById('pet3dWrap');
+        if (!wrap || !wrap.parentNode) return;
+        try { wrap.classList.add('bm-v26-glow'); } catch (e) {}
+        var card = document.createElement('div');
+        card.id = 'bmV26Card';
+        card.className = 'bm-v21-card bm-v26-card';
+        card.setAttribute('role', 'region');
+        card.setAttribute('aria-label', 'Фотостудия кота');
+        card.innerHTML =
+            '<div class="bm-v21-title">📸 Фотостудия кота</div>' +
+            '<p class="bm-v21-sub">Выбери фон и позу — кот сфотографируется красиво. Фото можно скачать и показать друзьям!</p>' +
+            '<div class="bm-v26-label">Фон фото</div><div class="bm-v26-chips" id="bmV26BgRow"></div>' +
+            '<div class="bm-v26-label">Поза кота</div><div class="bm-v26-chips" id="bmV26PoseRow"></div>' +
+            '<div style="margin-top:12px;"><button type="button" class="btn-main" onclick="takePhoto26()" aria-label="Сделать фото кота с выбранным фоном и позой" style="width:100%;">📸 Сделать фото</button></div>' +
+            '<p class="bm-v21-sub" id="bmV26PatLine" style="margin-top:10px;text-align:left;"></p>' +
+            '<div class="bm-v26-label">🖼 Галерея</div><div class="bm-v26-gallery" id="bmV26Gallery"></div>' +
+            '<p class="bm-v21-note">Фото хранятся только на этом устройстве — никуда не отправляются.</p>';
+        wrap.after(card);
+        render26();
+    }
+    setInterval(function () {
+        registerScarf26();
+        buildScarf26();
+        if (!document.getElementById('bmV26Card')) mount26();
+    }, 2000);
+    function init26() {
+        ensure26();
+        registerScarf26();
+        try {
+            if (document.getElementById('petAccRow') && typeof renderPetAccessories === 'function') renderPetAccessories();
+        } catch (e) {}
+        try {
+            if (typeof window.patPet === 'function' && !window.__bmV26PatWrapped) {
+                var origPat = window.patPet;
+                window.__bmV26PatWrapped = true;
+                window.patPet = function () {
+                    var p = pd(), before = p ? (p.petPatAt || 0) : 0;
+                    var r = origPat.apply(this, arguments);
+                    try {
+                        var p2 = pd();
+                        if (p2 && p2.petPatAt && p2.petPatAt !== before) {
+                            var s = ensure26();
+                            if (s) {
+                                s.pats = (s.pats || 0) + 1;
+                                spawnHearts26();
+                                PAT_MILESTONES26.forEach(function (m) {
+                                    if (s.pats >= m[0] && !s.patMilestones[m[0]]) {
+                                        s.patMilestones[m[0]] = 1; save();
+                                        grant26(m[1], '💖 Поглаживаний: ' + m[0]);
+                                    }
+                                });
+                                save();
+                                renderPatLine26();
+                            }
+                        }
+                    } catch (e) {}
+                    return r;
+                };
+            }
+        } catch (e) {}
+        mount26();
+        render26();
+        try {
+            if (!localStorage.getItem(LS26)) {
+                localStorage.setItem(LS26, '1');
+                setTimeout(function () {
+                    try {
+                        if (typeof showModalMessage === 'function') showModalMessage('🎉 BrosMemos v26!', 'Что нового:\n\n📸 Фотостудия кота во вкладке «Питомец»: фоны, позы, галерея\n🧣 Новый аксессуар — шарф в магазине кота\n💖 Поглаживай кота: награды за 10, 25, 50… ласк\n\nЗагляни к питомцу! 🐱');
+                    } catch (e) {}
+                }, 5500);
+            }
+        } catch (e) {}
+    }
+    if (document.readyState !== 'loading') init26();
+    else document.addEventListener('DOMContentLoaded', init26);
+    window.__bmV26 = { ensure26: ensure26, render26: render26, mount26: mount26, takePhoto26: window.takePhoto26, composite26: composite26, registerScarf: registerScarf26, buildScarf: buildScarf26, getState: function () { return ensure26(); } };
+})();
+</script>
+<style>
+/* BrosMemos v27: кличка кота, уровень дружбы, уютные покупки (декор комнаты). Цвета — токены темы. */
+.bm-v27-scene{min-height:88px;border-radius:16px;border:1px solid var(--border);background:linear-gradient(180deg,transparent 52%,rgba(87,178,94,.32) 52.5%,rgba(87,178,94,.12));display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:10px 12px 12px;flex-wrap:wrap}
+.bm-v27-decor-item{font-size:42px;line-height:1;text-shadow:0 4px 10px rgba(0,0,0,.35)}
+.bm-v27-empty{font-size:13px;color:var(--text,#fff);opacity:.75;padding:14px 6px;text-align:center}
+.bm-v27-name-row{display:flex;gap:8px;margin-top:8px}
+.bm-v27-input{flex:1;min-width:0;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--border);background:var(--card-bg);color:var(--text,#fff);font-size:16px;font-weight:700}
+.bm-v27-input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.bm-v27-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.bm-v27-item{border:1px solid var(--border);border-radius:14px;background:var(--card-bg);padding:10px 6px;text-align:center}
+.bm-v27-item .ic{font-size:30px;line-height:1.15}
+.bm-v27-item .nm{font-size:12px;font-weight:800;margin-top:2px}
+.bm-v27-item button{margin-top:7px;min-height:44px;width:100%;border-radius:999px;border:1px solid var(--border);background:linear-gradient(135deg,var(--ov1),transparent),var(--card-bg);color:var(--text,#fff);font-weight:800;font-size:12.5px;cursor:pointer;padding:6px 4px}
+.bm-v27-item button:active{transform:scale(.96)}
+.bm-v27-item button.owned{border-color:var(--accent);color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.bm-v27-item button{transition:none}}
+</style>
+<script>
+// BrosMemos v27: персонализация и уют вокруг кота (аддитивный блок, код владельца не тронут).
+// Кличка кота (первая — бесплатно, дальше 100 💎; имя попадает в подпись фото v26),
+// уровень дружбы по факту (ласки + трюки×2 + фото×3, одноразовые награды за вехи),
+// декор комнаты за Bramiki (сток валюты, показывается в сцене-карточке).
+// Реклама Adsgram: Reward URL в кабинете НЕ нужен — награду выдаёт клиент по SDK (см. config.js).
+(function () {
+    'use strict';
+    var LS27 = 'brosmemos_v27_seen';
+    var RENAME_COST27 = 100;
+    var BOND27 = [
+        { need: 0,   title: 'Знакомый',      reward: 0 },
+        { need: 20,  title: 'Приятель',      reward: 25 },
+        { need: 50,  title: 'Друг',          reward: 60 },
+        { need: 110, title: 'Лучший друг',   reward: 125 },
+        { need: 220, title: 'Родные души',   reward: 225 },
+        { need: 400, title: 'Легенды',       reward: 350 }
+    ];
+    var DECOR27 = [
+        { id: 'rug',    name: 'Ковёр',     icon: '🟥', price: 200 },
+        { id: 'house',  name: 'Домик',     icon: '🏠', price: 350 },
+        { id: 'tree',   name: 'Ёлочка',    icon: '🌲', price: 400 },
+        { id: 'lamp',   name: 'Лампа',     icon: '🪔', price: 500 },
+        { id: 'fish',   name: 'Аквариум',  icon: '🐠', price: 650 },
+        { id: 'castle', name: 'Замок',     icon: '🏰', price: 1200 }
+    ];
+    function pd() { return (typeof playerData !== 'undefined' && playerData) ? playerData : null; }
+    function save() { try { if (typeof savePlayerData === 'function') savePlayerData(); } catch (e) {} }
+    function toast(t) { try { if (typeof showMiniToast === 'function') showMiniToast(t); } catch (e) {} }
+    function setBalance(v) {
+        var p = pd(); if (!p) return;
+        try { if (typeof updateBalance === 'function') updateBalance(v); else p.balance = v; }
+        catch (e) { p.balance = v; }
+        save();
+    }
+    function grant27(gems, why) {
+        var p = pd(); if (!p || !(gems > 0)) return;
+        setBalance((p.balance || 0) + gems);
+        toast(why + ' +' + gems + ' 💎');
+        try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
+        if (gems >= 200) { try { if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 50); } catch (e) {} }
+    }
+    function ensure27() {
+        var p = pd(); if (!p) return null;
+        if (!p.bmV27 || typeof p.bmV27 !== 'object') p.bmV27 = { name: '', renames: 0, bondClaimed: [], decor: [] };
+        var s = p.bmV27;
+        if (typeof s.name !== 'string') s.name = '';
+        if (typeof s.renames !== 'number') s.renames = 0;
+        if (!Array.isArray(s.bondClaimed)) s.bondClaimed = [];
+        if (!Array.isArray(s.decor)) s.decor = [];
+        return s;
+    }
+    function catName27() {
+        var s = ensure27();
+        return s && s.name ? s.name : 'Кот';
+    }
+    // ---------- Кличка ----------
+    function updateName27() {
+        var el = document.getElementById('bmV27NameLabel'); if (!el) return;
+        el.textContent = '🐱 Кличка: ' + catName27();
+    }
+    window.saveName27 = function () {
+        var inp = document.getElementById('bmV27NameInput'); if (!inp) return;
+        var s = ensure27(), p = pd(); if (!s || !p) return;
+        var v = String(inp.value || '').replace(/[<>&"']/g, '').trim().slice(0, 16);
+        if (!v) { toast('✏️ Напиши кличку кота'); return; }
+        var cost = s.renames > 0 ? RENAME_COST27 : 0;
+        if (cost && (p.balance || 0) < cost) { toast('✏️ Смена клички стоит ' + cost + ' 💎'); return; }
+        if (cost) setBalance(p.balance - cost);
+        s.name = v; s.renames = (s.renames || 0) + 1; save();
+        inp.value = '';
+        updateName27();
+        toast(cost ? '🐱 Теперь кота зовут «' + v + '»!' : '🐱 Теперь кота зовут «' + v + '»! Первая кличка — бесплатно');
+        try { if (!cost && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 40); } catch (e) {}
+    };
+    // ---------- Дружба ----------
+    function bondScore27() {
+        var p = pd(); if (!p) return 0;
+        var pats = (p.bmV26 && typeof p.bmV26.pats === 'number') ? p.bmV26.pats : 0;
+        var photos = (p.bmV26 && typeof p.bmV26.photosTaken === 'number') ? p.bmV26.photosTaken : 0;
+        var tricks = (typeof p.tricksDone === 'number') ? p.tricksDone : 0;
+        return pats + tricks * 2 + photos * 3;
+    }
+    function bondIdx27(score) {
+        var c = 0;
+        BOND27.forEach(function (b, i) { if (score >= b.need) c = i; });
+        return c;
+    }
+    function updateBond27() {
+        var sub = document.getElementById('bmV27BondSub'), fill = document.getElementById('bmV27BondFill'), wrap = document.getElementById('bmV27BondBtnWrap');
+        if (!sub || !fill || !wrap) return;
+        var s = ensure27(); if (!s) return;
+        var score = bondScore27(), ci = bondIdx27(score);
+        var cur = BOND27[ci], next = BOND27[ci + 1] || null;
+        sub.textContent = 'Вы с котом — «' + cur.title + '» · очков дружбы: ' + score + (next ? ' · до «' + next.title + '»: ещё ' + (next.need - score) : ' · это максимум! 👑');
+        var pct = next ? Math.min(100, Math.max(0, Math.round(100 * (score - cur.need) / Math.max(1, next.need - cur.need)))) : 100;
+        fill.style.width = pct + '%';
+        var claimIdx = -1;
+        BOND27.forEach(function (b, i) { if (i > 0 && score >= b.need && s.bondClaimed.indexOf(i) < 0) claimIdx = i; });
+        if (claimIdx > 0) {
+            wrap.innerHTML = '<button type="button" class="bm-v21-claim" onclick="claimBond27(' + claimIdx + ')" aria-label="Забрать награду за уровень дружбы ' + BOND27[claimIdx].title + '">Забрать +' + BOND27[claimIdx].reward + ' 💎 · «' + BOND27[claimIdx].title + '»</button>';
+        } else {
+            wrap.innerHTML = '<button type="button" class="bm-v21-claim" disabled aria-label="Новых наград за дружбу пока нет">Наград за дружбу пока нет</button>';
+        }
+    }
+    window.claimBond27 = function (idx) {
+        var s = ensure27(); if (!s) return;
+        var b = BOND27[idx]; if (!b || !b.reward) return;
+        if (bondScore27() < b.need || s.bondClaimed.indexOf(idx) >= 0) return;
+        s.bondClaimed.push(idx); save();
+        grant27(b.reward, '💞 Дружба: «' + b.title + '»');
+        updateBond27();
+    };
+    // ---------- Декор комнаты ----------
+    function updateScene27() {
+        var el = document.getElementById('bmV27Scene'); if (!el) return;
+        var s = ensure27(); if (!s) return;
+        var owned = DECOR27.filter(function (d) { return s.decor.indexOf(d.id) >= 0; });
+        el.innerHTML = owned.length
+            ? owned.map(function (d) { return '<span class="bm-v27-decor-item" title="' + d.name + '">' + d.icon + '</span>'; }).join('')
+            : '<div class="bm-v27-empty">В комнате пока пусто — купи первый предмет ниже 🏠</div>';
+    }
+    function renderDecor27() {
+        var grid = document.getElementById('bmV27DecorGrid'); if (!grid) return;
+        var s = ensure27(); if (!s) return;
+        grid.innerHTML = DECOR27.map(function (d) {
+            var owned = s.decor.indexOf(d.id) >= 0;
+            return '<div class="bm-v27-item"><div class="ic">' + d.icon + '</div><div class="nm">' + d.name + '</div>' +
+                (owned
+                    ? '<button type="button" class="owned" disabled aria-label="' + d.name + ' уже дома у кота">✓ Дома</button>'
+                    : '<button type="button" onclick="buyDecor27(\'' + d.id + '\')" aria-label="Купить: ' + d.name + ' за ' + d.price + ' Bramiki">' + d.price + ' 💎</button>') +
+                '</div>';
+        }).join('');
+    }
+    window.buyDecor27 = function (id) {
+        var d = null;
+        DECOR27.forEach(function (x) { if (x.id === id) d = x; });
+        if (!d) return;
+        var s = ensure27(), p = pd(); if (!s || !p) return;
+        if (s.decor.indexOf(id) >= 0) { toast('🏠 «' + d.name + '» уже стоит дома у кота'); return; }
+        if ((p.balance || 0) < d.price) { toast('🏠 Мало Bramiki: «' + d.name + '» стоит ' + d.price + ' 💎'); return; }
+        setBalance(p.balance - d.price);
+        s.decor.push(id); save();
+        toast('🏠 Дома у кота: ' + d.icon + ' ' + d.name + '!');
+        updateScene27();
+        renderDecor27();
+    };
+    // ---------- Карточка ----------
+    function mount27() {
+        if (document.getElementById('bmV27Card')) return;
+        var anchor = document.getElementById('bmV26Card') || document.getElementById('pet3dWrap');
+        if (!anchor || !anchor.parentNode) return;
+        var card = document.createElement('div');
+        card.id = 'bmV27Card';
+        card.className = 'bm-v21-card';
+        card.setAttribute('role', 'region');
+        card.setAttribute('aria-label', 'Кличка кота, дружба и уютная комната');
+        card.innerHTML =
+            '<div class="bm-v21-title">🐱 Кличка, дружба и уют</div>' +
+            '<p class="bm-v21-sub" id="bmV27NameLabel" style="text-align:left;font-weight:800;color:var(--text,#fff);">🐱 Кличка: Кот</p>' +
+            '<div class="bm-v27-name-row"><input id="bmV27NameInput" class="bm-v27-input" type="text" maxlength="16" placeholder="Кличка кота…" aria-label="Новая кличка кота"><button type="button" class="bm-v21-claim" onclick="saveName27()" aria-label="Сохранить кличку кота">Сохранить</button></div>' +
+            '<p class="bm-v21-note">Первая кличка — бесплатно, дальше 100 💎. Кличка появится в подписи фото в студии выше.</p>' +
+            '<div class="bm-v21-title" style="margin-top:16px;">💞 Дружба</div>' +
+            '<p class="bm-v21-sub" id="bmV27BondSub" style="text-align:left;"></p>' +
+            '<div class="bm-v21-bar"><div class="bm-v21-fill" id="bmV27BondFill" style="width:0%"></div></div>' +
+            '<div id="bmV27BondBtnWrap" style="text-align:right;margin-top:8px;"></div>' +
+            '<p class="bm-v21-note">Очки дружбы: ласка +1 · трюк +2 · фото +3. Награды — один раз за каждый уровень.</p>' +
+            '<div class="bm-v21-title" style="margin-top:16px;">🏠 Уютная комната</div>' +
+            '<div class="bm-v27-scene" id="bmV27Scene" aria-label="Комната кота"></div>' +
+            '<div class="bm-v27-grid" id="bmV27DecorGrid"></div>' +
+            '<p class="bm-v21-note">Декор остаётся дома у кота навсегда и виден во вкладке «Питомец».</p>';
+        anchor.after(card);
+        updateName27();
+        updateBond27();
+        renderDecor27();
+        updateScene27();
+    }
+    setInterval(function () {
+        if (!document.getElementById('bmV27Card')) mount27();
+        else { updateName27(); updateBond27(); renderDecor27(); updateScene27(); }
+    }, 2500);
+    function init27() {
+        ensure27();
+        mount27();
+        try {
+            if (!localStorage.getItem(LS27)) {
+                localStorage.setItem(LS27, '1');
+                setTimeout(function () {
+                    try {
+                        if (typeof showModalMessage === 'function') showModalMessage('🎉 BrosMemos v27!', 'Что нового:\n\n🐱 Дай коту кличку — она появится на его фото!\n💞 Уровень дружбы: ласки, трюки и фото дают очки и награды\n🏠 Уютная комната: ковёр, домик, ёлочка и даже замок для кота\n📸 В фотостудии +2 фона: 🚀 Космос и ❄️ Зима\n\nЗагляни во вкладку «Питомец»! 🐾');
+                    } catch (e) {}
+                }, 8000);
+            }
+        } catch (e) {}
+    }
+    if (document.readyState !== 'loading') init27();
+    else document.addEventListener('DOMContentLoaded', init27);
+    window.__bmV27 = { ensure27: ensure27, mount27: mount27, catName: catName27, bondScore: bondScore27, getState: function () { return ensure27(); } };
+})();
+</script>
+<style>
+/* BrosMemos v28: удобные настройки на телефоне, полировка игр (блик карточек, парение иконок, мягкое свечение панелей). */
+/* --- Настройки: влезают в телефон любой высоты --- */
+#settingsModal{padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(8px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+#settingsModal .custom-modal-content{width:min(96vw,430px);max-width:430px;max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media (max-width:480px){
+  #settingsModal .custom-modal-content{padding:12px 12px 10px}
+  #settingsModal h2{font-size:19px}
+  #settingsModal .settings-list{gap:7px;margin-top:10px}
+  #settingsModal .settings-row{padding:10px 12px;min-height:48px}
+  #settingsModal .btn-main{min-height:48px;padding:10px 14px}
+  #settingsModal .whats-new-block{font-size:12.5px;line-height:1.5}
+}
+@media (max-height:680px){
+  #settingsModal .settings-row{padding:7px 10px;min-height:42px}
+  #settingsModal .settings-row .set-txt small{display:none}
+  #settingsModal .btn-main{margin-top:7px!important;padding:8px 12px;min-height:44px}
+  #settingsModal .settings-list{gap:6px}
+}
+/* --- Игры: блик по карточкам, парение иконок --- */
+.game-btn.game-3d-card{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.game-btn.game-3d-card::after{content:'';position:absolute;top:0;left:-85%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);pointer-events:none;transition:left .7s ease}
+.game-btn.game-3d-card:hover::after,.game-btn.game-3d-card:active::after{left:135%}
+.game-btn.game-3d-card:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 18px var(--ov1)}
+.game-3d-icon{display:inline-block;animation:bmV28IconFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.game-btn.game-3d-card:nth-child(odd) .game-3d-icon{animation-delay:-1.3s}
+@keyframes bmV28IconFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+/* --- Панели/секции: мягкое дышащее свечение --- */
+.bm-v21-card,.shop-card{animation:bmV28CardGlow 4.5s ease-in-out infinite alternate}
+@keyframes bmV28CardGlow{from{box-shadow:0 0 0 1px rgba(163,230,53,.06),0 8px 24px rgba(0,0,0,.35)}to{box-shadow:0 0 0 1px rgba(163,230,53,.15),0 8px 28px rgba(0,0,0,.4),0 0 22px var(--ov1)}}
+body.bm-v25-no-press .game-3d-icon,body.bm-v25-no-press .bm-v21-card,body.bm-v25-no-press .shop-card{animation:none!important}
+body.bm-v25-no-press .game-btn.game-3d-card::after{display:none}
+@media (prefers-reduced-motion:reduce){.game-3d-icon,.bm-v21-card,.shop-card{animation:none!important}.game-btn.game-3d-card::after{display:none}.game-btn.game-3d-card{transition:none}}
+</style>
+<script>
+// BrosMemos v28: (1) звук и визуальные эффекты развязаны: «Эффекты нажатия» больше не трогает bmV21_sound,
+// кнопка 🔊 в миссиях дня крутит ТОЛЬКО звук, а в ⚙️ Настройках добавлена своя галочка «Звук кликов» (синхронизирована с 🔊).
+// (2) Настройки удобны на телефоне (ширина, скролл внутри, компактные строки на коротких экранах) — CSS выше.
+// (3) 3D-красота: сердечки-спрайты и золотая аура вокруг кота + плавное покачивание камеры; неоновое кольцо,
+// свечение-подложка и орбита самоцветов у колеса гачи; золотая подложка/свечение и корона самоцветов у слотов.
+// (4) 🤖 Помощник бота — карточка-подсказчик во вкладке «Бонусы» (подсказки по живому состоянию игрока).
+// Экономика v28 (отдельный пакет правок чисел) здесь не дублируется.
+(function () {
+    'use strict';
+    var LS28 = 'brosmemos_v28_seen';
+    function pd() { return (typeof playerData !== 'undefined' && playerData) ? playerData : null; }
+    function save() { try { if (typeof savePlayerData === 'function') savePlayerData(); } catch (e) {} }
+    function toast(t) { try { if (typeof showMiniToast === 'function') showMiniToast(t); } catch (e) {} }
+    function ensure28() {
+        var p = pd(); if (!p) return null;
+        if (!p.bmV28 || typeof p.bmV28 !== 'object') p.bmV28 = { tipN: 0 };
+        if (typeof p.bmV28.tipN !== 'number') p.bmV28.tipN = 0;
+        return p.bmV28;
+    }
+    function soundOn28() { try { return localStorage.getItem('bmV21_sound') !== '0'; } catch (e) { return true; } }
+    function reduced28() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
+    function effectsOff28() { try { return document.body.classList.contains('bm-v25-no-press'); } catch (e) { return false; } }
+    function livePet28() { try { return (typeof pet3d !== 'undefined' && pet3d) ? pet3d : null; } catch (e) { return null; } }
+    function liveWheel28() { try { return (typeof wheel3d !== 'undefined' && wheel3d) ? wheel3d : null; } catch (e) { return null; } }
+    function liveSlots28() { try { return (typeof slots3d !== 'undefined' && slots3d) ? slots3d : null; } catch (e) { return null; } }
+    // ---------- Звук: отдельная галочка в настройках, синхронизация с кнопкой 🔊 в миссиях ----------
+    window.__bmV28SetSound = function (on) {
+        try { localStorage.setItem('bmV21_sound', on ? '1' : '0'); } catch (e) {}
+        var btn = document.getElementById('bmV21SoundBtn');
+        if (btn) { btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-label', on ? 'Выключить звук' : 'Включить звук'); }
+        var cb = document.getElementById('bmV28SoundToggle');
+        if (cb && cb.checked !== on) cb.checked = on;
+        toast(on ? '🔊 Звук включён' : '🔇 Звук выключен');
+    };
+    function mountSoundRow28() {
+        try {
+            var list = document.querySelector('#settingsModal .settings-list');
+            if (!list || list.querySelector('#bmV28SoundRow')) return;
+            var lab = document.createElement('label');
+            lab.className = 'settings-row';
+            lab.id = 'bmV28SoundRow';
+            lab.innerHTML = '<span class="set-ic">🔊</span><span class="set-txt"><b>Звук кликов</b><small>клики, монеты и фанфары наград</small></span><input type="checkbox" id="bmV28SoundToggle" onchange="window.__bmV28SetSound(this.checked)">';
+            var pressRow = document.getElementById('bmV25PressRow');
+            if (pressRow && pressRow.parentNode === list) pressRow.after(lab);
+            else list.appendChild(lab);
+            var cb = lab.querySelector('input');
+            if (cb) cb.checked = soundOn28();
+        } catch (e) {}
+    }
+    function syncSoundCheckbox28() {
+        try {
+            var cb = document.getElementById('bmV28SoundToggle');
+            if (cb && cb.checked !== soundOn28()) cb.checked = soundOn28();
+        } catch (e) {}
+    }
+    // ---------- 3D-текстуры ----------
+    function glowTex28(THREE, inner, outer) {
+        var cv = document.createElement('canvas'); cv.width = cv.height = 256;
+        var x = cv.getContext('2d');
+        var g = x.createRadialGradient(128, 128, 8, 128, 128, 128);
+        g.addColorStop(0, inner); g.addColorStop(1, outer);
+        x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+        var t = new THREE.CanvasTexture(cv);
+        if (THREE.SRGBColorSpace !== undefined) t.colorSpace = THREE.SRGBColorSpace;
+        return t;
+    }
+    function heartTex28(THREE) {
+        var cv = document.createElement('canvas'); cv.width = cv.height = 128;
+        var x = cv.getContext('2d');
+        x.font = '92px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillText('💖', 64, 70);
+        var t = new THREE.CanvasTexture(cv);
+        if (THREE.SRGBColorSpace !== undefined) t.colorSpace = THREE.SRGBColorSpace;
+        return t;
+    }
+    // ---------- Кот: аура, сердечки на орбите, контровый свет ----------
+    function enhanceCat28() {
+        var p3 = livePet28();
+        if (!p3 || !p3.scene || !p3.THREE || p3.__bmV28) return;
+        try {
+            var THREE = p3.THREE;
+            var aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex28(THREE, 'rgba(255,209,102,.55)', 'rgba(255,209,102,0)'), transparent: true, depthWrite: false, opacity: 0.85 }));
+            aura.scale.set(4.8, 4.8, 1); aura.position.set(0, 1.5, -1.15);
+            p3.scene.add(aura);
+            var heartMat = new THREE.SpriteMaterial({ map: heartTex28(THREE), transparent: true, depthWrite: false });
+            var hearts = new THREE.Group();
+            for (var i = 0; i < 8; i++) {
+                var sp = new THREE.Sprite(heartMat);
+                var a = (i / 8) * Math.PI * 2, r = 1.5;
+                sp.position.set(Math.cos(a) * r, 1.55 + Math.sin(i * 1.7) * 0.4, Math.sin(a) * r);
+                sp.scale.set(0.38, 0.38, 1);
+                sp.userData = { y0: sp.position.y, ph: i * 0.9 };
+                hearts.add(sp);
+            }
+            p3.scene.add(hearts);
+            var rim = new THREE.PointLight(0xffd166, 7, 13);
+            rim.position.set(0, 2.5, -2.4);
+            p3.scene.add(rim);
+            p3.__bmV28 = { hearts: hearts, aura: aura };
+        } catch (e) {}
+    }
+    // ---------- Колесо гачи: неоновое кольцо, светящаяся подложка, орбита самоцветов ----------
+    function enhanceWheel28() {
+        var w = liveWheel28();
+        if (!w || !w.scene || !w.THREE || !w.spin || w.__bmV28) return;
+        try {
+            var THREE = w.THREE;
+            var tilt = w.spin.parent;
+            if (!tilt) return;
+            var disc = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6),
+                new THREE.MeshBasicMaterial({ map: glowTex28(THREE, 'rgba(52,217,123,.5)', 'rgba(52,217,123,0)'), transparent: true, depthWrite: false }));
+            disc.position.z = -0.55;
+            tilt.add(disc);
+            var ringMat = new THREE.MeshStandardMaterial({ color: 0x2fbf71, emissive: 0x34d97b, emissiveIntensity: 1.2, roughness: 0.4, metalness: 0.2, flatShading: false });
+            var ring = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.05, 12, 80), ringMat);
+            ring.position.z = 0.1;
+            tilt.add(ring);
+            var cols = [0x7dffb2, 0xffd166, 0x53d8ff, 0xff8fab];
+            var sparks = new THREE.Group();
+            for (var i = 0; i < 26; i++) {
+                var a = (i / 26) * Math.PI * 2;
+                var gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.05, 0),
+                    new THREE.MeshStandardMaterial({ color: cols[i % 4], emissive: cols[i % 4], emissiveIntensity: 0.8, roughness: 0.35, flatShading: false }));
+                gem.position.set(Math.cos(a) * 2.08, Math.sin(a) * 2.08, 0.15 + (i % 3) * 0.08);
+                gem.rotation.set(a, a * 1.4, 0);
+                sparks.add(gem);
+            }
+            tilt.add(sparks);
+            w.__bmV28 = { ringMat: ringMat, sparks: sparks };
+        } catch (e) {}
+    }
+    // ---------- Слоты: золотая подложка, корона самоцветов, тёплый свет ----------
+    function enhanceSlots28() {
+        var s = liveSlots28();
+        if (!s || !s.scene || !s.THREE || s.__bmV28) return;
+        try {
+            var THREE = s.THREE;
+            var disc = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 3.6),
+                new THREE.MeshBasicMaterial({ map: glowTex28(THREE, 'rgba(255,209,102,.42)', 'rgba(255,209,102,0)'), transparent: true, depthWrite: false }));
+            disc.position.set(0, 0, -0.95);
+            s.scene.add(disc);
+            var cols = [0xffd166, 0xff8fab, 0x53d8ff, 0x7dffb2];
+            var crown = new THREE.Group();
+            crown.position.set(0, 1.22, 0.35);
+            for (var i = 0; i < 7; i++) {
+                var gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.075, 0),
+                    new THREE.MeshStandardMaterial({ color: cols[i % 4], emissive: cols[i % 4], emissiveIntensity: 0.9, roughness: 0.3, flatShading: false }));
+                gem.position.set(-1.8 + i * 0.6, Math.abs(i - 3) * -0.045, 0);
+                crown.add(gem);
+            }
+            s.scene.add(crown);
+            var warm = new THREE.PointLight(0xffc93c, 9, 16);
+            warm.position.set(0, 1.9, 2.6);
+            s.scene.add(warm);
+            s.__bmV28 = { crown: crown };
+        } catch (e) {}
+    }
+    var raf28Started = false;
+    function loop28(now) {
+        try {
+            var p3 = livePet28();
+            if (p3 && p3.__bmV28 && p3.__bmV28.hearts) {
+                var g = p3.__bmV28.hearts;
+                g.rotation.y = now * 0.00045;
+                g.children.forEach(function (sp) { sp.position.y = sp.userData.y0 + Math.sin(now * 0.0016 + sp.userData.ph) * 0.09; });
+                if (!reduced28() && !effectsOff28() && p3.camera) {
+                    p3.camera.position.y = 1.65 + Math.sin(now * 0.0007) * 0.045;
+                    try { p3.camera.lookAt(0, 1.05, 0); } catch (e) {}
+                }
+            }
+            var w = liveWheel28();
+            if (w && w.__bmV28) {
+                if (w.__bmV28.ringMat) w.__bmV28.ringMat.emissiveIntensity = 1.15 + Math.sin(now * 0.004) * 0.55;
+                if (w.__bmV28.sparks) w.__bmV28.sparks.rotation.z = now * 0.0004;
+            }
+            var sl = liveSlots28();
+            if (sl && sl.__bmV28 && sl.__bmV28.crown) {
+                sl.__bmV28.crown.rotation.y = now * 0.0011;
+                sl.__bmV28.crown.children.forEach(function (m, i) { m.rotation.y = now * 0.002 + i; });
+            }
+        } catch (e) {}
+        requestAnimationFrame(loop28);
+    }
+    function startLoop28() {
+        if (raf28Started) return;
+        raf28Started = true;
+        requestAnimationFrame(loop28);
+    }
+    // ---------- 🤖 Помощник бота ----------
+    function bondScore28(p) {
+        var pats = (p.bmV26 && typeof p.bmV26.pats === 'number') ? p.bmV26.pats : 0;
+        var ph = (p.bmV26 && typeof p.bmV26.photosTaken === 'number') ? p.bmV26.photosTaken : 0;
+        var tr = (typeof p.tricksDone === 'number') ? p.tricksDone : 0;
+        return pats + tr * 2 + ph * 3;
+    }
+    function buildTips28() {
+        var p = pd(), tips = [];
+        if (!p) return tips;
+        var now = Date.now();
+        var bs = (p.bmSeason && typeof p.bmSeason === 'object') ? p.bmSeason : {};
+        if (!bs.wheelAt || now - (bs.wheelAt || 0) >= 6 * 3600000) tips.push('🎡 Колесо удачи уже готово — крути! Экономика теперь жёсткая (призы 3–100 💎), но джекпот греет лучше.');
+        var f2 = (p.bmV22 && typeof p.bmV22 === 'object') ? p.bmV22 : {};
+        if (f2.factoryLevel > 0 && now - ((f2.factoryAt || 0) + 6 * 3600000) >= 0) tips.push('🏭 Фабрика заработала доход — забери Bramiki во вкладке «Бонусы» ниже.');
+        var score = bondScore28(p);
+        var B = [[20, 'Приятель'], [50, 'Друг'], [110, 'Лучший друг'], [220, 'Родные души'], [400, 'Легенды']];
+        for (var i = 0; i < B.length; i++) {
+            if (score < B[i][0]) { tips.push('💞 До «' + B[i][1] + '» не хватает ' + (B[i][0] - score) + ' очков дружбы: гладь кота (+1), делай трюки (+2) и фото (+3).'); break; }
+        }
+        var we = (p.bmV24 && typeof p.bmV24.weekEarned === 'number') ? p.bmV24.weekEarned : 0;
+        if (we < 900) tips.push('🏆 Лига недели: у тебя ' + Math.floor(we) + ' 💎 из 900 до Серебра. Траты заработанное не снижают!');
+        if ((p.petMood || 100) < 40) tips.push('🐾 Кот загрустил (настроение низкое). Погладь его 💖 или покорми 🍗 — и фотосессия пойдёт веселее!');
+        var dec = (p.bmV27 && Array.isArray(p.bmV27.decor)) ? p.bmV27.decor : [];
+        if (dec.indexOf('castle') < 0) tips.push('🏰 В комнате кота ещё нет замка (1200 💎). Копи — это прямо символ статуса!');
+        tips.push('📸 В фотостудии 8 фонов: 🚀 Космос и ❄️ Зима ждут своих героев.', '🧣 Коту идут и шарф, и корона — загляни в магазин аксессуаров.', '🎲 Лотерея жёсткая: билет 150 💎, джекпот 500 💎 выпадает в 2% случаев.', '💖 Вехи ласк: 200 поглаживаний — последняя награда +175 💎. Муррр…');
+        return tips;
+    }
+    function renderTip28() {
+        var el = document.getElementById('bmV28Tip');
+        if (!el) return;
+        var tips = buildTips28();
+        if (!tips.length) { el.textContent = '🤖 Бот думает…'; return; }
+        var s = ensure28();
+        var idx = (Math.floor(Date.now() / 86400000) + (s ? s.tipN : 0)) % tips.length;
+        el.textContent = tips[idx];
+    }
+    window.nextTip28 = function () {
+        var s = ensure28();
+        if (s) { s.tipN = (s.tipN || 0) + 1; save(); }
+        renderTip28();
+    };
+    function mountBot28() {
+        if (document.getElementById('bmV28BotCard')) return;
+        var anchor = document.getElementById('bmV24Card');
+        var host = anchor || document.getElementById('bonusTab') || document.querySelector('.content');
+        if (!host || !host.parentNode) return;
+        var card = document.createElement('div');
+        card.id = 'bmV28BotCard';
+        card.className = 'bm-v21-card';
+        card.setAttribute('role', 'region');
+        card.setAttribute('aria-label', 'Помощник бота — подсказки по игре');
+        card.innerHTML =
+            '<div class="bm-v21-title">🤖 Помощник бота</div>' +
+            '<p class="bm-v21-sub" id="bmV28Tip" style="text-align:left;min-height:44px;"></p>' +
+            '<div style="text-align:right;"><button type="button" class="bm-v21-claim" onclick="nextTip28()" aria-label="Показать ещё подсказку от бота">💡 Ещё подсказку</button></div>' +
+            '<p class="bm-v21-note">Подсказки считаются по твоему прогрессу: колесо, фабрика, дружба, лига и настроение кота.</p>';
+        if (anchor && anchor.parentNode === host) anchor.after(card);
+        else host.appendChild(card);
+        renderTip28();
+    }
+    setInterval(function () {
+        mountSoundRow28();
+        syncSoundCheckbox28();
+        enhanceCat28();
+        enhanceWheel28();
+        enhanceSlots28();
+        startLoop28();
+        if (!document.getElementById('bmV28BotCard')) mountBot28();
+        else renderTip28();
+    }, 2500);
+    function init28() {
+        ensure28();
+        mountSoundRow28();
+        mountBot28();
+        startLoop28();
+        try {
+            if (!localStorage.getItem(LS28)) {
+                localStorage.setItem(LS28, '1');
+                setTimeout(function () {
+                    try {
+                        if (typeof showModalMessage === 'function') showModalMessage('🎉 BrosMemos v28!', 'Что нового:\n\n💸 Экономика стала намного жёстче: призы колеса и миссий урезаны\n🔊 Звук и эффекты нажатия теперь настраиваются по отдельности в ⚙️ Настройках\n📱 Настройки удобно листаются на телефоне\n✨ Колесо гачи, слоты и кот сияют ярче, а сердечки кружат вокруг кота\n🤖 Помощник бота во вкладке «Бонусы» подскажет, что делать дальше\n\nЗагляни в игру! 🐱');
+                    } catch (e) {}
+                }, 9000);
+            }
+        } catch (e) {}
+    }
+    if (document.readyState !== 'loading') init28();
+    else document.addEventListener('DOMContentLoaded', init28);
+    window.__bmV28 = { ensure28: ensure28, mountBot28: mountBot28, renderTip28: renderTip28, buildTips: buildTips28, enhanceCat: enhanceCat28, enhanceWheel: enhanceWheel28, enhanceSlots: enhanceSlots28, getState: function () { return ensure28(); } };
+})();
+</script>
+<style>
+/* BrosMemos v29: визуальные скиллы применены (src/skills/visual/VISUAL-SKILLS.md):
+   1) Вход вкладок без сдвига: была анимация bmContentIn translateY(14px)->0 — при входе в игры
+      весь экран заметно «подпрыгивал» вверх. Теперь только opacity; при reduced-motion — без анимации. */
+/* --- Баг сдвига в играх: контент больше не едет вверх при открытии экранов --- */
+@keyframes bmContentIn{from{opacity:0}to{opacity:1}}
+.content.visible{animation:bmContentIn .25s ease}
+@media (prefers-reduced-motion:reduce){.content.visible{animation:none!important}}
+/* --- Гача: указатель и 3D-колесо больше не залезают на заголовок «Колесо Фортуны» ---
+   До v29: .pointer top:-14px при margin колеса 4px — треугольник на 10px перекрывал текст заголовка,
+   а #wheel3dCtn inset:-22px поднимал 3D-колесо ещё выше. Даём заголовку место и опускаем указатель. */
+#gacha h3{margin:0 0 18px!important}
+#gacha .wheel-container{margin:18px 0 4px!important}
+#gacha .pointer{top:-9px!important;z-index:12}
+#gacha .wheel-3d-ctn{top:-6px!important;bottom:-12px!important;left:-14px!important;right:-14px!important}
+/* --- Web Interface Guidelines (vercel): числа, заголовки, тач, скролл --- */
+body{touch-action:manipulation}
+.content{overscroll-behavior:contain}
+.content h3{text-wrap:balance}
+#balanceDisplay{font-variant-numeric:tabular-nums}
+/* --- Темы: бейдж базы (Зелёная классика и Графит — бесплатные, всегда сверху) --- */
+.bm-theme-base{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:99px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:10px;font-weight:900;letter-spacing:.04em}
+.theme-card .theme-desc{text-wrap:pretty}
+</style>
+<script>
+// BrosMemos v29: чистка и удобство (визуальные скиллы — src/skills/visual/VISUAL-SKILLS.md).
+// (1) Сезонный пропуск полностью убран из интерфейса и начислений (правится в v20-блоке статично);
+//     здесь — страховочная зачистка остатков старого DOM и подписи помощника бота.
+// (2) «Что нового»: блок переезжает сразу под свою кнопку (как раскрывается политика конфиденциальности),
+//     получает aria-expanded и прокручивается в видимую область при открытии.
+// (3) Порядок тем и бейдж базы — статично в renderThemes(); здесь только перерендер при входе в магазин.
+// CSS-часть (сдвиг в играх, гача, типографика) — в <style> выше.
+(function () {
+    'use strict';
+    var LS29 = 'brosmemos_v29_seen';
+    function pd() { return (typeof playerData !== 'undefined' && playerData) ? playerData : null; }
+    function save() { try { if (typeof savePlayerData === 'function') savePlayerData(); } catch (e) {} }
+    function ensure29() {
+        var p = pd(); if (!p) return null;
+        if (!p.bmV29 || typeof p.bmV29 !== 'object') p.bmV29 = { moved: false };
+        return p.bmV29;
+    }
+    function cleanupSeason29() {
+        try {
+            ['bmSeasonProg', 'bmSeasonRewards'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el && el.parentNode) el.parentNode.removeChild(el);
+            });
+            var card = document.getElementById('bmSeasonCard');
+            if (card) {
+                card.querySelectorAll('.bm-s-title').forEach(function (t) {
+                    if (/Сезонный/.test(t.textContent || '')) t.remove();
+                });
+                var note = card.querySelector('.bm-s-note');
+                if (note) note.textContent = 'Колесо — бесплатно раз в 6 часов. Призы: 3–100 💎. Крути и забирай Bramiki!';
+            }
+        } catch (e) {}
+    }
+    function fixBotNote29() {
+        try {
+            var card = document.getElementById('bmV28BotCard');
+            if (!card) return;
+            var note = card.querySelector('.bm-v21-note');
+            if (note && /сезон/i.test(note.textContent || '')) note.textContent = 'Подсказки считаются по твоему прогрессу: колесо, фабрика, дружба, лига и настроение кота.';
+        } catch (e) {}
+    }
+    function moveWhatsNew29() {
+        try {
+            var btn = document.querySelector('button[onclick*="toggleWhatsNew"]');
+            var block = document.getElementById('whatsNewBlock');
+            if (!btn || !block) return false;
+            if (block.previousElementSibling !== btn) btn.after(block);
+            if (!btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded', block.hidden ? 'false' : 'true');
+            if (!btn.__bmV29Bound) {
+                btn.__bmV29Bound = true;
+                btn.addEventListener('click', function () {
+                    setTimeout(function () {
+                        try {
+                            if (!block.hidden) {
+                                btn.setAttribute('aria-expanded', 'true');
+                                block.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            } else btn.setAttribute('aria-expanded', 'false');
+                        } catch (e) {}
+                    }, 60);
+                });
+            }
+            var s = ensure29(); if (s) { s.moved = true; }
+            return true;
+        } catch (e) { return false; }
+    }
+    function init29() {
+        ensure29();
+        cleanupSeason29();
+        fixBotNote29();
+        moveWhatsNew29();
+        try { if (typeof renderThemes === 'function') renderThemes(); } catch (e) {}
+        try {
+            if (!localStorage.getItem(LS29)) {
+                localStorage.setItem(LS29, '1');
+                setTimeout(function () {
+                    try {
+                        if (typeof showModalMessage === 'function') {
+                            showModalMessage('🎉 BrosMemos v29!', 'Что нового:\n\n🧹 Сезонный пропуск убран — в «Бонусах» осталось только колесо удачи\n🎮 Исправили прыжок экранов в играх: больше ничего не сдвигается\n🎡 Гача стала чище: стрелка колеса больше не лезет на заголовок\n🎨 В магазине тем бесплатные Зелёная классика и Графит теперь сверху\n✨ «Что нового» в настройках открывается прямо под своей кнопкой\n\nЗагляни в игру! 🐱');
+                        }
+                    } catch (e) {}
+                }, 9000);
+            }
+        } catch (e) {}
+    }
+    setInterval(function () {
+        cleanupSeason29();
+        fixBotNote29();
+        moveWhatsNew29();
+    }, 2000);
+    if (document.readyState !== 'loading') init29();
+    else document.addEventListener('DOMContentLoaded', init29);
+    window.__bmV29 = { cleanupSeason: cleanupSeason29, moveWhatsNew: moveWhatsNew29, ensure29: ensure29, getState: function () { return ensure29(); } };
+})();
+</script>
+
 </body>
+
 </html>
